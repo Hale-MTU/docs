@@ -22,7 +22,7 @@ https://github.com/Hale-MTU/docs
 Website URL:
 
 ```text
-https://docs.hale.ngo/
+https://hale.ngo/docs/
 ```
 
 ## Local Preview
@@ -39,10 +39,11 @@ npm run typecheck
 npm run build
 ```
 
-The build is a static export: every page is written to `out/` as `<path>/index.html`, with the Pagefind search index in `out/_pagefind`. To preview the exported site rather than the dev server:
+The build is a static export: every page is written to `out/` as `<path>/index.html`, with the Pagefind search index in `out/_pagefind`. The site has the base path `/docs` (`next.config.ts`), so the dev server answers at `http://localhost:3000/docs/`, and the exported site has to be served from a folder named `docs`:
 
 ```bash
-python3 -m http.server --directory out 3000
+mkdir -p /tmp/hale && ln -sfn "$PWD/out" /tmp/hale/docs
+python3 -m http.server --directory /tmp/hale 3000   # http://localhost:3000/docs/
 ```
 
 ## Repository Rename
@@ -63,9 +64,15 @@ git remote set-url origin https://github.com/Hale-MTU/docs
 
 The GitHub Actions workflow (`.github/workflows/test.yml`) builds the Nextra site on every push and pull request and, on a push to `main`, deploys `out/` to GitHub Pages.
 
-One-time setup: in the repository's Settings → Pages, set the source to "GitHub Actions" and the custom domain to `docs.hale.ngo`, and turn on "Enforce HTTPS" once the certificate is issued. In DNS, `docs` is a `CNAME` record on hale.ngo pointing to `hale-mtu.github.io`. The apex `hale.ngo` belongs to the landing page, not this site. The old address, docs.openvitals.health, is served by a separate redirect site that forwards every path here.
+The site is served at `hale.ngo/docs`, as a section of the landing page's domain, so that the docs and the landing page count as one site to a search engine. No setting in this repository says so: the landing page's repository is the organization's Pages site (`Hale-MTU.github.io`) and holds the domain `hale.ngo`, and GitHub Pages serves every other repository of the organization that has no custom domain of its own under that domain, at `/<repository name>`. This repository is named `docs`, and `basePath` in `next.config.ts` is `/docs` to match; renaming the repository moves the site.
 
-A static host has no server-side redirects, so `public/` holds small redirect pages. A section without an index page (`/openvitals/app/`, `/openvitals/features/`, `/openvitals/releases/`, `/openvitals/developers/`) sends links to its first page. Every address from before OpenVitals moved under `/openvitals/` (`/app/privacy/`, `/features/scales/` and the rest) sends links to the same page in its new place; the OpenVitals app, its Play listing and the landing page link to some of them.
+One-time setup: in the repository's Settings → Pages, set the source to "GitHub Actions" and leave the custom domain empty.
+
+`lib/site.ts` holds the site's full address for the canonical link of every page and for `sitemap.xml`. `hale.ngo/robots.txt` belongs to the landing page and lists this site's sitemap.
+
+The old address, `docs.hale.ngo`, is served by the [docs-redirect](https://github.com/Hale-MTU/docs-redirect) repository, which sends every address the site had there to the same page here, including the ones from before OpenVitals moved under `/openvitals/` (`/app/privacy/`, `/features/scales/` and the rest), which released versions of the apps open.
+
+A static host has no server-side redirects, so `public/` holds small redirect pages for this site's own moves: a section without an index page (`/openvitals/app/`, `/openvitals/features/`, `/openvitals/releases/`, `/openvitals/developers/`) sends links to its first page, and a page that moved to another app's section sends links there. Their addresses are written by hand, with the `/docs` base path in them.
 
 ## License
 

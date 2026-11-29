@@ -6,9 +6,10 @@ import { getPageMap } from 'nextra/page-map'
 import 'nextra-theme-docs/style.css'
 import './globals.css'
 import logo from '../docs/assets/images/hale-mark.png'
+import { siteUrl } from '../lib/site'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://docs.hale.ngo'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Hale docs',
     template: '%s - Hale docs'
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
     description:
       'Documentation for OpenVitals, OpenWatch and OpenBridge, the free, offline health apps for Android published by Hale MTÜ.',
     siteName: 'Hale',
-    url: 'https://docs.hale.ngo'
+    url: `${siteUrl}/`
   }
 }
 

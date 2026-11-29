@@ -4,7 +4,7 @@
   "private": true,
   "license": "AGPL-3.0-or-later",
   "description": "OpenVitals documentation site.",
-  "homepage": "https://docs.hale.ngo/",
+  "homepage": "https://hale.ngo/docs/",
   "repository": {
     "type": "git",
     "url": "https://github.com/Hale-MTU/docs.git"
