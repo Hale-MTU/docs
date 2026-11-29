@@ -18,6 +18,10 @@ The sleep score summarizes recent sleep using available Health Connect sleep dat
 - Regularity.
 - Confidence and missing-data notes.
 
+The overnight HRV the score reads is one value per night. Since 2.18.0 a night split by a short waking counts as one, sleep under three hours is a nap and no night, and several readings count only when they span half the night, the same nights [Body Energy](body-energy.md#activity-drain-and-the-nights-hrv) reads.
+
+Tapping the sleep score or sleep efficiency card opens the details for the day the sleep screen shows.
+
 The score is an OpenVitals wellness estimate, not a Health Connect record and not medical advice.
 
 ## Sleep Efficiency

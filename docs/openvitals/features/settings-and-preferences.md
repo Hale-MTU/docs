@@ -12,7 +12,7 @@ Settings centralize app preferences, Health Connect access, imports, sensors, go
 
 Users can configure:
 
-- Language: English or one of the fourteen shipped translations (Ukrainian since 2.17.0), or the system's.
+- Language: English or one of the fifteen shipped translations (Greek since 2.18.0, still being completed), or the system's.
 - Unit system.
 - Theme mode, including system, light, dark, and AMOLED.
 - Home widget refresh interval: 15, 30, 60 or 120 minutes.

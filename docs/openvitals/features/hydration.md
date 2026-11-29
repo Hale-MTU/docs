@@ -36,6 +36,8 @@ OpenVitals-created hydration entries can be edited or deleted from the relevant 
 
 ## Reminders
 
+With [OpenWatch](smartwatches.md#with-openwatch-installed) installed, the daily goal is kept the same in both apps, and a goal changed in OpenWatch re-plans the reminders.
+
 Hydration reminders are local notification reminders. The feature stores reminder preferences locally, checks notification permission on supported Android versions, and does not create Health Connect records when reminders fire.
 
 ## Related Features

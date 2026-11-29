@@ -30,6 +30,12 @@ Caffeine-aware drinks can write caffeine nutrition values and feed the caffeine 
 - Daily limit and sensitivity settings.
 - Bedtime guidance.
 
+### Half-Life And Sleep Threshold
+
+The caffeine curve decays with a half-life that your Metabolism settings adjust. Since 2.18.0 the factors rest on measured values: smoking shortens it (0.7), the pill lengthens it 1.5 times and pregnancy 2.4 times. Age and body weight no longer change it, and the body profile no longer enters the caffeine model. The caffeine settings show the effective half-life, and say when the factors have reached its upper limit, where a further one changes nothing.
+
+Caffeine sensitivity and habituation move the sleep threshold instead, the level under which caffeine is taken to leave sleep alone: they change what a dose does to sleep, not how fast it leaves. The bedtime verdict lands about where it did, while the milligrams shown are no longer inflated. The caffeine settings show the effective sleep threshold.
+
 ### Day, Week, Month And Year
 
 The caffeine screen uses the same period model as the other metrics: a range picker, a period to step through, a date picker, and sections you can reorder. It opens on Day and remembers the last range. Day shows active caffeine or a past day's total, the day's curve with the threshold and each drink, and that night's bedtime level. Week, month, and year show the period summary, daily totals, the daily and bedtime impact card with the safe-night calendar, and statistics with a previous-period comparison. Drinks older than the seven-day lookback do not count toward a level.

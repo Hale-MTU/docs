@@ -63,6 +63,16 @@ for the highest reading in its own 28-day window. An entered resting rate is
 still not used here. Limits you set yourself in the calibration replace these
 zones.
 
+## Activity Drain And The Night's HRV
+
+Since 2.18.0, on the health-calculations library's newer sources:
+
+- **The activity drain follows TRIMP.** Each heart rate reading drains by Banister's TRIMP weighting on the heart rate reserve, the weighting cardio load uses, from 30 % of the reserve on, with the mean of both sexes when the body profile has none. The scale is set so a minute at half the reserve drains what the moderate zone did before. Zone limits you set by hand carry no maximum, so they keep their fixed zone rates.
+- **A night charges by its own HRV.** The night's HRV is the time-weighted mean inside its main sleep, the hours before midnight included, set against your own baseline: the mean and spread of the four weeks of nights before (Vesterinen et al. 2016), once there are ten (Kiviniemi et al. 2007). A night more than one standard deviation below charges a tenth less; two below, a quarter less. A night above stays neutral, since a rise also comes with overreaching (Le Meur et al. 2013). Naps and waking time are not scaled. The two multipliers are app heuristics.
+- **What counts as a night.** A night split by a short waking counts as one. Sleep under three hours is a nap and no night. Several HRV readings count only when they span half the night; a single reading still counts, since some sources write one a night. A baseline's spread is never taken below the night-to-night noise (Nuuttila et al. 2022), so a small dip in a very even sleeper is not a drop.
+
+The update works out past days again, so their Body Energy can move.
+
 Calibration nudges how strongly each of those counts for you; the shape above is
 the same for everyone.
 

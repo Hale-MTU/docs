@@ -20,7 +20,11 @@ OpenVitals and OpenWatch talk on the phone through [OpenLink](../../openlink/ind
 - **Dashboard tile.** The OpenWatch tile shows the watch synced most recently, with its battery and last sync, and a button that asks OpenWatch to sync it now. While OpenWatch waits for your answer, the tile says so and opens the request.
 - **Settings, OpenWatch.** One status line, not installed, waiting for approval, blocked, or connected, and when connected, the watches OpenWatch sees, what it allows, and when the body profile last synced, with **Sync body profile now**.
 - **Body profile.** Birth year, sex, height and weight are kept the same in both apps, the newest change winning. The body profile screen says **Kept in sync with OpenWatch** while it is.
+- **Daily water goal.** A goal you chose in OpenVitals goes to OpenWatch, and a newer one set there comes back and re-plans the hydration reminders. The 2 L default is never sent, and a goal under the 0.25 L floor is raised to it. OpenWatch shows it on a Garmin watch's hydration widget. Since OpenVitals 2.18.0, with OpenWatch's next release.
+- **Units.** OpenWatch shows its screens in the units OpenVitals uses, metric or imperial. This goes one way. Settings, OpenWatch lists it as Share your daily hydration goal and your units.
 - **Live heart rate while recording.** While an activity records, OpenVitals asks OpenWatch to keep the watch streaming and uses its live heart rate as the recording's heart rate sensor. A Bluetooth LE strap you added still wins. OpenWatch shows a notification while it streams.
+
+OpenVitals 2.18.0 is also ready to hand a workout to the watch: when OpenWatch reports a connected watch that can record the chosen activity, the start screen offers Record on, with the watch's name, and OpenVitals then only pauses, resumes and finishes it, while OpenWatch saves it to Health Connect. No OpenWatch release offers this yet, so the switch does not appear.
 
 OpenVitals connects only to an OpenWatch signed by the project's key. An app installed under OpenWatch's name with another key is sent nothing: Settings, OpenWatch says it was not signed by the OpenWatch project and shows its signing key, and connects only after **Connect anyway**, a choice that holds for that key. Connect anyway only if you built or installed it yourself.
 

@@ -4,7 +4,7 @@ OpenVitals can let another app on your phone read your data. It is off until you
 
 OpenVitals itself stays offline. An app you allow may not be: it can send what it reads elsewhere. Allow only apps you trust. [OpenBridge](../../openbridge/index.md) is Hale's own app for this.
 
-This is in OpenVitals' nightly builds, and in its releases after 2.17.0.
+This is in every OpenVitals build since 2.18.0, nightlies included.
 
 ## What you control
 

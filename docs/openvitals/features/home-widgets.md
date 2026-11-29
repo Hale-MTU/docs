@@ -16,12 +16,17 @@ OpenVitals provides Android home screen widgets for quick health summaries and f
 - Configurable metric summary widgets.
 - Quick beverage logging widgets.
 - Cycle.
+- Start workout.
 
 Metric widgets are configured when the widget is added. They show selected OpenVitals dashboard metrics without turning the launcher widget into a second dashboard screen.
 
 ## Cycle Widget
 
 The cycle widget starts concealed. Revealed, it shows the recorded cycle day, the estimated range of the next period, and whether today is logged. It never shows notes, symptoms, mood, or energy, and it redraws after midnight. Tapping it opens the Log chooser for today. See [Cycle tracking](cycle-tracking.md).
+
+## Start Workout
+
+A 1x1 widget since 2.18.0, labelled Start workout: one tap opens the recording setup, as the dashboard's Start workout does. With a recording already running it opens that recording instead of a second setup. It shows no data, so it never refreshes and does not keep the background refresh scheduled.
 
 ## Quick Beverage Logging
 
