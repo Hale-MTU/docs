@@ -1,6 +1,6 @@
 # OpenWatch Privacy Policy
 
-Last updated: November 23, 2026
+Last updated: November 28, 2026
 
 OpenWatch is a local-first Android app that pairs a Garmin or Wear OS watch, a Xiaomi body composition scale and devices that use Bluetooth's standard health profiles, such as a heart rate strap, with your phone and writes what they record to Health Connect.
 
@@ -38,8 +38,8 @@ The app asks for Bluetooth and, on Android 11 and older, the location permission
 
 What a paired device recorded, when you sync it or when a sync runs on a schedule you chose:
 
-- From a Garmin watch: activities with their route and sensor samples, steps, distance, calories, heart rate, resting heart rate, heart rate variability, oxygen saturation, respiratory rate, VO2 max, basal metabolic rate, sleep, and the weight a Garmin scale relays through the watch.
-- From a Wear OS watch: heart rate, steps (with their cadence and an estimate of the calories walking cost), floors and elevation gained recorded on the watch, an estimated sleep session per night, the night's resting heart rate and, where the watch can measure it, heart rate variability, and workouts recorded on the watch with their route, distance, calories, kilometre laps and heart rate figures, and for a walk or run with a route an estimated VO2 max. Unless you switch it off, the breathing rate at night; if you switch them on, on a Samsung watch, blood oxygen and skin temperature at night. Skin temperature is written as the difference from your own usual night. What you log on the watch by hand (water, weight, blood pressure, body fat, blood oxygen, breathing rate, body temperature, blood glucose, height, a breathing session) and what you measure on it on the spot (heart rate, heart rate variability, and on a Samsung watch blood oxygen) are written as entries.
+- From a Garmin watch: activities with their route and sensor samples, steps, distance, calories, heart rate, resting heart rate, heart rate variability, oxygen saturation, respiratory rate, VO2 max, basal metabolic rate, sleep, the weight a Garmin scale relays through the watch, and the drinks you log in the watch's hydration widget.
+- From a Wear OS watch: heart rate, steps (with their cadence and an estimate of the calories walking cost), floors and elevation gained recorded on the watch, an estimated sleep session per night, the night's resting heart rate and, where the watch can measure it, heart rate variability, and workouts recorded on the watch with their route, distance, calories, kilometre laps and heart rate figures, and for a walk or run with a route an estimated VO2 max. Unless you switch it off, the breathing rate at night; if you switch them on, skin temperature at night on a Samsung watch or a Pixel Watch, and blood oxygen at night on a Samsung watch. Skin temperature is written as the difference from your own usual night. What you log on the watch by hand (water, weight, blood pressure, body fat, blood oxygen, breathing rate, body temperature, blood glucose, height, a breathing session) and what you measure on it on the spot (heart rate, heart rate variability, and on a Samsung watch blood oxygen and a body composition, as its body fat, lean body mass and body water) are written as entries.
 - From a heart rate strap: the heart rate it measured while OpenWatch was connected to it, one record per minute.
 - From a blood pressure monitor: each reading's systolic and diastolic pressure, and the pulse it measured as a heart rate. From a glucose meter: each blood glucose reading, with where the sample came from and how it stood to a meal when the meter says so; a check with control solution is not written. From a weight scale on the standard profile: each weight.
 - From the scale: weight and heart rate as the scale measured them, and the body fat, lean mass and body water the app estimates from the scale's measurement and your body profile.
@@ -86,6 +86,7 @@ The complete list, by Health Connect permission. The app shows the same list und
 | `WRITE_VO2_MAX` |  |
 | `WRITE_SLEEP` |  |
 | `WRITE_WEIGHT` | A weight a Garmin scale relays through the watch. |
+| `WRITE_HYDRATION` | What you log in the watch's hydration widget. |
 
 **Written from a Wear OS watch**
 
@@ -104,12 +105,14 @@ The complete list, by Health Connect permission. The app shows the same list und
 | `WRITE_DISTANCE` |  |
 | `WRITE_RESPIRATORY_RATE` | At night only with “Breathing rate from the watch” switched on in Settings; and a breathing rate you log on the watch. |
 | `WRITE_OXYGEN_SATURATION` | At night only from a Samsung watch, with “SpO2 hourly at night” switched on for that watch; and a blood oxygen you log or measure on the watch. |
-| `WRITE_SKIN_TEMPERATURE` | Only from a Samsung watch, with “Skin temperature at night” switched on for that watch. One record per night: the difference from your own usual night. |
+| `WRITE_SKIN_TEMPERATURE` | Only from a Samsung watch or a Pixel Watch, with “Skin temperature at night” switched on for that watch. One record per night: the difference from your own usual night. |
 | `WRITE_HYDRATION` | What you log on the watch, by hand. |
 | `WRITE_WEIGHT` | What you log on the watch, by hand. |
 | `WRITE_BLOOD_PRESSURE` | What you log on the watch, by hand. |
 | `WRITE_MINDFULNESS` | A breathing session you do on the watch, where Health Connect keeps them. |
 | `WRITE_BODY_FAT` | What you log on the watch, by hand. |
+| `WRITE_LEAN_BODY_MASS` | What you log on the watch, by hand. |
+| `WRITE_BODY_WATER_MASS` | What you log on the watch, by hand. |
 | `WRITE_BODY_TEMPERATURE` | What you log on the watch, by hand. |
 | `WRITE_BLOOD_GLUCOSE` | What you log on the watch, by hand. |
 | `WRITE_HEIGHT` | What you log on the watch, by hand. |
@@ -155,7 +158,7 @@ The complete list, by Health Connect permission. The app shows the same list und
 | --- | --- |
 | `READ_HEART_RATE` | The watch's heart rate sensor: heart rate, the night's heart rate variability and the sleep estimate. |
 | `READ_HEALTH_DATA_IN_BACKGROUND` | To keep recording with the watch's screen off. |
-| `READ_SKIN_TEMPERATURE` | Only on a Samsung watch, and only when you switch on skin temperature at night. |
+| `READ_SKIN_TEMPERATURE` | Only on a Samsung watch or a Pixel Watch, and only when you switch on skin temperature at night. |
 | `READ_OXYGEN_SATURATION` | Only on a Samsung watch: when you switch on SpO2 at night, and when you measure your blood oxygen on the watch. |
 
 <!-- health-data:end -->
@@ -164,7 +167,7 @@ The complete list, by Health Connect permission. The app shows the same list und
 
 If you switch them on, and only then:
 
-- **Notifications.** With notification access granted, OpenWatch forwards your phone's notifications to a Garmin watch, title and text, except those of the apps you switch off in the app. A notification its app marks secret, or whose channel you set not to show on the lock screen, is never forwarded; one whose channel you set to hide sensitive content on the lock screen goes as its title, or the app's public version, unless you turn that off. The phone's Do Not Disturb is respected. They are held in memory while they are shown and are never written to storage or sent anywhere else.
+- **Notifications.** With notification access granted, OpenWatch forwards your phone's notifications to your watch, title and text, except those of the apps you switch off in the app. A notification its app marks secret, or whose channel you set not to show on the lock screen, is never forwarded; one whose channel you set to hide sensitive content on the lock screen goes as its title, or the app's public version, unless you turn that off. The phone's Do Not Disturb is respected. A Wear OS watch gets them only when you switch them on for that watch; it shows them as its own notifications, which the watch's system holds in memory, a call ringing on the phone also as a call screen that holds the caller's name in memory while it rings, and the watch app writes none of their text to storage. What you do on a Wear OS watch with one of them, a dismissal, a button or a reply you speak or type, goes back from the watch to your phone over Bluetooth, to the app that posted the notification; neither the watch app nor the phone app stores it. They are held in memory while they are shown and are never written to storage or sent anywhere else.
 - **Calendar.** With calendar permission granted, upcoming events are sent to a Garmin watch's calendar view. Nothing is stored.
 - **Music.** The title, artist and album of what your phone is playing are sent to the watch for its music controls. Nothing is stored.
 - **Navigation.** If you use the CoMaps app, its turn-by-turn guidance can be shown on a Garmin watch. OpenWatch reads the guidance from CoMaps and passes it on; it keeps none of it.
@@ -173,13 +176,15 @@ If you switch them on, and only then:
 
 ## The Wear OS Watch App
 
-The watch app records with the watch's own sensors and keeps what it records on the watch until the phone collects it, and what you log on it (a glass of water, a weight, a blood pressure, a body fat, a blood oxygen, a breathing rate, a body temperature, a blood glucose, a height, a breathing session) or measure on the spot, for a month. It keeps the figures the phone sends it for your last two weeks (sleep, resting heart rate, active calories, distance), to show them, and the weight, height, birth year and sex of your body profile, which the phone sends for a workout's figures. Like the phone app, it has no internet permission. It asks, on the watch:
+The watch app records with the watch's own sensors and keeps what it records on the watch until the phone collects it, and what you log on it (a glass of water, a weight, a blood pressure, a body fat, a blood oxygen, a breathing rate, a body temperature, a blood glucose, a height, a breathing session) or measure on the spot, for a month. It keeps the figures the phone sends it for your last two weeks (sleep, resting heart rate, active calories, distance), to show them, and the weight, height, birth year and sex of your body profile, which the phone sends for a workout's figures and a body composition. Like the phone app, it has no internet permission. It asks, on the watch:
 
 - The heart rate sensor (Android's body sensors or heart rate permission, and its background form), for heart rate, the night's heart rate variability and the sleep estimate.
 - Physical activity, for steps.
 - Location, only while you record a workout with GPS on the watch, for its route.
 - On a Samsung watch, and only if you switch the option on: skin temperature and blood oxygen at night; and blood oxygen when you measure it on the spot. For these, and optionally for heart rate, the watch app asks the health service Samsung ships on the watch for the reading. OpenWatch sends nothing to Samsung.
-- Bluetooth, to answer the phone you allowed, and notifications, for its own status.
+- On a Pixel Watch, and only if you switch the option on: skin temperature at night, read from the watch's own skin temperature sensor. OpenWatch sends nothing to Google.
+- On a Samsung watch, Samsung's access to additional health data (`READ_ADDITIONAL_HEALTH_DATA`, Samsung's own permission, not Android's), only when you choose one of these: the Samsung PPG as the source of the night's heart rate variability; an ECG, which is shown with its heart rate and a description of its rhythm and not stored; a body composition, for which the watch hands your body profile to Samsung's health service on the watch for that measurement only, and keeps the body fat, lean body mass and body water (the last two only for a phone that knows them) until the phone writes them to Health Connect. All three run on the watch; nothing goes to Samsung's servers.
+- Bluetooth, to answer the phone you allowed and to send it what you do on its notifications, and notifications, for its own status and to show your phone's notifications when you switch that on for the watch, with full-screen notifications for a call ringing on your phone, whose screen shows the caller.
 
 ## Local Storage
 
@@ -189,6 +194,7 @@ Health Connect is the source of truth for every record it has a type for. OpenWa
 - A small database of the watch measurements Health Connect has no record type for (such as stress, Body Battery and sleep scores from a Garmin watch), shown on the Watch Data screen.
 - Sync cursors and file watermarks, so a sync fetches only what is new.
 - Readings a device handed over that Health Connect has not taken yet (a permission missing, sync paused), kept until they are written or you remove the device.
+- The drinks a Garmin watch's hydration widget logged in the last fortnight, by day, so the widget can show the day's total; they go with the watch when you remove it.
 
 The Wear OS watch app keeps a week of sensor readings and a month of recorded workouts in its own private storage on the watch, whether or not the phone has collected them, and deletes them after that.
 
@@ -208,8 +214,15 @@ works only inside the phone. OpenVitals is the first. Nothing travels over a net
   forget an app, or switch off any one thing it may do, at any time.
 - What a connected app can be allowed: your body profile (birth year, sex, height,
   weight), shared both ways so you enter it once; the list of your watches and scale with
-  their battery and last sync, and a request to sync one; keeping your watch streaming while
-  the app records an activity; and the watch's heart rate and steps while it does.
+  their battery, last sync and how it ended, and a request to sync one; your daily goals (steps, active
+  energy, water), shared both ways and sent to your Wear OS watch for its rings, and the water
+  goal to a Garmin watch's hydration widget; your choice of metric or imperial units, which
+  OpenWatch's screens then follow; keeping your watch streaming while the app
+  records an activity; and the watch's heart rate and steps while it does.
+- An app allowed to see your devices also hears when OpenWatch wrote new data to Health
+  Connect: which kinds of record (for example heart rate or weight) and the time they cover,
+  never a value, so it knows when to read Health Connect again. The kinds alone say what your
+  devices measured, which is why only an app you allowed to see your devices hears them.
 - Live readings go only to the app that asked for them, while its recording runs, and are
   not stored by OpenWatch. While they flow, OpenWatch shows a notification naming the app. Notifications, calendar events, music, locations and the scale's
   key are never shared.

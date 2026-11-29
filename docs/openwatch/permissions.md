@@ -18,15 +18,17 @@ Health Connect has no separate cadence permission.
 
 Three of these are written only for a watch that measures them and only while their option is
 on: `WRITE_RESPIRATORY_RATE` from a Wear OS watch (the "Breathing rate from the watch" switch in
-Settings, on by default), and `WRITE_OXYGEN_SATURATION` and `WRITE_SKIN_TEMPERATURE` from a Samsung
-watch (the "SpO2 hourly at night" and "Skin temperature at night" switches on the watch's
+Settings, on by default), `WRITE_OXYGEN_SATURATION` from a Samsung watch and `WRITE_SKIN_TEMPERATURE`
+from a Samsung watch or a Pixel Watch (the "SpO2 hourly at night" and "Skin temperature at night" switches on the watch's
 settings card, off until the user switches them on).
-Skin temperature is one record per night, the difference from the wearer's own usual night.
+Skin temperature is one record per night, the difference from the wearer's own usual night,
+taken over the time asleep, not the whole bedtime schedule.
 A Garmin watch's oxygen saturation and respiratory rate come with its files.
 
 What the entries made on a Wear OS watch write, each when the phone pulls it: `WRITE_HYDRATION`,
 `WRITE_WEIGHT`, `WRITE_BLOOD_PRESSURE`, `WRITE_BODY_FAT`, `WRITE_OXYGEN_SATURATION`,
-`WRITE_RESPIRATORY_RATE`, `WRITE_BODY_TEMPERATURE`, `WRITE_BLOOD_GLUCOSE` and `WRITE_HEIGHT` (a value logged in
+`WRITE_RESPIRATORY_RATE`, `WRITE_BODY_TEMPERATURE`, `WRITE_BLOOD_GLUCOSE`, `WRITE_HEIGHT`,
+`WRITE_LEAN_BODY_MASS` and `WRITE_BODY_WATER_MASS` (a value logged in
 the watch's quick log: a hand-logged blood oxygen or breathing rate is written whatever the night
 switches say), `WRITE_MINDFULNESS` (a breathing session, only where Health Connect
 stores mindfulness sessions), and `WRITE_HEART_RATE`, `WRITE_HEART_RATE_VARIABILITY` and, on a
@@ -53,7 +55,8 @@ A record whose write is not granted stays on the device; the rest of a sync goes
 
 What the estimates read: `READ_WEIGHT` and `READ_HEIGHT` (the walking energy and the body
 composition), `READ_EXERCISE` (a minute inside a workout gets no walking-energy estimate),
-`READ_SLEEP` (a night that already holds a sleep session is left alone),
+`READ_SLEEP` (a night that already holds a sleep session is left alone, and a night's skin
+temperature counts only the time inside a sleep session),
 `READ_RESTING_HEART_RATE` (a day that already holds a resting heart rate is left alone, and
 the heart rate zones the watch shows), `READ_HEART_RATE` (the highest heart rate, for those
 zones, and a workout's energy). `READ_HEALTH_DATA_HISTORY`: the latest weight and height are
@@ -100,6 +103,7 @@ it fails `HealthPermissionsTest`.
 | `WRITE_VO2_MAX` |  |
 | `WRITE_SLEEP` |  |
 | `WRITE_WEIGHT` | A weight a Garmin scale relays through the watch. |
+| `WRITE_HYDRATION` | What you log in the watch's hydration widget. |
 
 **Written from a Wear OS watch**
 
@@ -118,12 +122,14 @@ it fails `HealthPermissionsTest`.
 | `WRITE_DISTANCE` |  |
 | `WRITE_RESPIRATORY_RATE` | At night only with “Breathing rate from the watch” switched on in Settings; and a breathing rate you log on the watch. |
 | `WRITE_OXYGEN_SATURATION` | At night only from a Samsung watch, with “SpO2 hourly at night” switched on for that watch; and a blood oxygen you log or measure on the watch. |
-| `WRITE_SKIN_TEMPERATURE` | Only from a Samsung watch, with “Skin temperature at night” switched on for that watch. One record per night: the difference from your own usual night. |
+| `WRITE_SKIN_TEMPERATURE` | Only from a Samsung watch or a Pixel Watch, with “Skin temperature at night” switched on for that watch. One record per night: the difference from your own usual night. |
 | `WRITE_HYDRATION` | What you log on the watch, by hand. |
 | `WRITE_WEIGHT` | What you log on the watch, by hand. |
 | `WRITE_BLOOD_PRESSURE` | What you log on the watch, by hand. |
 | `WRITE_MINDFULNESS` | A breathing session you do on the watch, where Health Connect keeps them. |
 | `WRITE_BODY_FAT` | What you log on the watch, by hand. |
+| `WRITE_LEAN_BODY_MASS` | What you log on the watch, by hand. |
+| `WRITE_BODY_WATER_MASS` | What you log on the watch, by hand. |
 | `WRITE_BODY_TEMPERATURE` | What you log on the watch, by hand. |
 | `WRITE_BLOOD_GLUCOSE` | What you log on the watch, by hand. |
 | `WRITE_HEIGHT` | What you log on the watch, by hand. |
@@ -169,7 +175,7 @@ it fails `HealthPermissionsTest`.
 | --- | --- |
 | `READ_HEART_RATE` | The watch's heart rate sensor: heart rate, the night's heart rate variability and the sleep estimate. |
 | `READ_HEALTH_DATA_IN_BACKGROUND` | To keep recording with the watch's screen off. |
-| `READ_SKIN_TEMPERATURE` | Only on a Samsung watch, and only when you switch on skin temperature at night. |
+| `READ_SKIN_TEMPERATURE` | Only on a Samsung watch or a Pixel Watch, and only when you switch on skin temperature at night. |
 | `READ_OXYGEN_SATURATION` | Only on a Samsung watch: when you switch on SpO2 at night, and when you measure your blood oxygen on the watch. |
 
 <!-- health-data:end -->
@@ -186,12 +192,20 @@ asked on the wrist:
 - `android.permission.health.READ_SKIN_TEMPERATURE` and `READ_OXYGEN_SATURATION`: asked only
   when the user switches on "Skin temperature at night" or "SpO2 hourly at night" on a watch that has the
   Samsung Health Platform, which checks them per tracker, and `READ_OXYGEN_SATURATION` when the
-  user starts a blood oxygen spot measurement there.
+  user starts a blood oxygen spot measurement there. On a Pixel Watch, `READ_SKIN_TEMPERATURE` alone,
+  for its own skin temperature sensor, when the user switches on "Skin temperature at night".
+- `com.samsung.android.hardware.sensormanager.permission.READ_ADDITIONAL_HEALTH_DATA` (Samsung's own): asked
+  only when the user chooses the Samsung PPG as the night's heart rate variability source on a watch that
+  has the Samsung Health Platform, which checks it for that tracker.
 - `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` and `FOREGROUND_SERVICE_LOCATION`: a
   workout recorded with GPS on the watch, and only while it runs.
 - `BLUETOOTH_CONNECT`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE`,
   `FOREGROUND_SERVICE_HEALTH`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`,
   `VIBRATE`: the link to the phone and the recording service.
+- `USE_FULL_SCREEN_INTENT`: a call ringing on the phone opens its call screen on the watch.
+  Android refuses a call's notification without a full-screen intent; where the permission is not
+  granted (Android 14 and later), Android shows the call as a notification that stays at the top
+  instead.
 
 The watch app removes the same three network permissions as the phone app.
 
@@ -214,15 +228,24 @@ only with it. For a Garmin watch, declining is supported: the watch is bonded an
 syncs regardless. A Wear OS watch is added only with the association, because Android lets an
 app start a foreground service from the background only for an associated device. OpenWatch
 starts none for a watch today; the association keeps that open for a workout another app starts
-on the watch. A Wear OS watch added before this rule, or whose
+on the watch. The association also lets the phone answer a call from a Wear OS watch when the calling
+app's answer opens its own screen (Signal's does): Android lets an app with a companion device
+association start an activity from the background in answer to what the user does on that
+device, and the phone lends that right to the answer it fires. Without the association the watch
+is not offered such an answer. A Wear OS watch added before this rule, or whose
 association the user removed in Android's settings, shows a "Link watch" button on its device
 screen.
 
 ## Notification Access
 
 `OpenWatchNotificationListenerService` reads the phone's notifications so they can be shown
-on a paired Garmin watch. The user grants it from a system settings screen, after a disclosure
-in the app. What it reads is held in memory and sent to the watch only.
+on your paired watches: a Garmin watch, and a Wear OS watch whose own switch is on. The user
+grants it from a system settings screen, after a disclosure in the app. What it reads is held
+in memory and sent to the watches only. A Wear OS watch's dismissals, buttons and replies come
+back over a Bluetooth service the phone opens while a watch is switched on for notifications,
+under `BLUETOOTH_CONNECT`, which the phone already holds for the watch link. The app's `<queries>` names Galaxy Wearable and the
+Pixel Watch app (both of its package names), only to warn that a Wear OS watch may show each
+notification twice while one of them relays it too.
 
 ## Calendar
 
