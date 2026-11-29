@@ -7,6 +7,7 @@ import 'nextra-theme-docs/style.css'
 import './globals.css'
 import logo from '../docs/assets/images/hale-mark.png'
 import { siteUrl } from '../lib/site'
+import { PlausibleAnalytics } from './plausible'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -42,6 +43,8 @@ const footer = (
   <Footer>
     <span>
       <a href="https://hale.ngo">Hale MTÜ</a>: OpenVitals, OpenWatch and OpenBridge documentation
+      {' · '}
+      <a href="https://hale.ngo/en/privacy/">Website privacy</a>
     </span>
   </Footer>
 )
@@ -49,7 +52,9 @@ const footer = (
 export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
-      <Head color={{ hue: 175, saturation: 55, lightness: 35 }} />
+      <Head color={{ hue: 175, saturation: 55, lightness: 35 }}>
+        <PlausibleAnalytics />
+      </Head>
       <body>
         <Layout
           navbar={navbar}
