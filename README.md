@@ -25,6 +25,10 @@ Website URL:
 https://hale.ngo/docs/
 ```
 
+## Analytics
+
+Every page loads [Plausible](https://plausible.io/) (`app/plausible.tsx`), with the script of the landing page: the docs are a section of hale.ngo and are counted with it. The redirect pages in `public/` load nothing. What the site collects is in the website privacy notice, [hale.ngo/en/privacy/](https://hale.ngo/en/privacy/), which the footer links and the landing page's repository holds; a change to what this site collects goes there too.
+
 ## Local Preview
 
 ```bash
