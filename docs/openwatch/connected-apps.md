@@ -4,7 +4,7 @@
 > **Audience:** Users.
 > **Related:** [Privacy](privacy.md), [Watches](watches.md), [Xiaomi S400 scale](scale.md), [OpenLink](../openlink/index.md).
 
-Other apps on the same phone can ask to use OpenWatch through [OpenLink](../openlink/index.md), a connection that works only inside the phone. OpenVitals is the first. Health data still travels through Health Connect; OpenLink carries what Health Connect has no place for: your body profile, the state of your watches and scale, and a watch's live readings while an app records an activity. Nothing goes over a network.
+Other apps on the same phone can ask to use OpenWatch through [OpenLink](../openlink/index.md), a connection that works only inside the phone. OpenVitals is the first. Health data still travels through Health Connect; OpenLink carries what Health Connect has no place for: your body profile, the state of your watches and scale, a watch's live readings while an app records an activity, a run's dynamics, and the elevation tiles OpenVitals hands over. Nothing goes over a network.
 
 ## Who may connect
 
@@ -32,6 +32,9 @@ Up to 0.6.0, OpenWatch held the wrong key for OpenVitals from Google Play, so th
 | Share your body profile | Birth year, sex, height and weight, both ways, so you enter them once. |
 | Keep your watch streaming | While the app records an activity, OpenWatch keeps the watch's live readings flowing. |
 | Receive heart rate and steps | The watch's live heart rate and steps, while the app records, and to that app only. |
+| Share settings | The daily goals for steps, active energy and water, both ways; the units OpenWatch shows; and the three drink sizes a Garmin watch's hydration widget offers. Since 0.6.0, the drink sizes since 0.7.0. |
+| Hand over elevation tiles | The app hands OpenWatch its elevation tiles; OpenWatch keeps a copy and takes a Garmin activity's altitudes from them where they cover the whole route. OpenVitals does this while its altitude correction is on. The copy is deleted when the app is removed, forgotten, blocked or loses this permission. Since 0.7.0. |
+| Read run dynamics | The dynamics a Wear OS watch works out after a run (cadence, step time variation, estimated ground contact and flight time, impact, arm swing, forearm angle, the two feet's difference), for the last 90 days. OpenVitals shows them on a run's detail. Since 0.7.0. |
 
 Notifications, calendar events, music, saved locations and the scale's key are never shared.
 
