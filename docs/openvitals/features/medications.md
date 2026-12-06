@@ -115,9 +115,11 @@ The [health report](health-report-export.md) has a Medications option once a med
 
 The sync wizard has a Medications category. A medication travels whole with its schedule history, a deleted one as a mark, and the dose log for the dates chosen; the later edit wins for each medication and each dose. Reminder switches stay on each phone. See [Sync with another phone](device-sync.md#medications).
 
+Since 2.20.0 a [backup](backup.md) holds the medications, their schedules and the dose log too, and a restore merges them by the same rules.
+
 ## Privacy
 
-- Nothing leaves the phone. The app has no network access.
+- Nothing is sent anywhere: the app has no network access. Medications leave the phone only with phone-to-phone sync, in a [backup](backup.md) you save, or in a health report you export.
 - Medication data is not offered to other apps through [Share with other apps](data-sharing.md). The record in medical records is Health Connect's, under its own permissions.
 - A reminder shows a neutral text on the lock screen and names the medication only on an unlocked phone.
 - The home screen widget shows no names.

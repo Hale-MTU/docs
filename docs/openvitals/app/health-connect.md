@@ -19,16 +19,17 @@ OpenVitals can show these Health Connect areas when permission and data are avai
 
 ## Write Coverage
 
-OpenVitals writes to Health Connect only from explicit entry, recording, edit/delete, or import workflows:
+OpenVitals writes to Health Connect only from explicit entry, recording, edit/delete, import, sync, or restore workflows:
 
 - Hydration and beverage entries.
-- Nutrition records for explicitly saved carbohydrate totals, caffeine, and selected beverage nutrition defaults.
+- Nutrition records for explicitly saved carbohydrate totals, caffeine, and a drink's nutrients, every one Health Connect stores since 2.20.0.
 - Sleep sessions from supported imports.
 - Exercise sessions and optional route, distance, elevation gain, active calories, total calories, speed, power, and cadence records where supported.
 - Heart rate and resting heart rate from supported imports or recordings where compatible.
 - Weight, height, body fat, lean body mass, BMR, bone mass, body water mass, floors climbed, wheelchair pushes, nutrition, VO2 max, blood glucose, and cycle records from supported imports where Health Connect allows them.
 - Mindfulness sessions.
 - Blood pressure, SpO2, respiratory rate, and body temperature.
+- The records another phone sends in [Sync with another phone](../features/device-sync.md), or a [backup](../features/backup.md) restore brings back. Since 2.20.0 these include skin temperature, whose write permission OpenVitals asks for only there.
 
 Large Apple Health imports run as explicit user-started background work with progress notifications while records are scanned and written.
 

@@ -45,6 +45,12 @@ Goals and reminders are local app preferences. They help shape guidance and noti
 
 Settings > Cycle holds the tracking contexts (PMS, PMDD, endometriosis, PCOS, perimenopause, thyroid), the age band taken from the body profile's birth year, the three cycle reminders, the contraceptive pill scheme with its daily reminder, a JSON backup of the day-log journal, and a Delete cycle journal action. All of it is local; nothing here is written to Health Connect. See [Cycle tracking](cycle-tracking.md).
 
+## Sync And Backup
+
+**Sync with another phone** opens the phone-to-phone sync wizard, which copies Health Connect records and what OpenVitals keeps itself between two nearby phones over Bluetooth. See [Sync with another phone](device-sync.md).
+
+**Backup**, since 2.20.0, saves your health data, the settings themselves, or both, to one password-encrypted file in a place you pick, with files such as offline maps if you choose, and restores from such a file after showing what it holds. A restore adds what the phone lacks and deletes nothing; restored settings replace the phone's, apart from the app lock, paired devices and home-screen widgets. See [Backup](backup.md).
+
 ## Health Connect
 
 Health Connect settings show permission categories, missing access, and actions for requesting or opening Health Connect permission management.

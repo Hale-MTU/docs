@@ -49,7 +49,13 @@ Widgets read from Health Connect-backed repositories and local derived calculati
 
 ## Refresh Behavior
 
-Widgets refresh from the same app-local data paths used by the dashboard and detail screens. While at least one widget is placed, a background job re-reads the data and redraws every widget on the interval chosen in Settings > Display (15, 30, 60 or 120 minutes; 30 by default), with Android choosing the exact moment; the widgets also redraw when the dashboard finishes loading today. If permissions are missing, data is unavailable, or Health Connect cannot be reached, widgets show a limited state instead of inventing values.
+Widgets refresh from the same app-local data paths used by the dashboard and detail screens. Since 2.20.0 a widget is not bound to its refresh interval alone:
+
+- **When it is placed**, it is drawn at once from the [local copy of Health Connect](../app/health-connect.md#the-local-copy). This needs no background-read permission once the copy holds your whole history; while the copy is still filling and that permission is missing, the tile waits for the app to be opened.
+- **While the app is in use**, every placed widget is redrawn when the app comes to the front, which a tap on a widget also does, and each time the copy takes something new from Health Connect. So a tile and the screen behind it show the same number.
+- **While the app is closed**, a background job redraws every widget on the interval chosen in Settings > Display (15, 30, 60 or 120 minutes; 30 by default), with Android choosing the exact moment, and at local midnight.
+
+If permissions are missing, data is unavailable, or Health Connect cannot be reached, widgets show a limited state instead of inventing values.
 
 ## Privacy
 

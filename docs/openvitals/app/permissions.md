@@ -57,7 +57,7 @@ Cycle data is sensitive. These permissions are grouped separately in onboarding 
 
 ## Health Connect Write Permissions
 
-Declared for explicit save, edit/delete, recording, and supported import workflows. Write permissions should be requested only when a workflow needs them:
+Declared for explicit save, edit/delete, recording, supported import, phone-to-phone sync, and backup restore workflows. Write permissions should be requested only when a workflow needs them:
 
 - `android.permission.health.WRITE_STEPS`
 - `android.permission.health.WRITE_EXERCISE`
@@ -93,6 +93,7 @@ Declared for explicit save, edit/delete, recording, and supported import workflo
 - `android.permission.health.WRITE_BODY_TEMPERATURE`
 - `android.permission.health.WRITE_VO2_MAX`
 - `android.permission.health.WRITE_BLOOD_GLUCOSE`
+- `android.permission.health.WRITE_SKIN_TEMPERATURE`: since 2.20.0, asked for only by a phone-to-phone sync or a [backup](../features/backup.md) restore, which write back the skin temperature records another phone or a backup file holds. OpenVitals otherwise only reads skin temperature.
 - `android.permission.health.WRITE_MENSTRUATION`
 - `android.permission.health.WRITE_OVULATION_TEST`
 - `android.permission.health.WRITE_CERVICAL_MUCUS`
@@ -118,7 +119,7 @@ They are asked for in one request, only inside the medical records area, and nev
 - `android.permission.health.READ_MEDICAL_DATA_SOCIAL_HISTORY`
 - `android.permission.health.READ_MEDICAL_DATA_PERSONAL_DETAILS`
 - `android.permission.health.READ_MEDICAL_DATA_PRACTITIONER_DETAILS`
-- `android.permission.health.WRITE_MEDICAL_DATA`: used only for imports, manual entries, and phone-to-phone sync the user starts.
+- `android.permission.health.WRITE_MEDICAL_DATA`: used only for imports, manual entries, phone-to-phone sync, and backup restores the user starts.
 
 ## Health Connect Access Modes
 
@@ -134,12 +135,12 @@ They are asked for in one request, only inside the medical records area, and nev
 - `android.permission.BLUETOOTH_SCAN`: used to find paired Bluetooth LE sensors for experimental activity recording.
 - `android.permission.BLUETOOTH_CONNECT`: used to connect to paired Bluetooth LE sensors for experimental activity recording.
 - `android.permission.FOREGROUND_SERVICE`: used for foreground activity recording and user-started import work.
-- `android.permission.FOREGROUND_SERVICE_DATA_SYNC`: marks long-running Apple Health imports as user-started data sync work.
+- `android.permission.FOREGROUND_SERVICE_DATA_SYNC`: marks long-running Apple Health imports, and since 2.20.0 a backup or a restore while it runs, as user-started data sync work.
 - `android.permission.FOREGROUND_SERVICE_LOCATION`: marks the recording service as location-based.
 - `android.permission.FOREGROUND_SERVICE_HEALTH`: marks the recording service as health-related where Android supports it.
 - `android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE`: marks recording with connected Bluetooth LE devices where Android supports it.
 - `android.permission.HIGH_SAMPLING_RATE_SENSORS`: supports higher-rate sensor access for activity recording on devices that expose it.
-- `android.permission.POST_NOTIFICATIONS`: used for activity recording, Apple Health import progress, and reminder notifications.
+- `android.permission.POST_NOTIFICATIONS`: used for activity recording, Apple Health import progress, phone-to-phone sync and backup progress, and reminder notifications, the reminders to book a planned visit among them.
 - `android.permission.RECEIVE_BOOT_COMPLETED`: used to reschedule reminders after reboot or app update.
 
 ## Data Sharing Permissions

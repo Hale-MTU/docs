@@ -48,6 +48,8 @@ The Log drink dialog asks how long a caffeinated drink took - at once, 15 or 30 
 
 Selected beverages can include nutrition defaults that map to supported Health Connect nutrition fields. Health Connect remains the source of truth after the entry is saved.
 
+The drink editor offers every nutrient Health Connect stores: energy, the macros, the fats, vitamins and minerals. Since 2.20.0 a drink keeps all of them, and logging it writes them all to its nutrition record. Up to 2.19.0 a drink kept only eleven (energy, protein, carbohydrate, fat, fiber, sugar, saturated fat, sodium, potassium, calcium and caffeine), and the rest were dropped on save. A drink also carries every nutrient in [Sync with another phone](device-sync.md#drinks-foods-and-what-is-kept-beside-a-workout) and in a [backup](backup.md).
+
 ## Relationship To Sleep
 
 Existing caffeine records feed the standalone caffeine detail experience, where users can review active caffeine, timing, intake distribution, daily limits, sensitivity settings, and bedtime guidance. Direct sleep-detail integration is planned separately; current sleep scores are not adjusted by caffeine records.

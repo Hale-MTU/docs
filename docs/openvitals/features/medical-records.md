@@ -53,6 +53,8 @@ A medication or a prescription also offers **Track this medication**, which open
 
 A reference to another record shows that record's name when it can be read. When its category is declined, the row says that access is needed.
 
+Since 2.20.0 a doctor, a doctor's role, a clinic or a place shows its phone number, email address and link, and a record that names one, such as a visit, shows them in a card for each one it names. A tap dials the number, writes an email or opens the link, in the phone's own apps, so OpenVitals still uses no network. A link typed in OpenVitals reads as the booking link.
+
 A record OpenVitals added can be deleted, after a confirmation. A record another app added cannot. Its source row offers a button that opens Health Connect's data screens, where it can be deleted.
 
 ## Importing
@@ -135,11 +137,11 @@ Every kind of record Health Connect holds can be typed in. The **+** button on t
 - **Vital sign:** blood pressure (systolic and diastolic, as one panel), heart rate, breathing rate, oxygen saturation, body temperature, weight, height, body mass index, or head circumference, with the day it was measured. Temperature, weight, height and head circumference take either unit, °C or °F, kg or lb, cm or in, and keep the one typed. These are medical records, apart from the vitals OpenVitals reads from Health Connect's own data types.
 - **Social history:** smoking status (daily, occasional, former, never, or unknown), alcoholic drinks per day, or anything else as a topic and free text.
 - **Pregnancy:** pregnancy status, the estimated due date (by examination, from the last period, or from ovulation), and the counts of births (total, live, full-term, preterm), living children, miscarriages and abortions, and ectopic pregnancies. A due date may lie ahead.
-- **Doctor:** a name, a qualification, and a phone number or email address. It is a FHIR Practitioner, under practitioner details.
-- **Doctor's role:** what the doctor is, such as a cardiologist, a specialty, the doctor, the clinic, the place, and a phone number or email address. It is a FHIR PractitionerRole.
-- **Clinic or organization:** a name, an address, and a phone number or email address. It is a FHIR Organization, which Health Connect files under visits; the visits list shows it inside the visits that name it.
-- **Place:** a name, an address, and a phone number or email address. It is a FHIR Location, also under visits.
-- **Personal details:** the owner's own record, written with the first entry, is edited from its detail screen: given and family name, birth date, gender, address, a phone number or email address, and the family doctor.
+- **Doctor:** a name, a qualification, a phone number, an email address and a booking link. It is a FHIR Practitioner, under practitioner details.
+- **Doctor's role:** what the doctor is, such as a cardiologist, a specialty, the doctor, the clinic, the place, a phone number, an email address and a booking link. It is a FHIR PractitionerRole.
+- **Clinic or organization:** a name, an address, a phone number, an email address and a booking link. It is a FHIR Organization, which Health Connect files under visits; the visits list shows it inside the visits that name it.
+- **Place:** a name, an address, a phone number, an email address and a booking link. It is a FHIR Location, also under visits.
+- **Personal details:** the owner's own record, written with the first entry, is edited from its detail screen: given and family name, birth date, gender, address, a phone number, an email address, and the family doctor.
 
 A vital sign, social history or pregnancy record carries the LOINC code of what it measures, which is how Health Connect files it: the platform recognizes pregnancy, social history and vital signs by their codes. Free social history has no code and is filed by its `social-history` category. A coded answer, such as a smoking status, carries its SNOMED CT code and the words the user picked.
 
@@ -152,6 +154,16 @@ Every kind but a visit, a doctor, a doctor's role, a clinic, a place and the per
 Records typed in go to one source, "Entered in OpenVitals". Each one points at the owner's own Patient record, which the first entry writes. Its name and birth date come from a Patient record OpenVitals can read. When there is none, the first entry asks for a name once, and a birth date if the user wants.
 
 A record typed in here can be edited from its detail screen. Fields the form does not show are kept. That holds inside a dosage too: a second dosage, a site, a rate, an instruction for the patient, the days and times of day, and a code beside a route or a reason that you left alone all stay as they were. Each save records its time in the record, so phone-to-phone sync can tell which edit is newer.
+
+## Planning a follow-up
+
+Since 2.20.0 a visit typed in OpenVitals, other than a planned one, offers **Plan follow-up**. It opens the form for a planned visit filled in from the first one: the same kind of visit with the same doctor, clinic and place, six months after it. The reason is left empty, as a follow-up has its own. Chips set the date 1, 3, 6 or 12 months after the first visit, or any date can be picked.
+
+Every planned visit typed in OpenVitals, a follow-up or not, can carry a reminder to book it. **Remind me to book it** offers no reminder, one or two weeks or a month before the visit, or a number of days you type. The form says which day the reminder comes, or that the day has already passed and no reminder will be sent.
+
+- The reminder comes in the morning of its day, by the phone's clock, in the **Visit reminders** notification channel. It names no doctor and no visit, and a tap opens the planned visit.
+- It needs the notification permission, which the form offers to ask for.
+- It is kept in OpenVitals, not in Health Connect, and travels with the medical records category of [Sync with another phone](device-sync.md#medical-records) and in a [backup](backup.md).
 
 ## Exporting
 
@@ -169,7 +181,7 @@ The health report builder in Settings has a **Medical records** option. The sect
 
 When the switch on the Confirm step is on, OpenVitals keeps the imported file once the import has written records. The step shows the file's size and the space saved documents already use. For an Apple Health export, only the clinical records files are kept, packed as one zip. For a zip of FHIR files, the FHIR files it read are kept, packed as one zip. A file that gave no records is not kept, except the declarations and authorisations in an Estonian portal export.
 
-Kept files stay in the app's private storage. They are not backed up, and they are deleted when the app is uninstalled. The same file kept twice is one copy. A file can hold more than the records taken from it, such as names, identifiers and notes.
+Kept files stay in the app's private storage. They are left out of Android's own backup, and they are deleted when the app is uninstalled. Since 2.20.0 an OpenVitals [backup](backup.md) holds them when you tick its Files checkbox. The same file kept twice is one copy. A file can hold more than the records taken from it, such as names, identifiers and notes.
 
 The **Saved documents** row on the records home lists each file with its date, size and record count, and the space they use. A file can be opened in a viewer app on the phone, saved elsewhere, shared, or deleted. A record that came from a kept file has an **Open original document** action. Deleting a file does not delete its records, and deleting records does not delete the file. Saved documents travel with phone-to-phone sync only in its Files category, which is off unless you choose it.
 
@@ -182,6 +194,7 @@ The **Saved documents** row on the records home lists each file with its date, s
 - An unchanged record counts as already present. When the two phones hold different versions of a record, the one with the later edit time wins. A version with no edit time never replaces another.
 - Patient records go first. When they name someone other than the people on the receiving phone, or more than one person, that phone keeps none of the medical records from the sync, and the report says why. Export and import them to move them anyway: the import checks the person with you.
 - Saved documents travel only with the [Files](device-sync.md#files) category, with the records they gave.
+- The reminders to book a planned visit travel with this category, whatever the range.
 
 ## Added by OpenVitals
 
@@ -189,4 +202,4 @@ This screen lists the sources OpenVitals added, each with its record count, FHIR
 
 ## Privacy
 
-Records stay in Health Connect. Since 2.19.0 OpenVitals also keeps them in its [local copy of Health Connect](../app/health-connect.md#the-local-copy), like every other record it may read, so the screens open without waiting on Health Connect; the copy of other apps' records of a category is removed when you take back read access to it. Besides that, a file you choose to keep from an import is the one thing OpenVitals stores itself. A file leaves the phone only when the user saves or shares it. See [Privacy](../app/privacy.md).
+Records stay in Health Connect. Since 2.19.0 OpenVitals also keeps them in its [local copy of Health Connect](../app/health-connect.md#the-local-copy), like every other record it may read, so the screens open without waiting on Health Connect; the copy of other apps' records of a category is removed when you take back read access to it. Besides that, OpenVitals stores itself a file you choose to keep from an import, and the reminders to book a planned visit. A file leaves the phone only when the user saves or shares it, sends it with the Files category of phone-to-phone sync, or puts it in a [backup](backup.md) with Files ticked. See [Privacy](../app/privacy.md).

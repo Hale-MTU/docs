@@ -65,9 +65,9 @@ The same release corrects serving volumes where a source gives the real size, ea
 
 ## Catalog Mapping Implications
 
-- The runtime beverage catalog is drift-backed: the `beverages` table in
-  the app's Room database, accessed through `BeverageStore` (`data/local/beverage`).
-  It is the app's **only** database table.
+- The runtime beverage catalog is Room-backed: the `beverages` table in
+  the app's Room database, with each drink's nutrients in `beverage_nutrients`,
+  one row per nutrient since 2.20.0, accessed through `BeverageStore` (`data/local/beverage`).
   `CaffeineHealthDrinkCatalog` (`domain/insights`)
   is seed and matching metadata only, while user edits/deletes/category moves persist
   in that table.
@@ -76,7 +76,8 @@ The same release corrects serving volumes where a source gives the real size, ea
   override defaults before write.
 - Preloaded default nutrients are limited to Health Connect `NutritionRecord` mirrors:
   energy, total fat, saturated fat, total carbohydrate, sugar, dietary fiber, protein,
-  sodium, potassium, calcium, and caffeine.
+  sodium, potassium, calcium, and caffeine. Since 2.20.0 a drink you make or edit keeps
+  any nutrient Health Connect stores, vitamins and minerals included.
 - The current UI categories map cleanly to nutrition families:
   - `COFFEE`: brewed coffee, espresso/pods, milk espresso drinks, sweet coffee drinks,
     coffee protein shakes.

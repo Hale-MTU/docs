@@ -12,7 +12,7 @@ The local app:
 - Does not include ads.
 - Does not include an analytics SDK.
 - Reads supported records through Health Connect, and keeps a local copy of what it reads.
-- Writes supported records only after an explicit save, import, record, edit, or delete action.
+- Writes supported records only after an explicit save, import, record, edit, delete, sync, or restore action.
 
 Local app preferences may include onboarding state, acknowledged permission prompts, unit settings, language, theme, widget order, goals, reminders, Body Energy calibration, timer settings, and display choices.
 
@@ -45,14 +45,14 @@ On Android 14 and newer, where Health Connect offers medical records, OpenVitals
 - You can scan a health card's QR code with the camera. OpenVitals asks for the camera only when you tap Scan, reads each picture on the device, and keeps none.
 - Imports read a file you pick on the device. Exports are files created on the device, and leave it only if you save or share them. The import report counts what was written, held back or refused, by record type and reason, and holds none of your records' content.
 - Medical records are in the local copy of Health Connect like every other record (see above).
-- When you import a file, you can choose to keep a copy in the app's private storage. The choice starts off every time. Kept copies are not backed up.
+- When you import a file, you can choose to keep a copy in the app's private storage. The choice starts off every time. Kept copies are left out of Android's own backup; an OpenVitals [backup](#backup) holds them only when you tick its Files checkbox.
 - Sync with another phone copies all your medical records when you select that category on both phones. Kept copies travel only with its Files category, which is off unless you choose it.
 
 ## Sensitive Data
 
 Cycle tracking uses sensitive Health Connect records and is shown only after cycle permissions are granted explicitly.
 
-Medications you track are kept in OpenVitals' own database, not in Health Connect, apart from the record a tracked medication gets in medical records. They leave the phone only with the Medications category of Sync with another phone, or in a health report you export. They are not offered to other apps, a reminder names no medication on the lock screen, and the home screen widget names none. See [Medications](../features/medications.md#privacy).
+Medications you track are kept in OpenVitals' own database, not in Health Connect, apart from the record a tracked medication gets in medical records. They leave the phone only with the Medications category of Sync with another phone, in a [backup](#backup) you save, or in a health report you export. They are not offered to other apps, a reminder names no medication on the lock screen, and the home screen widget names none. See [Medications](../features/medications.md#privacy).
 
 Workout route previews require manual Health Connect approval in some cases. GPS recording requires location permission because OpenVitals needs location points to build the route. Imported PMTiles or Mapsforge map packs stay local on the device.
 
@@ -60,7 +60,25 @@ Workout route previews require manual Health Connect approval in some cases. GPS
 
 If [OpenWatch](../../openwatch/index.md) is installed, OpenVitals talks to it inside the phone, with no network. The body profile and the daily water goal are kept the same in both apps, your units go to OpenWatch, the dashboard shows the watch OpenWatch syncs, and during a recording the watch's heart rate comes from OpenWatch. OpenWatch lists OpenVitals under its Connected apps, where any part of this can be switched off.
 
+Since 2.20.0 OpenVitals also reads your runs' dynamics from OpenWatch, which works them out from a Wear OS watch's motion sensors: cadence, step time variation, estimated ground contact and flight time, the impact at the wrist, arm swing and carriage, and the difference between the two sides, a row per minute of a run. They are read for the last 90 days and kept in OpenVitals' own storage on the phone, since Health Connect has no record type for them, so a run's detail can show them beside your usual ones. Switching this off in OpenWatch stops new ones coming; what was kept stays until you clear the app's data. See [Running dynamics](../features/activity-metrics.md#running-dynamics).
+
 While Correct altitude from tiles is on, the elevation tiles you imported are also handed to OpenWatch, which keeps a copy and corrects the altitude a Garmin watch recorded with them. The tiles are public terrain data: they say which regions you have tiles for, nothing else. Switching the correction off, or deleting a tile, removes it from OpenWatch too. See [Elevation correction](../features/elevation-correction.md#watch-activities-from-openwatch).
+
+## Sync With Another Phone
+
+Sync copies Health Connect records from one phone to another over a paired Bluetooth link. When the categories are selected on both phones, it also copies what OpenVitals keeps itself: the cycle journal, the medications you track with their schedules and dose log, the drinks and foods you created, the markers and navigation samples kept with a workout, and the reminders to book a planned visit; and, only when you choose Files, the medical documents you kept, offline map packs and elevation tiles. Before any record moves, both phones show the same six-digit code, and you confirm on both that they match. The records then travel encrypted with a key made for that one sync, on top of Bluetooth's own encryption. No server or account is involved. See [Sync with another phone](../features/device-sync.md).
+
+## Backup
+
+Since 2.20.0, Settings, Backup writes one file to a place you pick in Android's file picker: the phone, a card, a USB drive, or an app that offers a place there. It holds what Sync with another phone carries and, if you choose, the app's settings (not the app lock, paired devices or permission state) and files such as kept medical documents and offline maps.
+
+- The file is encrypted with AES-256-GCM under a key made from your password (PBKDF2-HMAC-SHA256). Without the password nothing in it can be read, apart from the fact that it is an OpenVitals backup and how large it is.
+- The password is never stored or logged, and it cannot be recovered.
+- The file is made on the phone and goes only where you save it. OpenVitals sends it nowhere, and has no internet permission to do so. Anyone with both the file and its password can read the health data in it.
+- A restore reads a file you pick, checks all of it first, and writes its records into Health Connect and the app's own storage, and its settings into the app's preferences.
+- Skin temperature, which OpenVitals otherwise only reads, has a write permission for a restore and for Sync with another phone; it is asked for there and nowhere else.
+
+See [Backup](../features/backup.md).
 
 ## Sharing With Other Apps
 

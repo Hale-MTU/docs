@@ -6,6 +6,19 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.20.0 - 2026-12-06
+
+OpenVitals can now back everything up to one password-encrypted file and restore it, and a run recorded with OpenWatch on a Wear OS watch shows its running dynamics. Settings, Backup saves your Health Connect records, what OpenVitals keeps itself and, if you choose, its settings and files to a place you pick; a restore checks the whole file first and adds only what the phone lacks. Visits in medical records keep each doctor's phone, email and booking link and can plan a follow-up with a reminder, a ride imported from a FIT or TCX file keeps its power, and a drink keeps every nutrient.
+
+- **Backup.** Settings, Backup saves your Health Connect records, what OpenVitals keeps itself (cycle journal, medications, your drinks and foods, workout markers) and, if you choose, its settings and files to one password-encrypted file in a place you pick: the phone, a card or a USB drive. A restore checks the whole file before writing anything, shows what it holds, and adds only what the phone lacks; nothing is deleted. The password cannot be recovered. See [Backup](../features/backup.md).
+- **Running dynamics from OpenWatch.** A run recorded with OpenWatch's Wear OS watch app shows cadence, step time variability, estimated ground contact and flight time, impact at the wrist, arm swing, forearm angle and left/right balance, each beside the mean of your runs in the last 90 days. Needs OpenWatch 0.7.0. See [Running dynamics](../features/activity-metrics.md#running-dynamics).
+- **Visits in medical records:** a doctor, a clinic or a place holds a phone number, an email address and a booking link to tap, and a visit can plan a follow-up with a reminder to book it. See [Planning a follow-up](../features/medical-records.md#planning-a-follow-up).
+- **Power from FIT and TCX files** is kept in Health Connect, charted on the workout's detail and written by the FIT and TCX exports. See [FIT files import](../features/fit-files-import.md#imported-series).
+- **Skin temperature** now travels with [phone sync](../features/device-sync.md#permissions) and backup.
+- **Home-screen widgets** are drawn as soon as they are placed and redrawn while the app is in use, not only at the refresh interval. See [Refresh behavior](../features/home-widgets.md#refresh-behavior).
+- **Heart rate zones** use the resting heart rate measured that day when you have not entered one. See [Heart rate zones](../features/activity-metrics.md#heart-rate-zones).
+- **Fixes:** a drink keeps every nutrient (vitamins, minerals and other fats were dropped on save); a FIT ride's peak power is no longer imported as its climb; the [privacy policy](../app/privacy.md) describes what phone sync carries since 2.19.0 and the running dynamics read from OpenWatch.
+
 ## 2.19.0 - 2026-12-06
 
 OpenVitals now keeps a local copy of Health Connect, and tracks your medications. Screens read the copy instead of waiting on Health Connect, so they open quickly and a rate limit no longer empties them; what you save or import lands in the copy at once and reaches Health Connect as fast as it takes it, so a large Apple Health export no longer stops halfway. Medications brings schedules, reminders and a dose log, medicine names from public registers as you type, and a record in medical records. Phone-to-phone sync now carries drinks, foods, a workout's markers and, if you choose, files, and the dashboard's edit mode shows where a tile will land.

@@ -59,6 +59,7 @@ Settings, Cycle holds a pill card: days taking and days pausing (21 and 7 by def
 - A home-screen widget and a dashboard tile show the recorded cycle day, the estimated range, and whether today is logged, see [Home widgets](home-widgets.md).
 - The PDF health report offers a Cycle tracking section, see [Health report export](health-report-export.md).
 - Settings, Cycle exports the journal, the excluded cycles, the contexts, and the age band as a JSON file and imports one back. An import merges: the newer edit per day wins.
+- Since 2.20.0, Settings, Backup puts the journal, the exclusions, the contexts, the pill scheme and the taken days in one password-encrypted file with the rest of your data, see [Backup](backup.md).
 
 ## Permissions
 
@@ -66,4 +67,4 @@ Cycle permissions are their own Health Connect category. Writing a day log needs
 
 ## Privacy
 
-Cycle data stays in Health Connect and in the app's own database on the device. The journal, the exclusions, the contexts and age band, the pill scheme, and the taken days move with the cycle category of phone-to-phone sync, like Health Connect records do. Notifications default to neutral text, and the widget starts concealed. OpenVitals has no internet permission.
+Cycle data stays in Health Connect and in the app's own database on the device. The journal, the exclusions, the contexts and age band, the pill scheme, and the taken days move with the cycle category of phone-to-phone sync, like Health Connect records do, and go into a [backup](backup.md) you save. Notifications default to neutral text, and the widget starts concealed. OpenVitals has no internet permission.

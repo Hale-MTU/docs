@@ -4,11 +4,13 @@
 > **Audience:** Users and contributors.
 > **Implementation:** `features/devicesync`, `features/settings`.
 > **Navigation:** `Screen.SettingsDeviceSync`; settings section `DEVICE_SYNC`.
-> **Related:** [Feature map](feature-map.md), [Settings and preferences](settings-and-preferences.md), [Permissions](../app/permissions.md), [Privacy](../app/privacy.md).
+> **Related:** [Feature map](feature-map.md), [Backup](backup.md), [Settings and preferences](settings-and-preferences.md), [Permissions](../app/permissions.md), [Privacy](../app/privacy.md).
 
 Sync with another phone copies Health Connect records, medical records among them, and what OpenVitals keeps itself, such as medications, the cycle journal, drinks and foods, directly between two nearby Android phones over Bluetooth. If you choose, it also copies files: kept medical documents, offline maps and elevation tiles. There is no account, no server, and no network step.
 
 It is reached from Settings, Sync with another phone, which opens its own wizard.
+
+Since 2.20.0 the same data can also go into a [backup](backup.md): one password-encrypted file, saved where you choose and restored from there, for when the second phone is not at hand.
 
 ## The Wizard
 
@@ -68,7 +70,7 @@ Since 2.15.2, ticking **Overwrite existing records** on the "What to accept" ste
 
 Since 2.19.0 three more things the app keeps outside Health Connect travel with their category, between phones that both run 2.19.0 or later. An older phone never offers them, so it never sees them.
 
-- **Drinks and foods** you made travel with the hydration and nutrition categories. An unchanged one is already present. When both phones changed the same one, the later change wins; deleting one is a change like any other. One last changed before 2.19.0 is added where it is missing and never replaces one. Each phone keeps its own order of the list.
+- **Drinks and foods** you made travel with the hydration and nutrition categories. An unchanged one is already present. When both phones changed the same one, the later change wins; deleting one is a change like any other. One last changed before 2.19.0 is added where it is missing and never replaces one. Each phone keeps its own order of the list. Since 2.20.0 a drink carries every nutrient it has. 2.19.0 kept only eleven (energy, protein, carbohydrate, fat, fiber, sugar, saturated fat, sodium, potassium, calcium and caffeine), and a phone still on it receives those.
 - **Recording markers and the CoMaps guidance** of a workout travel with the workouts category, and are filed under the receiving phone's copy of that workout. A workout that already has markers on this phone keeps them.
 
 ## Files
@@ -92,6 +94,7 @@ The medical records category carries the FHIR records in Health Connect. It appe
 - A record is identified by its source, type, id, and content. An unchanged record counts as already present. When the phones hold two versions of one record, the one with the later edit time (`meta.lastUpdated`) wins, and a version without one never replaces the other. Records typed in OpenVitals carry that time.
 - Patient records go first. When they name someone other than the people on the receiving phone, or more than one person, that phone keeps none of the medical records from this sync, and the report says why. To move them anyway, export them on one phone and import them on the other, where the import checks the person with the user.
 - Saved documents travel only with the [Files](#files) category.
+- Since 2.20.0 the reminders to book a planned visit travel with this category too, whatever the range. They are kept in OpenVitals, not in Health Connect. The later change wins for each visit, and a reminder you removed travels as removed, so the other phone removes it as well. Both phones then remind.
 - The report's medical line counts records added, already here, skipped, and not added.
 
 See [Medical records](medical-records.md).
@@ -119,6 +122,8 @@ The transfer belongs to the wizard screen: switching to another app is fine, but
 ## Permissions
 
 Sync asks for nearby-device Bluetooth permissions, and for location on Android versions before 12 where classic Bluetooth discovery requires it. It then asks for the Health Connect read and write permissions for the record types it can exchange, and finally, on the host, for Android's discoverable window. It never asks for medical permissions.
+
+Since 2.20.0 that includes skin temperature, so the skin temperature records a watch or ring wrote can be copied to the other phone. OpenVitals otherwise only reads skin temperature: it asks for its write permission only for a sync or a [backup](backup.md) restore.
 
 ## Privacy
 

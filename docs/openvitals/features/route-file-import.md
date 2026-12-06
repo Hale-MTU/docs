@@ -6,14 +6,19 @@
 > **Navigation:** `Screen.SettingsDataImport`, `Screen.ActivityEntry`.
 > **Related:** [Feature map](feature-map.md), [FIT files import](fit-files-import.md), [Offline maps support](offline-maps-support.md), [Elevation correction](elevation-correction.md).
 
-OpenVitals can import GPX, KML, and KMZ route files from Activity Entry, preview the result, and save supported activities to Health Connect.
+OpenVitals can import GPX, KML, KMZ, and TCX files from Activity Entry, preview the result, and save supported activities to Health Connect.
 
 ## Supported Formats
 
 - GPX for route tracks and timestamps where present.
 - KML and KMZ for route geometry.
+- TCX for recorded activities, including indoor ones with no positions.
 
 FIT activity, course, and workout files are imported from Settings, Data Importers. See [FIT files import](fit-files-import.md).
+
+## Imported Series
+
+An imported activity carries the per-second series the file recorded, not just its geometry: heart rate, cadence, speed and, since 2.20.0, power. A TCX file gives power through Garmin's Watts extension, and a FIT file through its power meter's watts; zero is coasting and is kept. The workout's detail draws a Power chart after cadence.
 
 ## Import Flow
 
@@ -30,10 +35,12 @@ The review can include:
 
 ## Saved Data
 
-When saved, OpenVitals writes supported Health Connect exercise session data and related records such as route, distance, elevation, active calories, and total calories where permissions and data allow.
+When saved, OpenVitals writes supported Health Connect exercise session data and related records such as route, distance, elevation, heart rate, cadence, speed, power, active calories, and total calories where permissions and data allow.
 
 When elevation correction is on and imported tiles cover the whole route, the file's altitudes are replaced by tile heights before the elevation gain is computed. See [Elevation correction](elevation-correction.md).
 
 ## Export
 
-Every workout can be exported from the Export workout card on its detail screen. A workout with a GPS route offers two groups: **With the GPS route** has GPX, KMZ, and a FIT that carries the route, altitude and distance beside heart rate, speed and cadence; **Without the GPS route** has TCX, CSV, and a FIT with the session's totals and its heart rate, speed and cadence samples, and no location. A workout without a route offers the second group only.
+Every workout can be exported from the Export workout card on its detail screen. A workout with a GPS route offers two groups: **With the GPS route** has GPX, KMZ, and a FIT that carries the route, altitude and distance beside heart rate, speed, cadence and power; **Without the GPS route** has TCX, CSV, and a FIT with the session's totals and its heart rate, speed, cadence and power samples, and no location. A workout without a route offers the second group only.
+
+Since 2.20.0 a FIT export writes power on every record and the average and maximum power on each lap and on the session, and a TCX export writes it in Garmin's Watts extension. Up to 2.19.0 the FIT importer read a session's maximum power as its total ascent, so a ride with a power meter could show its peak watts as its climb; each now comes from its own field.

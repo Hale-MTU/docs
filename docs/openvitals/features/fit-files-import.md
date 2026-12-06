@@ -14,6 +14,12 @@ FIT files commonly come from fitness devices and activity platforms. OpenVitals 
 
 The activity type comes from the file's sport and sub-sport, as Garmin's profile names them. Yoga, pilates, stretching, breathwork, elliptical, stair climbing, pool and open water swimming, the racket and ball sports, hockey, scuba diving, HIIT, martial arts, dancing, rock climbing and ice skating import as themselves instead of a generic workout.
 
+## Imported Series
+
+An imported activity carries the per-second series the file recorded, not only its route: heart rate, cadence, speed and, since 2.20.0, a power meter's watts, where zero is coasting and is kept. Power is saved to Health Connect through the review form and the folder import alike, the workout's detail draws a Power chart after cadence, and a FIT or TCX export of the workout carries it out again, with average and maximum power on the FIT file's laps and session.
+
+Up to 2.19.0 a FIT session's maximum power was read as its total ascent, so a ride with a power meter could show its peak watts as its climb. Each now comes from its own field.
+
 ## Review Before Save
 
 Imported FIT files are not written immediately. The user reviews detected details, adjusts supported fields where needed, and then chooses whether to save the activity to Health Connect.

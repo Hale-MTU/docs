@@ -50,6 +50,7 @@ export default {
   'apple-health-import': 'Apple Health Import',
   'csv-import': 'CSV Import',
   'device-sync': 'Sync With Another Phone',
+  backup: 'Backup',
   'health-report-export': 'Health Report Export',
   'data-sharing': 'Share With Other Apps',
   'preloaded-beverage-nutrition': 'Preloaded Beverage Nutrition Reference',

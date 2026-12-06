@@ -34,12 +34,27 @@ Routes written by other apps are readable only with the Exercise routes permissi
 
 Since 2.17.0 the activity detail shows how long a workout spent in each of five heart rate zones, on the ACSM's intensity classes (Garber et al. 2011, table 4): very light, light, moderate, vigorous and near-maximal.
 
-- With a resting heart rate in the [body profile](settings-and-preferences.md), the zones are shares of the heart rate reserve, the span from resting to maximum: light from 30 %, moderate from 40 %, vigorous from 60 %, near-maximal from 90 %.
-- Without one, they are shares of the maximum heart rate: light from 57 %, moderate from 64 %, vigorous from 77 %, near-maximal from 96 %.
+- With a resting heart rate, the zones are shares of the heart rate reserve, the span from resting to maximum: light from 30 %, moderate from 40 %, vigorous from 60 %, near-maximal from 90 %. The resting rate is the one in the [body profile](settings-and-preferences.md). Since 2.20.0, when you have not entered one, it is the resting heart rate measured on the workout's day; up to 2.19.0 a measured one did not move the zones.
+- Without either, they are shares of the maximum heart rate: light from 57 %, moderate from 64 %, vigorous from 77 %, near-maximal from 96 %.
 - The maximum is the one you entered, else the highest reading of the year up to the workout when it is believable against the day's resting rate, else an age estimate (Gulati for women, Tanaka otherwise).
 - Limits you set yourself in the [Body Energy](body-energy.md) calibration win over all of this.
 
 The card names its basis: the maximum it used, or your own limits. A reading counts until the next one only when the two are at most five minutes apart, the same limit cardio load, intensity minutes and the calorie estimate use; the last reading counts for no time. OpenWatch places zones by the same rules, so one heart rate lands in the same zone in both apps.
+
+## Running Dynamics
+
+Since 2.20.0 a run recorded with OpenWatch's Wear OS watch app shows a **Running dynamics** card on its detail. OpenWatch works the figures out from the watch's motion sensors after the run, and OpenVitals reads them from OpenWatch on the phone. The card shows:
+
+- cadence;
+- step time variability;
+- ground contact and flight time, both estimates made at the wrist;
+- impact at the wrist;
+- arm swing and forearm angle;
+- impact balance and contact balance, left and right. The balance also reflects the arm the watch is worn on.
+
+Once there are three earlier runs with running dynamics in the last 90 days, each figure stands beside the mean of those runs (Ø); until then the card says the mean appears after three runs.
+
+This needs [OpenWatch](smartwatches.md#with-openwatch-installed) 0.7.0 or later, allowing OpenVitals to read your runs' dynamics; Settings, OpenWatch lists it with the rest of what OpenWatch allows. Health Connect has no record type for these figures, so OpenVitals reads the last 90 days of them from OpenWatch and keeps them on the phone; see [Privacy](../app/privacy.md#openwatch-on-the-same-phone).
 
 ## Calorie Estimates
 
