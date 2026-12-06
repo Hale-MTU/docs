@@ -219,8 +219,19 @@ works only inside the phone. OpenVitals is the first. Nothing travels over a net
   their battery, last sync and how it ended, and a request to sync one; your daily goals (steps, active
   energy, water), shared both ways and sent to your Wear OS watch for its rings, and the water
   goal to a Garmin watch's hydration widget; your choice of metric or imperial units, which
-  OpenWatch's screens then follow; keeping your watch streaming while the app
-  records an activity; and the watch's heart rate and steps while it does.
+  OpenWatch's screens then follow; keeping your watch streaming while the app records an activity,
+  or having your Wear OS watch record the workout itself, with its route where the watch has GPS
+  and you granted the watch app location, which OpenWatch then writes to Health Connect; the
+  watch's heart rate and steps while it does; and, once a workout the watch recorded for the app
+  ends, its summary: the time in each heart rate zone with the zones' bounds, its training load
+  (TRIMP) and how far your heart rate fell one and two minutes after the stop. The route itself
+  goes to Health Connect only, never to the app.
+- A connected app can also be allowed to hand OpenWatch its elevation tiles: public terrain
+  data, heights on a grid, which OpenVitals holds if you imported some there. OpenWatch keeps a
+  copy in its own storage and replaces the altitudes a Garmin watch recorded with the tiles'
+  where they cover the whole route. The tiles say which regions you have tiles for, nothing
+  else. They go one way, to OpenWatch, and the copy is deleted when the app stops sharing them,
+  is removed, or you switch this off for it.
 - An app allowed to see your devices also hears when OpenWatch wrote new data to Health
   Connect: which kinds of record (for example heart rate or weight) and the time they cover,
   never a value, so it knows when to read Health Connect again. The kinds alone say what your
