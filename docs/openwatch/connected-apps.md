@@ -15,6 +15,15 @@ Other apps on the same phone can ask to use OpenWatch through [OpenLink](../open
 
 An app whose signing certificate changes, a different app under the same name, starts over and has to ask again.
 
+The warning shows the first digits of the app's signing key. OpenVitals is signed with one of these two:
+
+| Where it came from | Signing key |
+| --- | --- |
+| Google Play | `20C6 E4EC E8D9 33ED` |
+| GitHub releases and nightly builds | `0416 C065 1543 E951` |
+
+Up to 0.6.0, OpenWatch held the wrong key for OpenVitals from Google Play, so that copy got the warning too. If your card shows `20C6 E4EC E8D9 33ED`, it is the real OpenVitals and you can allow it.
+
 ## What an app may be allowed
 
 | Permission | What it means |
