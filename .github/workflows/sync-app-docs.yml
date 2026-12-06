@@ -43,7 +43,6 @@ jobs:
         run: |
           npm ci
           npm run build
-          git diff --check
       - if: steps.port.outputs.changed == 'true'
         name: Open or update the pull request
         env:

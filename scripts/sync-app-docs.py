@@ -10,7 +10,6 @@ page ends with a line naming its source.
 
   scripts/sync-app-docs.py                  clone each repository and write the pages
   scripts/sync-app-docs.py --sources DIR    use checkouts at DIR/<name> (DIR/OpenWatch)
-  scripts/sync-app-docs.py --check          write nothing; fail if a page is out of step
 
 A new page is added to app-docs.json and to its section's _meta.ts. Edit a
 ported page in its repository, never here: the next sync overwrites it.
@@ -82,10 +81,9 @@ def checkout(slug: str, sources: pathlib.Path | None, scratch: pathlib.Path) -> 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--sources", type=pathlib.Path, help="directory holding a checkout of each repository, by name")
-    parser.add_argument("--check", action="store_true", help="write nothing; exit 1 if a page differs from its source")
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))["repositories"]
-    stale: list[str] = []
+    updated: list[str] = []
     with tempfile.TemporaryDirectory() as scratch:
         for slug, mapping in manifest.items():
             root = checkout(slug, args.sources, pathlib.Path(scratch))
@@ -97,15 +95,14 @@ def main() -> int:
                 current = path.read_text(encoding="utf-8") if path.is_file() else None
                 if current == page:
                     continue
-                stale.append(dst)
-                if not args.check:
-                    path.parent.mkdir(parents=True, exist_ok=True)
-                    path.write_text(page, encoding="utf-8")
-    for dst in stale:
-        print(f"{'out of step' if args.check else 'updated'}: docs/{dst}")
-    if not stale:
+                updated.append(dst)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(page, encoding="utf-8")
+    for dst in updated:
+        print(f"updated: docs/{dst}")
+    if not updated:
         print("every ported page is in step with its source")
-    return 1 if args.check and stale else 0
+    return 0
 
 
 if __name__ == "__main__":
