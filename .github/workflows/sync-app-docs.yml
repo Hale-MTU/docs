@@ -2,7 +2,10 @@
 # (scripts/app-docs.json, scripts/sync-app-docs.py). Once a day, and by hand,
 # it ports every listed page again; when one changed, it builds the site to
 # be sure it still builds, and opens a pull request from sync/app-docs, or
-# updates the one already open. Nothing reaches main without a merge.
+# updates the one already open. Nothing reaches main without a merge. When
+# no page changed, main already holds every page as its source has it (a
+# release ports them by hand), so a sync pull request still open has nothing
+# left to merge and is closed.
 #
 # A pull request opened with the workflow's token runs no other workflow, so
 # the build happens here. Opening it needs Settings, Actions, General,
@@ -33,6 +36,16 @@ jobs:
         run: |
           python3 scripts/sync-app-docs.py | tee "$RUNNER_TEMP/sync.txt"
           if git diff --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.port.outputs.changed == 'false'
+        name: Close a pull request main has caught up with
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          branch=sync/app-docs
+          if [ "$(gh pr view "$branch" --json state --jq .state 2>/dev/null)" = "OPEN" ]; then
+            gh pr close "$branch" --delete-branch --comment "Main already holds every ported page as its source has it; nothing is left to merge."
+            echo "::notice::Closed the pull request from $branch: main is in step with the sources."
+          fi
       - if: steps.port.outputs.changed == 'true'
         uses: actions/setup-node@v5
         with:
