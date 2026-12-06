@@ -4,7 +4,7 @@
 > **Audience:** Users and contributors.
 > **Implementation:** `features/medical`, `features/imports/medical`, `domain/medical`, `domain/usecase/ImportMedicalRecordsUseCase.kt`, `domain/usecase/ExportMedicalRecordsUseCase.kt`, `domain/usecase/SaveManualMedicalRecordUseCase.kt`, `healthconnect/MedicalRecords*`, `data/repository/MedicalRecordsRepositoryImpl.kt`, `data/repository/MedicalDocumentsRepositoryImpl.kt`, `data/local/medical`.
 > **Navigation:** `Screen.MedicalRecords`, `Screen.MedicalRecordCategory`, `Screen.MedicalRecordDetail`, `Screen.MedicalSources`, `Screen.MedicalDocuments`, `Screen.MedicalRecordEntry`, `Screen.SettingsMedicalImport`; widget `MEDICAL_RECORDS`.
-> **Related:** [Feature map](feature-map.md), [Apple Health import](apple-health-import.md), [Permissions](../app/permissions.md), [Health Connect](../app/health-connect.md), [Health report export](health-report-export.md), [Privacy](../app/privacy.md).
+> **Related:** [Feature map](feature-map.md), [Apple Health import](apple-health-import.md), [Permissions](../app/permissions.md), [Health Connect](../app/health-connect.md), [Health report export](health-report-export.md), [Medications](medications.md), [Privacy](../app/privacy.md).
 
 Medical records shows, imports, adds and exports the medical records Health Connect holds: vaccines, allergies, lab results and more. Health Connect stores them in the FHIR format, the standard health systems exchange records in. Everything happens on the phone.
 
@@ -46,6 +46,10 @@ Places, organisations and drug definitions appear inside the records that name t
 A record shows its main fields, its source, and its raw FHIR, which can be selected and copied. Codes are shown as words, dates in the phone's format, and a code with no words by its code system's short name.
 
 A lab result or vital sign shows its value, its unit and its reference range as text. A High or Low flag appears only when the lab set it. OpenVitals computes nothing from the values.
+
+A medication or a prescription shows its dosage as written and, where the record gives them, the dose, how often it is taken, the route, the reason and its note. A medication with an end date shows the period it covers. How often is put into words from the record's own numbers: "2 times every day", "Every 8 hours", the days of the week, the times of day, "As needed". A timing those words cannot say, such as one counted in minutes, shows the record's own text for it, or appears only in the raw FHIR. A drug definition shows its form and each ingredient with its strength.
+
+A medication or a prescription also offers **Track this medication**, which opens the [medications](medications.md) editor filled from the record, so OpenVitals can remind you of its doses and log them. A tracked record shows **Open in Medications**.
 
 A reference to another record shows that record's name when it can be read. When its category is declined, the row says that access is needed.
 
@@ -121,8 +125,9 @@ Every kind of record Health Connect holds can be typed in. The **+** button on t
 
 - **Vaccine:** the name, completed or not done, the date given, and a lot number.
 - **Allergy:** the substance, active, inactive or resolved, when it began, the reaction, and how serious it is.
-- **Medication:** the name, active, completed, intended, stopped, on hold or not taken, since when, and the dosage. It is a FHIR MedicationStatement: what the person takes.
+- **Medication:** the name, active, completed, intended, stopped, on hold or not taken, since when, until when, and how it is taken. It is a FHIR MedicationStatement: what the person takes. The end may lie after today, for a course still running, but not before the start.
 - **Prescription:** the medication, active, on hold, completed, stopped, cancelled or draft, the day it was prescribed, how to take it, and who prescribed it. It is a FHIR MedicationRequest with the intent `order`.
+- **How a medication or a prescription is taken:** the dosage in words and, beside it, all optional: the dose each time with its unit, how many times in how many hours, days, weeks or months, whether it is taken only when needed, the route, and the reason. They are saved as FHIR's own dosage fields, so another app reading the record gets numbers and not only a sentence. A dose or a count that is typed has to be a number above zero.
 - **Condition:** the name, active, recurrence, relapse, in remission, resolved or inactive, and when it began.
 - **Visit:** what it was, its status (finished, planned, arrived, triaged, in progress, on leave or cancelled), the setting (outpatient, emergency, inpatient, acute or non-acute inpatient, observation stay, short stay, pre-admission, home visit, virtual or in the field), the date, the reason, the doctor, the clinic or hospital, and the place. It is a FHIR Encounter.
 - **Procedure:** the name, completed, in preparation, in progress, on hold, stopped or not done, the date, the reason, who performed it, the clinic or hospital, and the place.
@@ -146,7 +151,7 @@ Every kind but a visit, a doctor, a doctor's role, a clinic, a place and the per
 
 Records typed in go to one source, "Entered in OpenVitals". Each one points at the owner's own Patient record, which the first entry writes. Its name and birth date come from a Patient record OpenVitals can read. When there is none, the first entry asks for a name once, and a birth date if the user wants.
 
-A record typed in here can be edited from its detail screen. Fields the form does not show are kept. Each save records its time in the record, so phone-to-phone sync can tell which edit is newer.
+A record typed in here can be edited from its detail screen. Fields the form does not show are kept. That holds inside a dosage too: a second dosage, a site, a rate, an instruction for the patient, the days and times of day, and a code beside a route or a reason that you left alone all stay as they were. Each save records its time in the record, so phone-to-phone sync can tell which edit is newer.
 
 ## Exporting
 
@@ -158,7 +163,7 @@ A shared file is kept in the app's cache until the next export replaces it.
 
 ## In the health report
 
-The health report builder in Settings has a **Medical records** option. The section lists every allergy, condition and medication with its recorded status, and the vaccines and lab results dated in the report's range, labs with their value and the flag the lab set. It asks for no permission and names what access kept out. See [Health report export](health-report-export.md).
+The health report builder in Settings has a **Medical records** option. The section lists every allergy, condition and medication with its recorded status, a medication's dosage beside its name, and the vaccines and lab results dated in the report's range, labs with their value and the flag the lab set. It asks for no permission and names what access kept out. See [Health report export](health-report-export.md).
 
 ## Saved documents
 
@@ -166,7 +171,7 @@ When the switch on the Confirm step is on, OpenVitals keeps the imported file on
 
 Kept files stay in the app's private storage. They are not backed up, and they are deleted when the app is uninstalled. The same file kept twice is one copy. A file can hold more than the records taken from it, such as names, identifiers and notes.
 
-The **Saved documents** row on the records home lists each file with its date, size and record count, and the space they use. A file can be opened in a viewer app on the phone, saved elsewhere, shared, or deleted. A record that came from a kept file has an **Open original document** action. Deleting a file does not delete its records, and deleting records does not delete the file. Saved documents do not travel with phone-to-phone sync.
+The **Saved documents** row on the records home lists each file with its date, size and record count, and the space they use. A file can be opened in a viewer app on the phone, saved elsewhere, shared, or deleted. A record that came from a kept file has an **Open original document** action. Deleting a file does not delete its records, and deleting records does not delete the file. Saved documents travel with phone-to-phone sync only in its Files category, which is off unless you choose it.
 
 ## Phone-to-phone sync
 
@@ -176,7 +181,7 @@ The **Saved documents** row on the records home lists each file with its date, s
 - Each record keeps its source. The receiving phone files it into its own source for the same origin and runs the import checks. A source another app keeps there is left alone.
 - An unchanged record counts as already present. When the two phones hold different versions of a record, the one with the later edit time wins. A version with no edit time never replaces another.
 - Patient records go first. When they name someone other than the people on the receiving phone, or more than one person, that phone keeps none of the medical records from the sync, and the report says why. Export and import them to move them anyway: the import checks the person with you.
-- Saved documents stay on their phone.
+- Saved documents travel only with the [Files](device-sync.md#files) category, with the records they gave.
 
 ## Added by OpenVitals
 
@@ -184,4 +189,4 @@ This screen lists the sources OpenVitals added, each with its record count, FHIR
 
 ## Privacy
 
-Records stay in Health Connect. OpenVitals keeps no copy of them, and the only value it stores about them is that its first permission request has happened. A file you choose to keep from an import is the one thing OpenVitals stores itself. A file leaves the phone only when the user saves or shares it. See [Privacy](../app/privacy.md).
+Records stay in Health Connect. Since 2.19.0 OpenVitals also keeps them in its [local copy of Health Connect](../app/health-connect.md#the-local-copy), like every other record it may read, so the screens open without waiting on Health Connect; the copy of other apps' records of a category is removed when you take back read access to it. Besides that, a file you choose to keep from an import is the one thing OpenVitals stores itself. A file leaves the phone only when the user saves or shares it. See [Privacy](../app/privacy.md).

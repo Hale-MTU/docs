@@ -37,7 +37,7 @@ Metric-specific settings include:
 
 ## Goals And Reminders
 
-Settings expose local goals and reminders for supported metric families, including hydration, mindfulness, and cycle reminders.
+Settings expose local goals and reminders for supported metric families, including hydration, mindfulness, and cycle reminders. A Medications row opens the [medications](medications.md) screen, where medication reminders are turned on.
 
 Goals and reminders are local app preferences. They help shape guidance and notifications but do not create Health Connect health records by themselves.
 
@@ -50,6 +50,8 @@ Settings > Cycle holds the tracking contexts (PMS, PMDD, endometriosis, PCOS, pe
 Health Connect settings show permission categories, missing access, and actions for requesting or opening Health Connect permission management.
 
 OpenVitals asks for read permissions for dashboard and detail views. Write permissions are requested only when a user enters, imports, records, edits, or deletes data that needs them.
+
+Since 2.19.0 a **Local copy** card sits under the Health Connect switch: when the copy OpenVitals keeps of Health Connect was last updated, whether it is still copying your history or everything is synced, how many records it holds and its size, what is waiting to be saved in Health Connect or was refused by it, and **Rebuild from Health Connect**. See [The Local Copy](../app/health-connect.md#the-local-copy).
 
 ## Data Importers And Sensors
 

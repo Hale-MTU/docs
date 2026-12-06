@@ -74,9 +74,13 @@ Licence and attribution are the user's responsibility.
 3. Go to Settings, Activities, Elevation correction.
 4. Tap Import elevation tile and pick a file. Repeat for each tile.
 5. Leave Correct altitude from tiles switched on.
-6. Import a route file, sync a watch, or finish a GPS recording. The review screen and the activity's elevation profile now come from the tile.
+6. Import a route file or finish a GPS recording. The review screen and the activity's elevation profile now come from the tile.
 
 The import copies the file into app storage and validates its size. It takes about a second.
+
+## Activities From A Watch
+
+If you use OpenWatch for a Garmin watch, there is nothing more to import: OpenVitals hands these tiles to OpenWatch while Correct altitude from tiles is on, and OpenWatch corrects the activities the watch records. Open OpenVitals once after importing a tile so OpenWatch receives it. This needs OpenVitals 2.19.0 and OpenWatch's release after 0.6.0. See [Elevation Correction](../features/elevation-correction.md#watch-activities-from-openwatch).
 
 ## Coverage And Skipped Routes
 

@@ -19,7 +19,7 @@ OpenVitals does not require:
 - OpenVitals analytics.
 - Ads.
 
-Health data is read from and written to Health Connect on device. OpenVitals stores local preferences such as widget order, goals, reminders, calibration, and display choices.
+Health data is read from and written to Health Connect on device, through a [local copy of Health Connect](../app/health-connect.md#the-local-copy) that OpenVitals keeps in its private storage. OpenVitals also stores local preferences such as widget order, goals, reminders, calibration, and display choices.
 
 ## Internet Boundary
 

@@ -30,7 +30,7 @@ The screen also lists every app that asked: what it may read now, when it last a
 | Cycle | periods, fertility signs, predictions, the cycle journal, pill intakes. Journal notes are never shared. |
 | Sexual activity | sexual activity records. A group of its own, because it is the most private. |
 
-Medical records are never shared. Another app can only read: it cannot change or delete anything in OpenVitals.
+Medical records and [medications](medications.md) are never shared. Another app can only read: it cannot change or delete anything in OpenVitals.
 
 ## When an app gets less than it asked for
 
@@ -38,7 +38,7 @@ Every answer says why data may be missing:
 
 - **Sharing is off.** Turn the switch on.
 - **Background reads are not allowed.** Allow them on the sharing screen. What OpenVitals stores itself, such as Body Energy and the cycle journal, still arrives.
-- **Health Connect asked OpenVitals to slow down.** The app can try again in a few minutes.
+- **Health Connect asked OpenVitals to slow down.** The app can try again in a few minutes. Since 2.19.0 OpenVitals answers from its [local copy of Health Connect](../app/health-connect.md#the-local-copy), so this happens only for a range the copy does not hold yet.
 - **OpenVitals lacks a Health Connect permission**, or a read failed. The rest of the answer is still right.
 
 Without Health Connect's history access, OpenVitals can share the last 30 days only, and says where the data starts.

@@ -2,7 +2,7 @@
 
 Health Connect is Android's on-device health data store. OpenVitals reads records from Health Connect and writes only entries the user explicitly saves, imports, records, edits, or deletes.
 
-OpenVitals does not replace Health Connect and does not keep a separate cloud copy of health records.
+OpenVitals does not replace Health Connect and does not keep a separate cloud copy of health records. Since 2.19.0 it keeps a local copy on the phone of what it may read, so its screens open without waiting on Health Connect; see [The Local Copy](#the-local-copy).
 
 ## Read Coverage
 
@@ -37,7 +37,7 @@ Large Apple Health imports run as explicit user-started background work with pro
 Where Health Connect offers medical records, OpenVitals reads and writes them in the FHIR format:
 
 - Read: vaccines, allergies, conditions, medications, lab results, procedures, visits, vital signs, pregnancy, social history, personal details, and practitioner details. Each category has its own permission.
-- Write: records the user imports from a FHIR file or an Apple Health export. OpenVitals deletes only the records and sources it wrote, when the user asks.
+- Write: records the user imports from a FHIR file or an Apple Health export, records the user types in, and the medications tracked in OpenVitals (see [Medications](/openvitals/features/medications)). OpenVitals deletes only the records and sources it wrote, when the user asks.
 
 Medical records need Android 14 or newer, with a Health Connect module that supports them. Android 13 and older never get them. OpenVitals asks for these permissions only inside its Medical records area, never together with other permissions. See [Medical records](/openvitals/features/medical-records).
 
@@ -45,7 +45,29 @@ Medical records need Android 14 or newer, with a Health Connect module that supp
 
 Health Connect may limit how much historical data an app can read unless Health history access is granted.
 
-OpenVitals can request Health history and background-read access where Android and Health Connect support them. Long reads are chunked and spaced out to stay inside Health Connect's rate limits. When Health Connect does refuse a read, the dashboard says so in a banner, counts down, and asks again for the tiles it could not fill; a refusal that repeats makes it wait longer each time. On Android 13, where Health Connect is a separate app with a stricter limit, a fresh install may take a few minutes to fill every tile.
+OpenVitals can request Health history and background-read access where Android and Health Connect support them. History decides how far back the app's local copy of Health Connect reaches; background read lets it keep that copy up to date while the app is closed. Screens read the copy, so once it is filled they open without asking Health Connect, and a rate limit does not empty them. Filling it the first time reads the newest days of every data type first, then goes back through the history over the next few openings.
+
+Reads that still reach Health Connect are chunked and spaced out to stay inside its rate limits. When Health Connect does refuse a read, the dashboard says so in a banner while a tile waits for it, counts down, and asks again for the tiles it could not fill; a refusal that repeats makes it wait longer each time. Meanwhile a total keeps the last value it had instead of going empty. On Android 13, where Health Connect is a separate app with a stricter limit, a fresh install may take a few minutes to fill every tile.
+
+## The Local Copy
+
+OpenVitals keeps a copy of the Health Connect records it may read, medical records included, in its own private storage on the phone. Screens read the copy instead of asking Health Connect each time, so they open quickly.
+
+- **What it holds.** The records of the data types you allow OpenVitals to read, as Health Connect gave them, as far back as Health Connect allows, and nothing Health Connect did not give. The one addition is your heart rate added up by the minute from those records, so the heart rate statistics of a week, month or year open fast, with the same numbers Health Connect gives.
+- **When it is updated.** Each time you open the app, and every hour in the background when you have allowed background reads. What other apps wrote meanwhile arrives with that update. While you pause Health Connect in OpenVitals, the copy is not updated and the screens keep showing what it holds.
+- **Saving and importing.** A record you save, edit or import goes to the copy first and is shown at once, then is given to Health Connect straight after. While Health Connect refuses, its rate limit runs, or a write permission is missing, the record waits in the copy, is shown everywhere, and goes to Health Connect later. Imports therefore never pause or stop for Health Connect's rate limit; their records reach Health Connect over the following minutes or hours. Medical records are the exception: they are written to Health Connect directly and copied after.
+- **Taking back access.** When you take back read access to a data type, the copy of other apps' records of that type is removed. Records OpenVitals wrote stay, as they do in Health Connect.
+- **A new phone.** The copy is left out of a transfer to a new phone and out of cloud backup. The new phone builds its own from Health Connect.
+
+Settings, Health Connect has a **Local copy** card:
+
+- when the copy was last updated, and whether it is still copying your history or everything is synced with Health Connect;
+- how many records it holds and how much space it takes;
+- that the copy is not updated while Health Connect is paused;
+- background read and history access, offered when they are missing: background read keeps the copy up to date while OpenVitals is closed, and history lets it go back further than 30 days;
+- how many records are waiting to be saved in Health Connect, with the write permission the waiting ones need;
+- the records Health Connect refused, with **Discard refused records**;
+- **Rebuild from Health Connect**, which fills the copy again from the start and keeps what is still waiting to be saved.
 
 ## Routes
 

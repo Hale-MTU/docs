@@ -84,7 +84,7 @@ Imported workouts are OpenVitals' own: they appear in the activity list and deta
 
 A workout is identified by its start instant, deliberately not by its values: a re-import of the same file replaces every workout and reports them as having replaced an earlier import; a corrected distance, title or type replaces the earlier record. Two workouts starting at the same instant collapse into one, and a row deleted from the file leaves its workout in place until it is deleted in the app.
 
-The confirm step asks for the session write permission and, for each total column in the file, that total's write permission. Workouts are written through the same path as the route and FIT bulk import, in batches, with the same quota pauses. The result's "Workouts" tally counts sessions, one per row, not the totals and the series beside them.
+The confirm step asks for the session write permission and, for each total column in the file, that total's write permission. Workouts are written through the same path as the route and FIT bulk import, in batches. The result's "Workouts" tally counts sessions, one per row, not the totals and the series beside them.
 
 ## Blood Pressure
 
@@ -198,7 +198,7 @@ The step will not continue until the mapping is valid. It reports a missing or d
 
 An imported record is identified by its measurement type and its instant, deliberately not by its value. A steps row uses its start instant, like every other metric, so a re-import with a corrected end replaces the record. Health Connect replaces a record when an incoming one carries the same identifier, so:
 
-- Re-importing an unchanged file changes nothing and reports those records as having replaced an earlier import. That count needs Health Connect to be readable for the record's type; when it is not, for a missing read permission or a spent quota, the records are written all the same and reported as not checked first, and the replaced count is a lower bound.
+- Re-importing an unchanged file changes nothing and reports those records as having replaced an earlier import. That count needs Health Connect to be readable for the record's type; when it is not, for a missing read permission say, the records are written all the same and reported as not checked first, and the replaced count is a lower bound.
 - Re-importing a file with a corrected value replaces the old record instead of leaving two measurements at the same instant.
 - Re-exporting the same history with reordered columns, or in different units, resolves to the same records.
 
@@ -208,7 +208,7 @@ Foods are the exception, because two foods eaten at the same time are both real.
 
 CSV-imported records use their own identifier namespace, so they can never collide with Apple Health import records.
 
-If Health Connect refuses a batch because the app's write quota is spent, the import does not stop: it pauses, says how long until the next attempt, and writes the same batch again. The pauses grow from 15 seconds to 5 minutes, since the quota refills continuously; an accepted write resets them. A million-row heart rate export is a few thousand writes, more than one quota window allows, so a large file simply takes longer and the report counts the pauses and the time they took. Cancel works during a pause. Only when half an hour of pausing brings no accepted write does the import stop and say so; running it again later starts from the top and recognizes what already landed.
+Since 2.19.0 the records are saved in OpenVitals' local copy of Health Connect and handed to Health Connect from there, as fast as it takes them, during the import and after it. A Health Connect rate limit therefore never pauses or stops the import: a million-row heart rate export finishes at the speed the file can be read, and what Health Connect has not taken yet waits in the copy, shown under Local copy in Settings, Health Connect. See [The Local Copy](../app/health-connect.md#the-local-copy).
 
 ## Reports
 

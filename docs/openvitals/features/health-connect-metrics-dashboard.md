@@ -18,6 +18,10 @@ OpenVitals treats Health Connect as the source of truth. The dashboard reads gra
 
 The dashboard is editable: tiles can be reordered by drag, hidden, and added back from a tray. On top of the saved order, tiles with no data for the selected day sink below the ones with data. They stay visible so the metric is discoverable, but the metrics actually being measured lead without manual reordering. A tile that is still loading holds its place, and edit mode always shows the true saved order.
 
+In edit mode the pencil becomes a check: tap it to finish, or press Back, which leaves edit mode before it leaves the screen. Changes save as you make them. While you drag a tile, the grid under your finger makes room for it and shows a dashed outline where it will land; over the other section or another page, the tile it would trade places with is highlighted. Since 2.19.0.
+
+A Medications tile joins the dashboard once you track a medication: the doses not yet logged, else the time of the next dose, else how many were taken. See [Medications](medications.md).
+
 ## Tile Sizes
 
 Since 2.18.0 each tile has a size on the dashboard's two-column grid: Small, Tall, Wide or Large. In edit mode a tile opens a Widget size sheet that draws it at each size it allows. The two rings start tall and every other tile small, so a layout you never touched looks as it did.

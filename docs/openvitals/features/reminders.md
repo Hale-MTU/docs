@@ -2,9 +2,9 @@
 
 > **Status:** Current implemented behavior.
 > **Audience:** Users and contributors.
-> **Implementation:** `features/hydration/reminders`, `features/mindfulness/reminders`, `features/cycle/reminders`, `features/settings`.
-> **Navigation:** hydration detail, mindfulness detail, Settings > Cycle, reminder-related settings.
-> **Related:** [Feature map](feature-map.md), [Hydration](hydration.md), [Mindfulness](mindfulness.md), [Cycle tracking](cycle-tracking.md).
+> **Implementation:** `features/hydration/reminders`, `features/mindfulness/reminders`, `features/cycle/reminders`, `features/medications/reminders`, `core/reminders`, `features/settings`.
+> **Navigation:** hydration detail, mindfulness detail, Settings > Cycle, the medications screen, reminder-related settings.
+> **Related:** [Feature map](feature-map.md), [Hydration](hydration.md), [Mindfulness](mindfulness.md), [Cycle tracking](cycle-tracking.md), [Medications](medications.md).
 
 OpenVitals reminders are local device notifications for supported wellness workflows.
 
@@ -24,10 +24,26 @@ Settings > Cycle holds three local cycle reminders, off by default: a daily chec
 
 When the contraceptive pill is tracked, a daily reminder fires on taking days at the chosen time and skips pause days. It stays quiet once today's pill is marked as taken, from the cycle screen or from the notification's own Taken action. It has its own switch and follows the cycle reminders' visibility setting.
 
+## Medication Reminders
+
+Since 2.19.0, [medication](medications.md) reminders are off until turned on from the medications screen, which asks for the notification permission first. A dose that came due before they were turned on is not announced.
+
+- **One notification per time of day.** The medications due at 08:00 share one notification. With one medication it reads its name and amount; with several it lists them.
+- **Three buttons:** Taken, Skip, and In 10 minutes. With several medications the first two read All taken and Skip all. A button acts on the day, the time and the medications its notification showed, so a tap after midnight logs last night's dose, and never a medication added since.
+- **A button does not overwrite the app.** Taken and Skip write only where nothing was said of the dose yet.
+- **A follow-up, once,** half an hour after the first, when the dose is still not logged. It can be turned off.
+- **A snooze** takes the notification away and brings it back ten minutes later, with a sound.
+- **Only the latest dose of a medication has a notification.** When the evening dose comes due, a morning one still unanswered goes; it shows in the app as not logged.
+- **A late alarm still announces the dose,** worded "Scheduled for 08:00", up to four hours late, and never past half the way to that medication's next dose. Later than that, the dose is only recorded as never announced.
+- **The lock screen** shows that a medication reminder is there and when it was for. It never shows a medication's name.
+- **After a restart or an app update** the notifications still worth showing are put back, quietly. Coming back to the app does not bring back one that was swiped away.
+
+No exact-alarm permission is used. The moment to wake at is given to Android twice: once as an alarm allowed while the phone idles, and once as an alarm to be delivered within a ten-minute window. Android may still deliver either late, most of all while saving battery. When any reminder of the last seven days arrived more than fifteen minutes late or not at all, the medications screen says how many.
+
 ## Android Permissions
 
-On Android versions that require it, OpenVitals asks for notification permission before showing reminders. Boot completion permission is used to restore local schedules after a reboot, an app update, or a clock or time-zone change.
+On Android versions that require it, OpenVitals asks for notification permission before showing reminders. Boot completion permission is used to restore local schedules after a reboot, an app update, or a clock or time-zone change. Hydration, mindfulness, cycle and medication reminders are restored the same way. A medication dose is known by its day and time on the clock, so after a change of time zone a dose already announced is not announced as new.
 
 ## Privacy
 
-Reminder preferences are stored locally. Reminders do not upload health data and do not require an OpenVitals account.
+Reminder preferences are stored locally. Reminders do not upload health data and do not require an OpenVitals account. Medication reminders never name a medication on the lock screen.

@@ -4,15 +4,15 @@
 > **Audience:** Users and contributors.
 > **Implementation:** `features/reports`, `data/repository/report`, `domain/report`.
 > **Navigation:** `Screen.SettingsDataImport`, then `Screen.SettingsReportExport`.
-> **Related:** [Feature map](feature-map.md), [Settings and preferences](settings-and-preferences.md), [Heart and vitals](heart-and-vitals.md).
+> **Related:** [Feature map](feature-map.md), [Settings and preferences](settings-and-preferences.md), [Heart and vitals](heart-and-vitals.md), [Medications](medications.md).
 
-Health report export builds a PDF of your health data straight from Health Connect: pick the metrics, a detail level, and how far back to go, and OpenVitals produces a document you can hand to a doctor or keep for your records. The report is generated entirely on the device with the platform's own PDF engine - nothing leaves the phone unless you share it.
+Health report export builds a PDF of your Health Connect data, read from OpenVitals' [local copy](../app/health-connect.md#the-local-copy) of it: pick the metrics, a detail level, and how far back to go, and OpenVitals produces a document you can hand to a doctor or keep for your records. The report is generated entirely on the device with the platform's own PDF engine - nothing leaves the phone unless you share it.
 
 ## Building a Report
 
 1. **Pick metrics.** All exportable metrics your Health Connect provider supports are listed, grouped by section.
    Under Nutrition, after hydration, calories in, protein, carbohydrates, fat and caffeine, every other nutrient Health Connect stores is listed under the nutrition screen's own headings: Carbohydrates (dietary fibre, sugar), Fats (energy from fat, the fatty acids, cholesterol), Vitamins and Minerals. Each is a metric of its own. Ticking a heading ticks its whole group, or clears it when all of it is already ticked. Select all leaves these nutrients out, so a full report gains only the ones you ask for, and keeps any you had already ticked.
-2. **Pick detail and range.** Daily, weekly, or monthly buckets; a preset lookback (30, 90, 180, or 365 days) or a custom start and end date. Where Health Connect offers medical records, a **Medical records** option sits under the metrics; Select all never ticks it, and a report can hold medical records alone.
+2. **Pick detail and range.** Daily, weekly, or monthly buckets; a preset lookback (30, 90, 180, or 365 days) or a custom start and end date. Where Health Connect offers medical records, a **Medical records** option sits under the metrics; Select all never ticks it, and a report can hold medical records alone. Once a medication is tracked in OpenVitals, a **Medications** option sits there too. It needs no access, Select all never ticks it, and on its own it makes the report a list of medications, titled Medications. **Export the list as a PDF** on the [medications](medications.md) screen opens the builder with that option ticked and nothing else.
 3. **Build.** Progress shows the metric being read, and the build can be cancelled. A metric that fails or times out costs its own section, never the report.
 4. **Share or save.** The finished PDF can be shared to any app or saved through the system file picker.
 
@@ -28,7 +28,8 @@ Every metric gets a chart (bars for totals, a min-max banded trend line for aver
 - **Body metrics** show their change over the range; **body temperature** lists every reading.
 - **Skin temperature** is printed as a signed variation from the device's baseline, the way the [skin temperature screen](heart-and-vitals.md#skin-temperature) shows it, not as a temperature.
 - **Nutrient breakdown:** each nutrient gets the same chart, stats and table as any other metric, printed in the unit a nutrition label uses: fibre, sugar and the fats in g; sodium, potassium or vitamin C in mg; vitamin D, B12 or selenium in µg; energy from fat in kcal. Amounts under ten keep one decimal.
-- **Medical records**, when chosen, come last: every allergy, condition and medication with its recorded status, and the vaccines and lab results dated in the range, labs with their value and the flag the lab set. Records are shown as received. See [Medical records](medical-records.md).
+- **Medical records**, when chosen, come after the metrics: every allergy, condition and medication with its recorded status, a medication's dosage beside its name (the dosage as the record words it, else the dose each time), and the vaccines and lab results dated in the range, labs with their value and the flag the lab set. Records are shown as received. See [Medical records](medical-records.md).
+- **Medications**, when chosen, come last: the medications tracked in OpenVitals that were being taken at some time in the range, by name with their strength. Those still in use show how they are taken, in words; those archived, or past their last day, show that day. Each has three counts for the range: doses taken, skipped, and not logged. A dose not logged came due with nothing said of it, which is not proof that it was missed, and the section says so. No share of doses taken is worked out. A medication that began after the range or ended before it is left out. See [Medications](medications.md).
 
 ## Honest About What Is Missing
 

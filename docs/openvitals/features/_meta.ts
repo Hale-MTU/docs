@@ -28,6 +28,7 @@ export default {
   hydration: 'Hydration',
   mindfulness: 'Mindfulness',
   'cycle-tracking': 'Cycle Tracking',
+  medications: 'Medications',
   'medical-records': 'Medical Records',
   statistics: 'Statistics',
   '---log-import-record': {

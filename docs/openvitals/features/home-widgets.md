@@ -4,9 +4,9 @@
 > **Audience:** Users and contributors.
 > **Implementation:** `features/homewidgets`.
 > **Navigation:** Android launcher widget configuration activities; dashboard widgets in `DashboardWidgetId`.
-> **Related:** [Feature map](feature-map.md), [Health Connect metrics dashboard](health-connect-metrics-dashboard.md), [Daily readiness](daily-readiness.md).
+> **Related:** [Feature map](feature-map.md), [Health Connect metrics dashboard](health-connect-metrics-dashboard.md), [Daily readiness](daily-readiness.md), [Medications](medications.md).
 
-OpenVitals provides Android home screen widgets for quick health summaries and fast beverage logging.
+OpenVitals provides Android home screen widgets for quick health summaries, today's medication doses, and fast beverage logging.
 
 ## Widget Types
 
@@ -16,6 +16,7 @@ OpenVitals provides Android home screen widgets for quick health summaries and f
 - Configurable metric summary widgets.
 - Quick beverage logging widgets.
 - Cycle.
+- Medications.
 - Start workout.
 
 Metric widgets are configured when the widget is added. They show selected OpenVitals dashboard metrics without turning the launcher widget into a second dashboard screen.
@@ -23,6 +24,14 @@ Metric widgets are configured when the widget is added. They show selected OpenV
 ## Cycle Widget
 
 The cycle widget starts concealed. Revealed, it shows the recorded cycle day, the estimated range of the next period, and whether today is logged. It never shows notes, symptoms, mood, or energy, and it redraws after midnight. Tapping it opens the Log chooser for today. See [Cycle tracking](cycle-tracking.md).
+
+## Medications Widget
+
+Since 2.19.0 the medications widget shows one figure for today: the doses that came due with nothing said of them, else the time of the next dose, else how many were taken. Made taller, it adds a line for each time of the day with how it stands: taken, skipped, not logged or upcoming. A tap opens the [medications](medications.md) screen, where a dose is logged; the widget logs nothing itself.
+
+It shows no medication names. A home screen is seen by whoever is near the phone, and the times are enough for the person who takes them.
+
+It is redrawn when a medication or a dose changes, whoever changed it (a screen, a reminder's button, a sync), at local midnight, and at the regular widget refresh. Between those it can be behind the clock: a dose that came due ten minutes ago may still read as upcoming. Its data is the app's own, so it needs no Health Connect permission and is drawn even where Health Connect is not available.
 
 ## Start Workout
 
@@ -40,7 +49,7 @@ Widgets read from Health Connect-backed repositories and local derived calculati
 
 ## Refresh Behavior
 
-Widgets refresh from the same app-local data paths used by the dashboard and detail screens. While at least one widget is placed, a background job re-reads Health Connect and redraws every widget on the interval chosen in Settings > Display (15, 30, 60 or 120 minutes; 30 by default), with Android choosing the exact moment; the widgets also redraw when the dashboard finishes loading today. If permissions are missing, data is unavailable, or Health Connect cannot be reached, widgets show a limited state instead of inventing values.
+Widgets refresh from the same app-local data paths used by the dashboard and detail screens. While at least one widget is placed, a background job re-reads the data and redraws every widget on the interval chosen in Settings > Display (15, 30, 60 or 120 minutes; 30 by default), with Android choosing the exact moment; the widgets also redraw when the dashboard finishes loading today. If permissions are missing, data is unavailable, or Health Connect cannot be reached, widgets show a limited state instead of inventing values.
 
 ## Privacy
 

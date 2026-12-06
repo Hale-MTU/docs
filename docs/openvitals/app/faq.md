@@ -4,7 +4,7 @@
 
 No. The local OpenVitals app does not ship app-level internet permission and does not upload health data to an OpenVitals server.
 
-Health data is read from Health Connect on device. Entries explicitly saved by the user are written back to Health Connect.
+Health data is read from Health Connect on device. OpenVitals keeps a local copy of what it reads, in its private storage on the phone, so screens open without waiting on Health Connect; see [The Local Copy](health-connect.md#the-local-copy). Entries explicitly saved by the user are written back to Health Connect.
 
 ## Can Another App Read My OpenVitals Data?
 
@@ -24,7 +24,9 @@ Cycle data is sensitive. OpenVitals requests cycle permissions as their own Heal
 
 Health Connect restricts access to older records unless Health history access is granted. Open Health Connect permissions and grant history access if older data should be included.
 
-Long reads can also hit Health Connect rate limits. When that happens the dashboard shows a banner with a countdown and reloads the missing tiles by itself once Health Connect answers again; there is no need to pull to refresh, which only spends more of the limit.
+OpenVitals copies your Health Connect data into its local copy newest first: the recent days of every data type come first, then it goes back through the history over the next few times you open the app. Settings, Health Connect, Local copy says whether it is still copying your history.
+
+Until the copy reaches a range, that range is read from Health Connect, which can refuse for its rate limit. When that happens the dashboard shows a banner with a countdown while a tile waits, and reloads the missing tiles by itself once Health Connect answers again; there is no need to pull to refresh, which only spends more of the limit.
 
 ## Can OpenVitals Edit Records From Other Apps?
 
@@ -56,7 +58,7 @@ Notification permission is used for:
 
 - Persistent activity recording notifications.
 - User-started Apple Health import progress.
-- Optional hydration and mindfulness reminders.
+- Optional hydration, mindfulness, cycle and medication reminders.
 
 Reminders are local and optional.
 

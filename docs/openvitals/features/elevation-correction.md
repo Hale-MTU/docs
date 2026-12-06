@@ -12,11 +12,23 @@ For where to get tiles and how to import them, see [Add elevation tiles](../how-
 
 ## What Gets Corrected
 
-Correction runs when a file is imported: GPX, TCX, KML, KMZ, and FIT files from Settings, Data Importers and Activity Entry, a folder of FIT files, and the activity files a paired watch hands over during sync. All of these go through one importer, so they cannot differ.
+Correction runs when a file is imported: GPX, TCX, KML, KMZ, and FIT files from Settings, Data Importers and Activity Entry, and a folder of FIT files. All of these go through one importer, so they cannot differ.
 
 It also runs when a GPS recording on the phone is finished. The route the review form shows, and the elevation gain saved with the activity, come from the tile. The figure shown while recording is still the phone's own barometer or GPS reading; see [Recording of activity](activity-recording.md).
 
 Activities already saved in Health Connect are never rewritten. Only new imports and new recordings are corrected.
+
+## Watch Activities From OpenWatch
+
+Watches are paired with [OpenWatch](../../openwatch/index.md), which writes their activities to Health Connect itself, so OpenVitals cannot correct them afterwards: a Health Connect record belongs to the app that wrote it. Instead, since 2.19.0, OpenVitals hands its tiles to OpenWatch over the link between the two apps on the phone, and OpenWatch corrects the activities a Garmin watch records before it writes them, by the same [coverage rule](#coverage-and-skip-rule).
+
+- The tiles are shared while Correct altitude from tiles is on. Switch it off and OpenWatch drops its copy and stops correcting, so the one switch decides for both apps.
+- OpenWatch keeps its own copy of each tile, because a watch syncs while OpenVitals is closed. The tiles therefore take their space twice: about 3 MB for a 3 arc-second tile, 26 MB for a 1 arc-second one.
+- Tiles reach OpenWatch the next time OpenVitals is open. Import a tile, replace it or delete it here, and OpenWatch follows.
+- OpenWatch lists the permission under Connected apps, OpenVitals, and shows in its Settings how many tiles it holds. Take the permission back there and its copy is deleted.
+- A Wear OS watch's workout is not corrected: its ascent comes from the watch's all-day barometer readings, not from the route.
+
+Both apps need a version that has this: OpenVitals 2.19.0 and OpenWatch's release after 0.6.0. Settings, OpenWatch in OpenVitals then lists "Give OpenWatch your elevation tiles" among what OpenWatch allows.
 
 ## Coverage And Skip Rule
 

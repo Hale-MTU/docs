@@ -34,6 +34,8 @@ Parsing/converting and the Health Connect duplicate-check/write steps run concur
 
 Result summaries can include parsed, imported, duplicate, not selected, unsupported, skipped, and failed counts.
 
+Since 2.19.0 the records are saved in OpenVitals' [local copy of Health Connect](../app/health-connect.md#the-local-copy) at the speed they are read, and handed to Health Connect from there, during the import and after it, in batches Health Connect takes. Health Connect's rate limit and its limit on how much one call may carry therefore no longer stop an import: a large export that failed with "call quota exceeded" or "Records chunk size exceeded the max chunk limit" now finishes. The imported count is what was saved in OpenVitals; the records reach Health Connect over the following minutes or hours, and Settings, Health Connect, Local copy shows what is still waiting.
+
 ## Supported Areas
 
 Supported imports cover activity, heart, body, hydration, nutrition, sleep, mindfulness, vitals, and cycle records where Health Connect has compatible record types and write permissions are granted.
