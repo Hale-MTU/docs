@@ -26,7 +26,7 @@ When the contraceptive pill is tracked, a daily reminder fires on taking days at
 
 ## Visit Reminders
 
-Since 2.20.0 a planned visit typed in [medical records](medical-records.md#planning-a-follow-up) can carry a reminder to book it, one or two weeks or a month before the visit, or a number of days you choose. It comes in the morning of its day, in the **Visit reminders** notification channel, names no doctor and no visit, and opens the planned visit. It travels with phone sync and in a [backup](backup.md), and both phones remind.
+Since 2.20.0 a planned visit typed in [medical records](medical-records.md#planning-a-follow-up) can carry a reminder to book it, one or two weeks or a month before the visit, or a number of days you choose. It comes in the morning of its day, in the **Visit reminders** notification channel, names no doctor and no visit, and opens the planned visit. It travels with phone sync and in a [backup](backup.md), and both phones remind. Since 2.20.1 a [repeating visit](medical-records.md#repeating-visits) carries its reminder on to the next one.
 
 ## Medication Reminders
 

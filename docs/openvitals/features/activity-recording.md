@@ -51,6 +51,20 @@ Each phase change is announced with a bell, a spoken cue, and a vibration. The c
 
 The moment the effort stopped is saved to Health Connect as a rest segment running to the end of the session, which is how the measurement is found again later. That mark is not kept in the crash-recovery draft: the heart-rate samples exist only in memory, so a recording restored after a crash comes back as an ordinary one rather than claiming a measurement with no data behind it.
 
+## Voice announcements
+
+Settings, Activities, Voice announcements has OpenVitals speak while it records: a progress summary at a chosen time or distance (time, distance, average speed and the current lap), when auto-idle starts and when recording resumes, and a summary when you mark a lap. Workout-plan cues and the heart rate recovery test speak through the same voice. It uses the phone's text-to-speech engine, in the app's language, and lowers other audio while it speaks. Announcements were silent from 2.5.0 until 2.20.1, as the app could not see the engine.
+
+Since 2.20.1, **Test voice** says a sample announcement the way a recording would, then says what came of it:
+
+- spoken: if nothing was heard, check the volume and where the sound goes;
+- spoken, but the media volume is off, which is where these announcements play;
+- no text-to-speech engine answered;
+- the engine has no voice for the app's language;
+- the engine did not speak.
+
+For the last three, **Text-to-speech settings** opens Android's settings, where an engine or a voice can be added. The test works whether voice announcements are on or not.
+
 ## Sensor Support
 
 OpenVitals has experimental Bluetooth LE support for paired heart-rate, cycling cadence, cycling speed, cycling power, and footpod devices during recording. A wheel speed sensor gives a ride its distance without GPS; see [Bike sensors](ble-sensors.md#bike-sensors). Bluetooth and notification permissions are requested only where Android requires them.
