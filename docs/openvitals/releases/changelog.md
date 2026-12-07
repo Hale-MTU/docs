@@ -6,6 +6,15 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.20.1 - 2026-12-07
+
+Voice announcements speak again: run announcements, workout-plan cues and the heart rate recovery test had been silent since 2.5.0, and Settings now has a Test voice button that says why when nothing is heard. Visits in medical records take what people asked for: the time of an appointment, visits that repeat, such as a yearly check-up with its reminder to book it, and a way to remove a doctor's name saved by mistake.
+
+- **Voice announcements speak again.** Run announcements, workout-plan cues and the heart rate recovery test's cues had been silent since 2.5.0, because the app could not see the phone's text-to-speech engine. They speak again, in the app's language, and a line due while the engine starts is no longer dropped. Settings, Activities, Voice announcements has a [Test voice](../features/activity-recording.md#voice-announcements) button that says a sample and, when nothing is heard, why: the volume, no engine, or no voice for the language.
+- **Visits in medical records:** a visit holds the time it is booked for, shown beside its day; Plan follow-up is offered on a planned visit too; and a planned visit can [repeat](../features/medical-records.md#repeating-visits) every 3 or 6 months, every year or every 2 years. Once its day is over, the next one is planned with the same doctor, clinic, reason and reminder.
+- **Saved doctors, clinics and places** can be removed from a visit's suggestions, for a name typed or pasted by mistake. Visits that name it keep the name.
+- **Fixes:** a visit's page no longer shows its day twice.
+
 ## 2.20.0 - 2026-12-06
 
 OpenVitals can now back everything up to one password-encrypted file and restore it, and a run recorded with OpenWatch on a Wear OS watch shows its running dynamics. Settings, Backup saves your Health Connect records, what OpenVitals keeps itself and, if you choose, its settings and files to a place you pick; a restore checks the whole file first and adds only what the phone lacks. Visits in medical records keep each doctor's phone, email and booking link and can plan a follow-up with a reminder, a ride imported from a FIT or TCX file keeps its power, and a drink keeps every nutrient.

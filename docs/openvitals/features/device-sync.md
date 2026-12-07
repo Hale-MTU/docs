@@ -94,7 +94,7 @@ The medical records category carries the FHIR records in Health Connect. It appe
 - A record is identified by its source, type, id, and content. An unchanged record counts as already present. When the phones hold two versions of one record, the one with the later edit time (`meta.lastUpdated`) wins, and a version without one never replaces the other. Records typed in OpenVitals carry that time.
 - Patient records go first. When they name someone other than the people on the receiving phone, or more than one person, that phone keeps none of the medical records from this sync, and the report says why. To move them anyway, export them on one phone and import them on the other, where the import checks the person with the user.
 - Saved documents travel only with the [Files](#files) category.
-- Since 2.20.0 the reminders to book a planned visit travel with this category too, whatever the range, and since 2.21.0 how often a visit repeats. They are kept in OpenVitals, not in Health Connect. The later change wins for each visit, and a reminder you removed travels as removed, so the other phone removes it as well. Both phones then remind.
+- Since 2.20.0 the reminders to book a planned visit travel with this category too, whatever the range, and since 2.20.1 how often a visit repeats. They are kept in OpenVitals, not in Health Connect. The later change wins for each visit, and a reminder you removed travels as removed, so the other phone removes it as well. Both phones then remind.
 - The report's medical line counts records added, already here, skipped, and not added.
 
 See [Medical records](medical-records.md).

@@ -131,7 +131,7 @@ Every kind of record Health Connect holds can be typed in. The **+** button on t
 - **Prescription:** the medication, active, on hold, completed, stopped, cancelled or draft, the day it was prescribed, how to take it, and who prescribed it. It is a FHIR MedicationRequest with the intent `order`.
 - **How a medication or a prescription is taken:** the dosage in words and, beside it, all optional: the dose each time with its unit, how many times in how many hours, days, weeks or months, whether it is taken only when needed, the route, and the reason. They are saved as FHIR's own dosage fields, so another app reading the record gets numbers and not only a sentence. A dose or a count that is typed has to be a number above zero.
 - **Condition:** the name, active, recurrence, relapse, in remission, resolved or inactive, and when it began.
-- **Visit:** what it was, its status (finished, planned, arrived, triaged, in progress, on leave or cancelled), the setting (outpatient, emergency, inpatient, acute or non-acute inpatient, observation stay, short stay, pre-admission, home visit, virtual or in the field), the date, the time it is booked for, the reason, the doctor, the clinic or hospital, and the place. It is a FHIR Encounter. Since 2.21.0 the time is optional and can be cleared; it is saved with the visit's start, with the offset your time zone has on that day, and the visit and the visits list show it on your phone's clock. Other records show their day only.
+- **Visit:** what it was, its status (finished, planned, arrived, triaged, in progress, on leave or cancelled), the setting (outpatient, emergency, inpatient, acute or non-acute inpatient, observation stay, short stay, pre-admission, home visit, virtual or in the field), the date, the time it is booked for, the reason, the doctor, the clinic or hospital, and the place. It is a FHIR Encounter. Since 2.20.1 the time is optional and can be cleared; it is saved with the visit's start, with the offset your time zone has on that day, and the visit and the visits list show it on your phone's clock. Other records show their day only.
 - **Procedure:** the name, completed, in preparation, in progress, on hold, stopped or not done, the date, the reason, who performed it, the clinic or hospital, and the place.
 - **Lab result:** the test, final, registered, preliminary, amended, corrected or cancelled, the date the sample was taken, the result and its unit, whether the report flags it high, low, normal or abnormal, the reference range, and the laboratory. A number, also one with a bound such as `<0.5`, is saved as a quantity; anything else, such as "Negative", as text. The record carries the `laboratory` category, which is how Health Connect files it under lab results.
 - **Vital sign:** blood pressure (systolic and diastolic, as one panel), heart rate, breathing rate, oxygen saturation, body temperature, weight, height, body mass index, or head circumference, with the day it was measured. Temperature, weight, height and head circumference take either unit, °C or °F, kg or lb, cm or in, and keep the one typed. These are medical records, apart from the vitals OpenVitals reads from Health Connect's own data types.
@@ -149,7 +149,7 @@ A vaccine, a visit, a procedure, a lab result, a vital sign, a social history an
 
 A doctor, clinic, lab or place is a record of its own, and the records that name it point at it. The form offers the ones already entered as the name is typed; a new name is written as a new record in the same save. The reference also carries the name, so it shows where the record cannot be read.
 
-Since 2.21.0 each name the form offers has a remove button, for one you no longer want, or a text typed or pasted by mistake. After a confirmation, its record, with its phone number, email address and booking link, is deleted from Health Connect, and the form stops offering it. A field that named it is emptied; visits and other records that name it keep the name. In earlier versions, open the name under **Practitioner details** (a doctor) or **Visits** (a clinic or place no visit names) and delete it there.
+Since 2.20.1 each name the form offers has a remove button, for one you no longer want, or a text typed or pasted by mistake. After a confirmation, its record, with its phone number, email address and booking link, is deleted from Health Connect, and the form stops offering it. A field that named it is emptied; visits and other records that name it keep the name. In earlier versions, open the name under **Practitioner details** (a doctor) or **Visits** (a clinic or place no visit names) and delete it there.
 
 Every kind but a visit, a doctor, a doctor's role, a clinic, a place and the personal details also takes a note: FHIR gives those no note, and Health Connect refuses a field the type does not have. The clinical kinds take, for a user who has one, a code with its code system, such as a CVX code printed on a vaccine card. Names are free text. Nothing is looked up and no code list ships with the app.
 
@@ -159,7 +159,7 @@ A record typed in here can be edited from its detail screen. Fields the form doe
 
 ## Planning a follow-up
 
-Since 2.20.0 a visit typed in OpenVitals offers **Plan follow-up**; since 2.21.0 a planned one does too, counted from its own day. It opens the form for a planned visit filled in from the first one: the same kind of visit with the same doctor, clinic and place, six months after it. The reason and the time are left empty, as a follow-up has its own. Chips set the date 1, 3, 6 or 12 months after the first visit, or any date can be picked.
+Since 2.20.0 a visit typed in OpenVitals offers **Plan follow-up**; since 2.20.1 a planned one does too, counted from its own day. It opens the form for a planned visit filled in from the first one: the same kind of visit with the same doctor, clinic and place, six months after it. The reason and the time are left empty, as a follow-up has its own. Chips set the date 1, 3, 6 or 12 months after the first visit, or any date can be picked.
 
 Every planned visit typed in OpenVitals, a follow-up or not, can carry a reminder to book it. **Remind me to book it** offers no reminder, one or two weeks or a month before the visit, or a number of days you type. The form says which day the reminder comes, or that the day has already passed and no reminder will be sent.
 
@@ -169,7 +169,7 @@ Every planned visit typed in OpenVitals, a follow-up or not, can carry a reminde
 
 ## Repeating visits
 
-Since 2.21.0 a planned visit typed in OpenVitals can repeat, for a check-up you have every year. **Repeats** offers every 3 or 6 months, every year or every 2 years, beside the reminder.
+Since 2.20.1 a planned visit typed in OpenVitals can repeat, for a check-up you have every year. **Repeats** offers every 3 or 6 months, every year or every 2 years, beside the reminder.
 
 - Once the visit's day is over, the next time OpenVitals opens it plans the next one: the same visit, doctor, clinic, place and reason, the chosen interval later, with the same reminder before it. Its time is left empty, as it is still to book. If OpenVitals was not opened for longer than the interval, the next one is the first date still ahead.
 - The repeat moves to the new visit, which is where to change or stop it. A visit you mark as finished keeps its repeat, so it still plans the next one.
@@ -205,7 +205,7 @@ The **Saved documents** row on the records home lists each file with its date, s
 - An unchanged record counts as already present. When the two phones hold different versions of a record, the one with the later edit time wins. A version with no edit time never replaces another.
 - Patient records go first. When they name someone other than the people on the receiving phone, or more than one person, that phone keeps none of the medical records from the sync, and the report says why. Export and import them to move them anyway: the import checks the person with you.
 - Saved documents travel only with the [Files](device-sync.md#files) category, with the records they gave.
-- The reminders to book a planned visit, and since 2.21.0 how often a visit repeats, travel with this category, whatever the range.
+- The reminders to book a planned visit, and since 2.20.1 how often a visit repeats, travel with this category, whatever the range.
 
 ## Added by OpenVitals
 
