@@ -19,7 +19,7 @@ A backup holds what [Sync with another phone](device-sync.md) carries, with noth
 - the tracked [medications](medications.md) with their schedule history, and the dose log;
 - the drinks and foods you made;
 - a workout's recording markers and CoMaps guidance;
-- the reminders to book a planned visit in [medical records](medical-records.md);
+- the reminders to book a planned visit in [medical records](medical-records.md), and how often a visit repeats;
 - when chosen, files: kept medical documents, offline map packs and elevation tiles. They are off unless ticked, because they can be large.
 
 It also holds, when chosen, the app's settings: units, language and theme, goals, the dashboard's order and tile sizes, the reminders, the body and caffeine profiles, the recording options and the other choices made in Settings. Phone sync does not carry these; only a backup does.
