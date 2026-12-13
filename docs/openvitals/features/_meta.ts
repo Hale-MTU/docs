@@ -17,6 +17,7 @@ export default {
     title: 'Health Metrics'
   },
   'activity-metrics': 'Activity Metrics',
+  'running-dynamics': 'Running Dynamics',
   'sleep-tracking': 'Sleep Tracking',
   'sleep-score-and-recovery': 'Sleep Score And Recovery',
   'daily-readiness': 'Daily Readiness',

@@ -87,4 +87,4 @@ Hosting a language and shipping it are two different things:
 - A language is **hosted** in Codeberg Translate from **0%**, so translators have somewhere to put their work.
 - A language is **shipped** — offered in the in-app language picker and matched against the device locale — only once it is **above 70%** translated and someone adds the corresponding app-language constant. Crossing 70% is a notice from CI, never a build failure.
 
-Shipped app languages today are English, Czech, Spanish, French, Galician, German, Italian, Japanese, Estonian, Finnish, Polish, Portuguese, Russian, Ukrainian, and Simplified Chinese, all at 100%. Ukrainian arrived with 2.17.0; Greek is being translated and is not offered yet.
+Shipped app languages today are English, Czech, Dutch, Spanish, French, Galician, German, Italian, Japanese, Estonian, Finnish, Polish, Portuguese, Russian, Ukrainian, and Simplified Chinese, all at 100%, and Greek, offered since 2.18.0 while its translators complete it. Ukrainian arrived with 2.17.0 and Dutch with 2.21.0.

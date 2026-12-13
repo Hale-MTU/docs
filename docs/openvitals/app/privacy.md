@@ -32,7 +32,7 @@ See [The Local Copy](health-connect.md#the-local-copy) for what the Settings car
 
 Health Connect is the source of truth. OpenVitals reads Health Connect records to show dashboard summaries, detail screens, readiness, statistics, achievements, and insights.
 
-Manual entries are saved back to Health Connect only when the user chooses to save them. Supported Apple Health export records are written to Health Connect only when the user imports an export file from Settings. OpenVitals-created records can be edited later; records created by other apps remain read-only.
+Manual entries are saved back to Health Connect only when the user chooses to save them. Supported Apple Health export records are written to Health Connect only when the user imports an export file from Settings. OpenVitals-created records can be edited later; records created by other apps remain read-only. A dose you mark as taken of a medication you gave nutrients to, such as the vitamin D in a vitamin tablet, is written as a nutrition record under the medication's name; taking the dose back or skipping it deletes the record, and apps you allow to read nutrition in Health Connect can see these records.
 
 Apple Health exports are analyzed locally before the user chooses which categories to import. Import reports are generated locally when the user runs an import and chooses to copy or download the report. They hold counts, selected categories, reasons and the importer's log with error text masked, and no record's value or time, no names, no file names and no file locations, so they can be shared to get a problem looked into.
 
@@ -54,6 +54,8 @@ Cycle tracking uses sensitive Health Connect records and is shown only after cyc
 
 Medications you track are kept in OpenVitals' own database, not in Health Connect, apart from the record a tracked medication gets in medical records. They leave the phone only with the Medications category of Sync with another phone, in a [backup](#backup) you save, or in a health report you export. They are not offered to other apps, a reminder names no medication on the lock screen, and the home screen widget names none. See [Medications](../features/medications.md#privacy).
 
+Your notes on sleep are kept in OpenVitals' own database, not in Health Connect, filed under the night they were written on. They leave the phone only with the Sleep category of Sync with another phone or in a [backup](#backup) you save, and are never offered to other apps.
+
 Workout route previews require manual Health Connect approval in some cases. GPS recording requires location permission because OpenVitals needs location points to build the route. Imported PMTiles or Mapsforge map packs stay local on the device.
 
 ## OpenWatch On The Same Phone
@@ -66,7 +68,7 @@ While Correct altitude from tiles is on, the elevation tiles you imported are al
 
 ## Sync With Another Phone
 
-Sync copies Health Connect records from one phone to another over a paired Bluetooth link. When the categories are selected on both phones, it also copies what OpenVitals keeps itself: the cycle journal, the medications you track with their schedules and dose log, the drinks and foods you created, the markers and navigation samples kept with a workout, and the reminders to book a planned visit; and, only when you choose Files, the medical documents you kept, offline map packs and elevation tiles. Before any record moves, both phones show the same six-digit code, and you confirm on both that they match. The records then travel encrypted with a key made for that one sync, on top of Bluetooth's own encryption. No server or account is involved. See [Sync with another phone](../features/device-sync.md).
+Sync copies Health Connect records from one phone to another over a paired Bluetooth link. When the categories are selected on both phones, it also copies what OpenVitals keeps itself: the cycle journal, your notes on sleep, the medications you track with their schedules and dose log, the drinks and foods you created, the markers and navigation samples kept with a workout, and the reminders to book a planned visit; and, only when you choose Files, the medical documents you kept, offline map packs and elevation tiles. Before any record moves, both phones show the same six-digit code, and you confirm on both that they match. The records then travel encrypted with a key made for that one sync, on top of Bluetooth's own encryption. No server or account is involved. See [Sync with another phone](../features/device-sync.md).
 
 ## Backup
 
@@ -87,7 +89,7 @@ Another app on your phone can read OpenVitals data only if all of this is true:
 - you turned on Settings, Share with other apps. It is off by default;
 - the app asked Android for a kind of data, and you allowed it in Android's own dialog. There are 11 kinds, each asked for on its own.
 
-OpenVitals stays offline either way, but an app you allow can send what it reads elsewhere, and its own privacy policy applies. Medical records and the cycle journal's notes are never shared, and another app cannot change anything. See [Share with other apps](../features/data-sharing.md).
+OpenVitals stays offline either way, but an app you allow can send what it reads elsewhere, and its own privacy policy applies. Medical records, your notes on sleep and the cycle journal's notes are never shared, and another app cannot change anything. See [Share with other apps](../features/data-sharing.md).
 
 This is in OpenVitals' nightly builds, and in its releases after 2.17.0.
 

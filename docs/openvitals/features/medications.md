@@ -12,6 +12,8 @@ OpenVitals tracks the medications you take: what each is, when it is taken, a re
 
 Medications, their schedules and the dose log are kept in OpenVitals' own database, not in Health Connect. Health Connect has no record for a schedule, refuses the record a dose log would be, and offers medical records only from Android 14, while a reminder has to work on every phone the app runs on. So the feature needs no Health Connect permission, and it works where Health Connect does not.
 
+A medication given nutrients is the exception: since 2.21.0 each dose taken of it is written to Health Connect as a nutrition record. See [Nutrients](#nutrients).
+
 Where the phone has medical records, a tracked medication is also written there as a record, so other apps that read medical records see it. See [The Medical Record](#the-medical-record).
 
 ## A Medication
@@ -24,6 +26,7 @@ The editor is one form: what the medication is, then when it is taken.
 - **Colour**, one of nine, which tints the medication's icon.
 - **First day** and, when known, **last day**. No dose is due outside them.
 - **Note.**
+- **Nutrients**, optional: what one unit of a dose holds, as the label prints it, such as 25 µg of vitamin D in one tablet. See [Nutrients](#nutrients).
 
 ## Schedules
 
@@ -67,7 +70,25 @@ A medication's page shows its schedule, its next dose, the last thirty days as c
 
 - **Edit**;
 - **Archive**, for a medication no longer taken, which keeps its history, and **Take up again**;
-- **Delete**, which removes the medication and its doses.
+- **Delete**, which removes the medication and its doses. What its doses added to Nutrition stays there.
+
+A medication with nutrients lists them, a line each in the unit its label uses, and asks for permission to write nutrition when OpenVitals does not have it.
+
+## Nutrients
+
+Since 2.21.0 a vitamin or mineral taken as a medication counts in [Nutrition](nutrition.md) ([#445](https://github.com/Hale-MTU/OpenVitals/issues/445)). The editor's **Nutrients** card uses the same picker as a food or a drink: a nutrient, then its amount in one unit of a dose, in the unit the label prints (µg for vitamin D, mg for magnesium). An amount has to be a number above zero.
+
+Vitamin D can also be typed in IU, as many labels print it. It is kept as its weight: 40 IU is 1 µg, so 1,000 IU is kept as 25 µg. Vitamins A and E have no IU choice, because their IU weighs differently by form (retinol or beta-carotene, natural or synthetic vitamin E).
+
+- **A dose marked as taken**, on the medications screen or with the reminder's Taken button, writes one Health Connect nutrition record: the nutrients of one unit times the units taken, at the time it was taken, under the medication's name. It counts on the Nutrition screen, in the [health report](health-report-export.md) and in other apps that read nutrition, as a logged food does, so there is no need to log the nutrients there too.
+- **Changing a dose's time or amount** rewrites its record. **Undoing a dose or skipping it** deletes it. The record never shows as a drink.
+- **Changing a medication's nutrients** applies to the doses taken from then on. A dose taken before keeps what it wrote, as a logged food keeps its portion.
+- **Deleting a medication** leaves the records its doses wrote: they are nutrition you took. Each can still be deleted from the Nutrition screen, like a logged food.
+- **No permission, no record.** Without permission to write nutrition the dose is logged and nothing is written; the medication's page offers to grant it. A medication with no nutrients asks Health Connect for nothing.
+- **In medical records**, the medication's record holds the nutrients too, as its ingredients. See [The Medical Record](#the-medical-record).
+- **Another phone.** A dose synced from another phone writes nothing: the record that phone wrote comes over with its Health Connect records when Nutrition is chosen in the sync. Undoing a dose on one phone does not delete the copy on the other, as with any synced record.
+
+A medication or a prescription typed in [medical records](medical-records.md#adding-a-record-by-hand) has the same card, and **Track this medication** brings its nutrients here.
 
 ## The Medical Record
 
@@ -76,6 +97,7 @@ Where Health Connect offers medical records, a tracked medication is kept there 
 - The record says the name, the status (intended, active, completed, stopped), the first and last day, the note, the schedule in words, the times of day, the days of the week, and "as needed".
 - A dose is written as an amount only for tablets, capsules and suppositories with a plain strength: the units taken times what one holds.
 - A cycle of days on and off is written in words alone: the record format cannot say days on and days off.
+- Since 2.21.0, nutrients are written as the medication's ingredients, each with its amount in one unit, in a record of their own that the medication's record points at. Deleting the medication deletes both.
 - The schedule's history, the reminders and the dose log stay in OpenVitals.
 
 The medication's page shows where this stands: in medical records, missing the write permission (with a way to grant it), waiting until medical records know the owner's name, or failed (with a way to try again). The tracker never waits on the record and never fails with it.
@@ -113,14 +135,14 @@ The [health report](health-report-export.md) has a Medications option once a med
 
 ## Sync With Another Phone
 
-The sync wizard has a Medications category. A medication travels whole with its schedule history, a deleted one as a mark, and the dose log for the dates chosen; the later edit wins for each medication and each dose. Reminder switches stay on each phone. See [Sync with another phone](device-sync.md#medications).
+The sync wizard has a Medications category. A medication travels whole with its schedule history and, since 2.21.0, its nutrients, a deleted one as a mark, and the dose log for the dates chosen; the later edit wins for each medication and each dose. Reminder switches stay on each phone. See [Sync with another phone](device-sync.md#medications).
 
 Since 2.20.0 a [backup](backup.md) holds the medications, their schedules and the dose log too, and a restore merges them by the same rules.
 
 ## Privacy
 
 - Nothing is sent anywhere: the app has no network access. Medications leave the phone only with phone-to-phone sync, in a [backup](backup.md) you save, or in a health report you export.
-- Medication data is not offered to other apps through [Share with other apps](data-sharing.md). The record in medical records is Health Connect's, under its own permissions.
+- Medication data is not offered to other apps through [Share with other apps](data-sharing.md). The record in medical records is Health Connect's, under its own permissions, and so are the nutrition records a medication's doses write: an app allowed to read nutrition in Health Connect sees them, with the medication's name.
 - A reminder shows a neutral text on the lock screen and names the medication only on an unlocked phone.
 - The home screen widget shows no names.
 - Logs and reports that leave the app hold counts, never a medication's name.

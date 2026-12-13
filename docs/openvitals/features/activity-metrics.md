@@ -22,6 +22,8 @@ Activity metric detail screens currently cover:
 
 The workout/session area also covers activity lists, activity detail, route preview/export, heart-rate charts for workouts, activity summaries, and cardio-load context.
 
+Since 2.21.0 a workout recorded or imported with a route stores its distance a minute at a time and, when no sensor measured speed, its speed along the route, with zero at a stop, so an app such as Health Sync passes a true moving time on to Intervals.icu; see [What a GPS activity stores](activity-recording.md#what-a-gps-activity-stores). Every record of a FIT export now carries the distance so far, which Golden Cheetah needs; see [Export](route-file-import.md#export).
+
 ## Workout Distance
 
 A workout's distance is the sum of the Health Connect distance records inside the session. When there are none, the route's length fills in.
@@ -39,7 +41,18 @@ Since 2.17.0 the activity detail shows how long a workout spent in each of five 
 - The maximum is the one you entered, else the highest reading of the year up to the workout when it is believable against the day's resting rate, else an age estimate (Gulati for women, Tanaka otherwise).
 - Limits you set yourself in the [Body Energy](body-energy.md) calibration win over all of this.
 
-The card names its basis: the maximum it used, or your own limits. A reading counts until the next one only when the two are at most five minutes apart, the same limit cardio load, intensity minutes and the calorie estimate use; the last reading counts for no time. OpenWatch places zones by the same rules, so one heart rate lands in the same zone in both apps.
+The card names its basis: the maximum it used, or your own limits. A reading counts until the next one only when the two are at most five minutes apart, the same limit cardio load, intensity minutes and the calorie estimate use; the last reading counts for no time. OpenWatch places zones by the same rules, so one heart rate lands in the same zone in both apps. Since 2.21.0 a zone goal set before a [phone recording](activity-recording.md#a-goal-for-the-recording) uses the same zones.
+
+## A Workout's Detail
+
+Since 2.21.0 a workout's detail opens on its headline figures as tiles: the distance, a pace for a run or a walk and a speed for a ride, the mean heart rate, and the energy. The full metrics follow as a grid of three. The activity list's rows carry the same figures under the date, in your units.
+
+- **Against your usual** compares the workout with the mean of up to eight earlier workouts of its type from the 90 days before it whose size, the distance or else the duration, is within 70 to 140 % of its own. With fewer than three there is no card. It loads a moment after the screen opens. A higher speed counts as better. A heart rate is judged only against the speed: lower at no lower speed is better, higher at no higher speed is worse, and anything else is left unjudged. A change under 2 % reads "as usual".
+- **What this workout says** lists up to five plain observations from the workout's own data, each with something to try: how the second half was paced against the first, how far the heart rate drifted at the same pace, the fastest stretch or an uneven pace, the time in the easy, middle and hard zones, a step rate under 160 a minute on a run, a left/right impact difference over 5 % from the [running dynamics](running-dynamics.md), and the comparison with your usual (faster at no higher heart rate, or slower at a higher one). The pacing ones need a run with four or more whole splits of like length, so an interval session's laps give none, and the heart rate drift is shown only where the two halves' pace is within 3 %. The thresholds are OpenVitals' own choices. A single workout says little; look for what repeats over weeks.
+- **Goal** shows a goal written in the workout's notes, as OpenWatch's watch and the phone's [recording](activity-recording.md#a-goal-for-the-recording) write it ("Goal 30 min, reached"), as Reached or Not reached. A zone goal shows the share of the time spent in that zone instead.
+- **Splits** read pace first, with the fastest split highlighted and its bar the longest, and each split's time, heart rate and climb. Laps recorded by the device are the splits' rows, so they are no longer repeated in a separate laps card.
+
+The activity type statistics show each type's share of the period's time and, with four or more workouts of a type that have a speed, whether the later half of them was faster or slower than the earlier half.
 
 ## Running Dynamics
 
@@ -53,6 +66,8 @@ Since 2.20.0 a run recorded with OpenWatch's Wear OS watch app shows a **Running
 - impact balance and contact balance, left and right. The balance also reflects the arm the watch is worn on.
 
 Once there are three earlier runs with running dynamics in the last 90 days, each figure stands beside the mean of those runs (Ø); until then the card says the mean appears after three runs.
+
+Since 2.21.0, under the card, the cadence, ground contact, flight time, step time variability, impact and arm swing each have a chart over the run, a point a minute. A minute the watch left out, such as a walk break or a stop, breaks the line instead of being bridged. A chart's average is the card's figure. Where Health Connect already has a step cadence chart for the run, the dynamics' cadence is not charted a second time. [Running dynamics](running-dynamics.md) says what each figure is, what research says about it, and how to use it in training.
 
 This needs [OpenWatch](smartwatches.md#with-openwatch-installed) 0.7.0 or later, allowing OpenVitals to read your runs' dynamics; Settings, OpenWatch lists it with the rest of what OpenWatch allows. Health Connect has no record type for these figures, so OpenVitals reads the last 90 days of them from OpenWatch and keeps them on the phone; see [Privacy](../app/privacy.md#openwatch-on-the-same-phone).
 

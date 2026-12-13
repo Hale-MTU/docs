@@ -21,7 +21,7 @@ The screen also lists every app that asked: what it may read now, when it last a
 | Activity | steps, distance, floors, elevation, wheelchair pushes, calories |
 | Workouts | workouts, workout plans, speed, power, cadence, splits, the heart-rate recovery test, and a workout as a FIT file |
 | Workout routes | GPS routes. A group of its own, because a route shows where you have been. |
-| Sleep | sessions and stages, sleep score, efficiency |
+| Sleep | sessions and stages, sleep score, efficiency. Notes you write on a night are never shared. |
 | Heart | heart rate, resting heart rate, HRV, maximum heart rate |
 | Vitals | blood pressure, SpO2, breathing rate, temperatures, VO2 max, blood glucose |
 | Body | weight, height, body composition, BMR, BMI, FFMI |

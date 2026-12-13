@@ -32,6 +32,10 @@ Vitals metrics:
 - Blood glucose.
 - Skin temperature.
 
+### SpO2
+
+A saturation cannot pass 100 %, so since 2.21.0 every SpO2 chart's axis stops there, in the app and in the health report, and a 100 % reading sits on the top gridline. Up to 2.20.1 the top could read 100.8 %. A reading above 100 % keeps the usual space above it, so it stays in view.
+
 ### Skin Temperature
 
 Health Connect stores skin temperature as a variation: how far your skin moved from a baseline the device set, not a temperature you could read off a thermometer. A record may or may not carry that baseline, and it can span hours with a sample every minute. The skin temperature screen reads it that way:
@@ -65,6 +69,18 @@ The latest reading is named with the categories of one guideline. Settings, Vita
 - Every guideline flags a reading above 180 systolic or above 120 diastolic.
 - The "How it is classified" card on the blood pressure screen names the guideline, lists its thresholds, and links its sources.
 - The thresholds are for adult readings taken in a clinic. Home readings often run lower.
+
+## Blood Pressure By Time Of Day
+
+Since 2.21.0 the blood pressure screen can keep the morning readings, the evening readings or both, and compare the two, the way home blood pressure is usually read. Settings, Vitals, under **Morning and evening**, sets the hours of each: morning from 04:00 to 12:00 and evening from 19:00 to 02:00 unless you change them, the hours Omron monitors use for their own morning and evening averages.
+
+- Chips above the screen keep **All day**, **Morning & evening**, **Morning** or **Evening**, with the hours named under them. The choice is remembered.
+- The chart, the reading count, the latest reading's category, the statistics with their previous-period and baseline comparisons, data confidence and the reading list all follow the chip, so every comparison is between like readings. When the chip leaves no reading in the period, the screen says so and the chips stay.
+- A **Morning and evening** card under the statistics compares the period's morning average, evening average and the two together, whatever chip is chosen, each with its reading count and the average pulse of the readings saved with one. Only readings entered in OpenVitals carry a pulse, from the blood pressure form's optional pulse field; see [Manual entry of metrics](manual-entry-metrics.md).
+- A reading is placed by the phone's clock. A window runs up to its end, not including it. Evening can run past midnight; where the two windows overlap, a reading counts as morning. A 01:00 evening reading stays on its own calendar day in the daily chart.
+- The meal context of a reading is unchanged: it stays on the reading and in the health report.
+
+The [health report](health-report-export.md) can keep the same windows and prints the morning and evening averages with the pulse.
 
 ## Today Vitals
 

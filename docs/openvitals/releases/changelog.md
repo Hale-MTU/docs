@@ -6,6 +6,22 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.21.0 - 2026-12-13
+
+Blood pressure can now be read by the time of day: the screen and the health report keep the morning, the evening or both, and compare the two with the pulse. A night of sleep takes a note of your own, a vitamin or supplement in Medications adds what it holds to Nutrition with each dose taken, and a phone recording can run toward a goal. A workout's detail opens on its key figures, compares the workout with your usual ones and says what it shows, with a tip each, and a run from OpenWatch charts its dynamics. OpenVitals now speaks Dutch, a day with no water logged no longer lowers Daily readiness, and a whole night of sleep wins over another app's partial one.
+
+- **Blood pressure by the time of day:** Settings, Vitals sets the hours of morning and evening; the [blood pressure screen](../features/heart-and-vitals.md) keeps all day, morning and evening, mornings or evenings, and a Morning and evening card compares the two averages with the pulse. The [health report](../features/health-report-export.md) prints the same averages and can keep mornings or evenings only.
+- **Your note on a night of sleep,** kept in OpenVitals and out of Health Connect, shown in the lists of sessions and carried by phone sync and the backup. See [Sleep tracking](../features/sleep-tracking.md).
+- **What a medication holds:** set the nutrients one unit holds, such as vitamin D in a tablet (in IU too), and each dose taken adds them to Nutrition. A medication in medical records takes them as its ingredients. See [Medications](../features/medications.md).
+- **Goals for a phone recording:** a time, a distance, a distance in a time, intervals, a heart rate zone or energy, with progress on screen and spoken cues. See [Activity recording](../features/activity-recording.md).
+- **A workout's detail** opens on its key figures, compares the workout with your usual ones, and says what it shows with a tip each; a run from OpenWatch charts its dynamics minute by minute. See [Activity metrics](../features/activity-metrics.md).
+- **Dutch:** OpenVitals is translated into Dutch.
+- **Count hydration** in Settings, Recovery, and a day with no water logged no longer lowers [Daily readiness](../features/daily-readiness.md).
+- **A route's distance and speed minute by minute,** so Health Sync and Intervals.icu read the right moving time; FIT exports carry the distance in every record.
+- **Sleep:** a whole night from another app wins over a partial one.
+- **The privacy policy** is dated December 12, 2026 and is accepted once more, for the sleep notes and the nutrition a dose writes.
+- **Fixes:** the blood oxygen chart stops at 100%; the onboarding language picker no longer sits under the status bar; lean and bone mass can be typed as percentages, and a mass above the weight is flagged.
+
 ## 2.20.1 - 2026-12-07
 
 Voice announcements speak again: run announcements, workout-plan cues and the heart rate recovery test had been silent since 2.5.0, and Settings now has a Test voice button that says why when nothing is heard. Visits in medical records take what people asked for: the time of an appointment, visits that repeat, such as a yearly check-up with its reminder to book it, and a way to remove a doctor's name saved by mistake.

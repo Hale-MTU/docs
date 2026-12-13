@@ -35,7 +35,7 @@ The review can include:
 
 ## Saved Data
 
-When saved, OpenVitals writes supported Health Connect exercise session data and related records such as route, distance, elevation, heart rate, cadence, speed, power, active calories, and total calories where permissions and data allow.
+When saved, OpenVitals writes supported Health Connect exercise session data and related records such as route, distance, elevation, heart rate, cadence, speed, power, active calories, and total calories where permissions and data allow. Since 2.21.0 a file with a route stores its distance a minute at a time and, when the file has no speed of its own, its speed along the route, the way a recorded activity does; see [Recording of activity](activity-recording.md#what-a-gps-activity-stores).
 
 When elevation correction is on and imported tiles cover the whole route, the file's altitudes are replaced by tile heights before the elevation gain is computed. See [Elevation correction](elevation-correction.md).
 
@@ -44,3 +44,5 @@ When elevation correction is on and imported tiles cover the whole route, the fi
 Every workout can be exported from the Export workout card on its detail screen. A workout with a GPS route offers two groups: **With the GPS route** has GPX, KMZ, and a FIT that carries the route, altitude and distance beside heart rate, speed, cadence and power; **Without the GPS route** has TCX, CSV, and a FIT with the session's totals and its heart rate, speed, cadence and power samples, and no location. A workout without a route offers the second group only.
 
 Since 2.20.0 a FIT export writes power on every record and the average and maximum power on each lap and on the session, and a TCX export writes it in Garmin's Watts extension. Up to 2.19.0 the FIT importer read a session's maximum power as its total ascent, so a ride with a power meter could show its peak watts as its climb; each now comes from its own field.
+
+Since 2.21.0 every record of a FIT export carries the distance so far: along the route in the export with the route, otherwise what the exported speeds add up to. Up to 2.20.1 the export without the route had no distance in its records, so Golden Cheetah read each speed as covering no ground and flagged it as inconsistent with the distance and time. Positions still stay out of the file without the route.

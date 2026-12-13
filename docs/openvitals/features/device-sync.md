@@ -68,10 +68,11 @@ Since 2.15.2, ticking **Overwrite existing records** on the "What to accept" ste
 
 ## Drinks, Foods, And What Is Kept Beside A Workout
 
-Since 2.19.0 three more things the app keeps outside Health Connect travel with their category, between phones that both run 2.19.0 or later. An older phone never offers them, so it never sees them.
+Since 2.19.0 three more things the app keeps outside Health Connect travel with their category, between phones that both run 2.19.0 or later. An older phone never offers them, so it never sees them. Since 2.21.0 the notes on sleep are a fourth.
 
 - **Drinks and foods** you made travel with the hydration and nutrition categories. An unchanged one is already present. When both phones changed the same one, the later change wins; deleting one is a change like any other. One last changed before 2.19.0 is added where it is missing and never replaces one. Each phone keeps its own order of the list. Since 2.20.0 a drink carries every nutrient it has. 2.19.0 kept only eleven (energy, protein, carbohydrate, fat, fiber, sugar, saturated fat, sodium, potassium, calcium and caffeine), and a phone still on it receives those.
 - **Recording markers and the CoMaps guidance** of a workout travel with the workouts category, and are filed under the receiving phone's copy of that workout. A workout that already has markers on this phone keeps them.
+- **Notes on sleep**, since 2.21.0, travel with the sleep category, for the sessions that start in the chosen range, between phones that both run 2.21.0 or later. A note is filed under the start of the session it was written on, which the sessions keep on the other phone, so it lands on the same night. When both phones changed a note, the later change wins; a removed note travels as a removal. They need no Health Connect permission. See [Sleep tracking](sleep-tracking.md#notes).
 
 ## Files
 
@@ -103,7 +104,8 @@ See [Medical records](medical-records.md).
 
 The medications category carries the [medications](medications.md) tracked in OpenVitals and the log of their doses. They are kept in the app, not in Health Connect, so they need no permission and the category is always offered.
 
-- A medication travels whole, with every version of its schedule, whatever range is chosen. Half a schedule would be a wrong schedule.
+- A medication travels whole, with every version of its schedule and, since 2.21.0, the nutrients one unit holds, whatever range is chosen. Half a schedule would be a wrong schedule.
+- A dose taken of a medication with nutrients writes a nutrition record on the phone where it was logged. That record travels with the nutrition category like any other; the receiving phone does not write a second one for the synced dose. See [Medications](medications.md#nutrients).
 - Doses follow the range, by the day they count on.
 - The later edit wins, for each medication and for each dose. The older copy is left as it is on the phone that has the newer one: it is counted as neither added nor refused.
 - A deleted medication travels as a mark with nothing in it but its id and the time. The other phone deletes its copy and its doses too, and does not send it back. A medication edited on one phone after it was deleted on the other comes back, because that edit is the later one.

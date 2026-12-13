@@ -21,6 +21,8 @@ OpenVitals does not require:
 
 Health data is read from and written to Health Connect on device, through a [local copy of Health Connect](../app/health-connect.md#the-local-copy) that OpenVitals keeps in its private storage. OpenVitals also stores local preferences such as widget order, goals, reminders, calibration, and display choices.
 
+A little health data lives in OpenVitals' own storage rather than in Health Connect, because Health Connect cannot hold it: the cycle journal, which Health Connect has no record type for, the [medications](medications.md) you track with their dose log, and, since 2.21.0, the notes you write on sleep, since Health Connect lets only the app that recorded a session add to it. See [Cycle tracking](cycle-tracking.md) and [Sleep tracking](sleep-tracking.md#notes).
+
 ## Internet Boundary
 
 The app does not need app-level internet access for normal health features. Offline map packs, imports, widgets, and Health Connect reads are handled locally.

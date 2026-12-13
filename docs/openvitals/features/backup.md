@@ -16,7 +16,8 @@ A backup holds what [Sync with another phone](device-sync.md) carries, with noth
 
 - the Health Connect records OpenVitals may read, medical records among them;
 - the cycle journal, the excluded cycles, the declared contexts, the pill scheme and its taken days;
-- the tracked [medications](medications.md) with their schedule history, and the dose log;
+- since 2.21.0, the notes you wrote on [sleep](sleep-tracking.md#notes) sessions;
+- the tracked [medications](medications.md) with their schedule history and, since 2.21.0, their nutrients, and the dose log;
 - the drinks and foods you made;
 - a workout's recording markers and CoMaps guidance;
 - the reminders to book a planned visit in [medical records](medical-records.md), and how often a visit repeats;
@@ -50,7 +51,7 @@ Records start in 2000 at the earliest and end when the export starts, as in a sy
 
 ### A Restore Merges
 
-A restore adds what the phone does not have. Nothing on the phone is deleted, and restoring the same backup twice adds nothing twice. It uses the rules a sync uses, described in [Re-Syncing Does Not Duplicate](device-sync.md#re-syncing-does-not-duplicate): a Health Connect record is recognised by a fingerprint of its content; for a journal day, a medication, a dose, a drink or a food edited on both sides, the later edit wins.
+A restore adds what the phone does not have. Nothing on the phone is deleted, and restoring the same backup twice adds nothing twice. It uses the rules a sync uses, described in [Re-Syncing Does Not Duplicate](device-sync.md#re-syncing-does-not-duplicate): a Health Connect record is recognised by a fingerprint of its content; for a journal day, a sleep note, a medication, a dose, a drink or a food edited on both sides, the later edit wins.
 
 **Overwrite existing records** makes the restore write the records the phone already has, as the backup has them. It is the same option as in a sync and exists for the same case: records Health Connect lists but leaves out of its totals. See [Overwrite Existing Records](device-sync.md#overwrite-existing-records).
 

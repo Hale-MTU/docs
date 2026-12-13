@@ -20,6 +20,8 @@ An imported activity carries the per-second series the file recorded, not only i
 
 Up to 2.19.0 a FIT session's maximum power was read as its total ascent, so a ride with a power meter could show its peak watts as its climb. Each now comes from its own field.
 
+Since 2.21.0 a zero speed is kept as well: it is a stop. Up to 2.20.1 the importer dropped every zero speed, so an app reading the imported workout carried the last speed over a stop and counted it as moving. A file whose speed never rose above zero still brings no speed. A FIT export now carries the distance so far in every record; see [Export](route-file-import.md#export).
+
 ## Review Before Save
 
 Imported FIT files are not written immediately. The user reviews detected details, adjusts supported fields where needed, and then chooses whether to save the activity to Health Connect.

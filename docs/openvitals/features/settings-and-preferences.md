@@ -12,7 +12,7 @@ Settings centralize app preferences, Health Connect access, imports, sensors, go
 
 Users can configure:
 
-- Language: English or one of the fifteen shipped translations (Greek since 2.18.0, still being completed), or the system's.
+- Language: English or one of the sixteen shipped translations (Dutch since 2.21.0; Greek since 2.18.0, still being completed), or the system's.
 - Unit system.
 - Theme mode, including system, light, dark, and AMOLED.
 - Home widget refresh interval: 15, 30, 60 or 120 minutes.
@@ -30,9 +30,11 @@ Metric-specific settings include:
 - Sleep range mode, including rolling 24 hours, noon boundary, and evening boundary.
 - Caffeine sensitivity, daily limit, and bedtime guidance.
 - Blood pressure guideline: ACC/AHA 2017, ESH 2023, ESC 2024 or ISH 2020, see [Heart and vitals](heart-and-vitals.md).
+- Morning and evening, in Vitals since 2.21.0: the hours that count as morning (04:00 to 12:00 unless changed) and as evening (19:00 to 02:00) on the blood pressure screen and in the health report. Evening can run past midnight; where the two overlap, a reading counts as morning. See [Blood pressure by time of day](heart-and-vitals.md#blood-pressure-by-time-of-day).
 - Body profile: birth year, weight, height, resting and maximum heart rate, and sex. The workout calorie estimates, the basal metabolic rate, cardio load, the heart rate zones and the maximum heart rate read it; without a sex, the calorie estimate and cardio load take the mean of the men's and women's formulas. With [OpenWatch](../../openwatch/index.md) installed and connected, the profile is kept the same in both apps.
 - Basal metabolic rate estimate, off by default: one Mifflin-St Jeor value per day written to Health Connect, see [Body metrics](body-metrics.md).
 - Body Energy calibration.
+- Count hydration, in Recovery since 2.21.0: whether what you drink counts in Daily readiness, Body Energy and stress tracking. On by default; with nothing logged for 7 days hydration stops counting on its own. See [Daily readiness](daily-readiness.md#hydration).
 - A Start over card that wipes and rebuilds the Body Energy, Recovery and Expenditure history OpenVitals worked out itself, see [Body Energy](body-energy.md).
 
 ## Goals And Reminders

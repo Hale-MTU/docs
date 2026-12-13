@@ -23,6 +23,39 @@ The recording flow supports:
 - Offline route maps when map packs have been imported.
 - Post-activity speed, cadence and power charts when compatible samples are available.
 
+### What A GPS Activity Stores
+
+Since 2.21.0, besides the session and its route, a GPS activity stores what other apps chart a workout over time with:
+
+- Its distance a minute at a time: one record a minute, each holding what the route covered in that minute, adding up to the distance saved. Without a route the distance is one record for the session.
+- Its speed along the route, a sample a second, with zero where you stood still. A gap of more than 10 seconds between fixes is read as a stop, as auto-idle reads it. This is written only when no sensor measured speed, and only with the Health Connect permission to write speed; without it the activity is saved without the speed.
+
+Health Sync builds the activity it sends to Intervals.icu from these. With one distance record for the whole session and no speed, it put the whole distance in the first minute, so Intervals.icu showed a speed spike, then zero, and about one minute of moving time ([#444](https://github.com/Hale-MTU/OpenVitals/issues/444)). Activities saved before 2.21.0 keep their old records. A route file imported since then is stored the same way; see [GPX/KML/KMZ route import](route-file-import.md#saved-data).
+
+## A Goal For The Recording
+
+Since 2.21.0 the setup screen offers a **Goal** before you start, outside a training plan run, a heart-rate recovery test or a recording on the watch:
+
+- a time: 20, 30, 45 or 60 minutes of moving time;
+- with GPS, a distance (3, 5 or 10 km) or a distance in a time (5 km in 25 or 30 minutes, 10 km in 50 or 60);
+- intervals: 8 × 60 s hard and 60 s easy, 4 × 240 s hard and 180 s easy, or 10 × 30 s hard and 90 s easy;
+- staying in heart rate zone 2 or 3;
+- energy, 200, 400 or 600 kcal above rest, where the [body profile](settings-and-preferences.md) has a weight.
+
+A goal whose chip goes away, such as a distance when GPS is switched off, is no longer chosen. A start that fails keeps the goal for the next try.
+
+While recording, the screen shows how much of the goal is done, an interval's part (hard or easy) and the time left in it, and how far a pace goal is ahead of its plan or behind it. The phone tells you as it goes:
+
+- when the goal is reached, a vibration and, with voice announcements on, a spoken "Goal reached";
+- two pulses as a hard part begins, one long pulse as an easy part does;
+- three short pulses after 15 seconds above the zone, or one long pulse after 15 seconds below it, once until the heart rate is back inside.
+
+Intervals run on the time since the start less your own pauses, so an easy part goes on while you stand still. A distance in a time is reached only if the distance came within the time. The energy so far is worked out the way the saved workout's estimate is, from the heart rate the sensors recorded, the distance and the profile. A recording restored after Android stopped the app keeps its goal, the energy so far and the moment the goal was reached.
+
+The zones are the ones the workout's detail uses: your own limits when set, else zones worked out from your maximum and resting heart rate; see [Heart rate zones](activity-metrics.md#heart-rate-zones).
+
+The saved workout's notes end with the goal in the words OpenWatch's watch uses, such as "Goal 30 min, reached" or "not reached", so both devices name a goal alike, and the workout's detail shows it as a card. A zone goal's note has no verdict ("Goal stay in zone 2"): the detail shows the share of the time in the zone instead.
+
 ## Elevation Gain
 
 GPS altitude is noisy, and adding up every small rise between points inflates elevation gain badly. OpenVitals smooths the route and requires a real change before it counts, so the gain matches the climbing that actually happened.
