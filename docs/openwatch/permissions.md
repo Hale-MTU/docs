@@ -174,7 +174,7 @@ and the one in `PRIVACY.md`, in the commit that changes the catalog.
 | --- | --- |
 | `READ_HEART_RATE` | The watch's heart rate sensor: heart rate, the night's heart rate variability and the sleep estimate. |
 | `READ_HEALTH_DATA_IN_BACKGROUND` | To keep recording with the watch's screen off. |
-| `READ_SKIN_TEMPERATURE` | Only on a Samsung watch or a Pixel Watch, and only when you switch on skin temperature at night. |
+| `READ_SKIN_TEMPERATURE` | Only on a Samsung watch or a Pixel Watch, and only when you switch on skin temperature at night; on a Pixel Watch also by day, if you switch on skin temperature all day. |
 | `READ_OXYGEN_SATURATION` | Only on a Samsung watch: when you switch on SpO2 at night, and when you measure your blood oxygen on the watch. |
 
 ## The Watch App's Permissions
@@ -190,13 +190,15 @@ asked on the wrist:
   when the user switches on "Skin temperature at night" or "SpO2 hourly at night" on a watch that has the
   Samsung Health Platform, which checks them per tracker, and `READ_OXYGEN_SATURATION` when the
   user starts a blood oxygen spot measurement there. On a Pixel Watch, `READ_SKIN_TEMPERATURE` alone,
-  for its own skin temperature sensor, when the user switches on "Skin temperature at night".
+  for its own skin temperature sensor, when the user switches on "Skin temperature at night". With
+  "Skin temperature all day" switched on too, that sensor reads whenever the watch is worn; the minutes
+  outside sleep stay on the watch, and only the sleep's reach the phone and Health Connect.
 - `com.samsung.android.hardware.sensormanager.permission.READ_ADDITIONAL_HEALTH_DATA` (Samsung's own): asked
   only when the user chooses the Samsung PPG as the night's heart rate variability source on a watch that
   has the Samsung Health Platform, which checks it for that tracker.
 - `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` and `FOREGROUND_SERVICE_LOCATION`: a
   workout recorded with GPS on the watch, and only while it runs.
-- None for the sport analysis: the accelerometer and gyroscope a run or a swim records at 50 Hz need no
+- None for the sport analysis: the accelerometer and gyroscope a run, a swim or a machine records at 50 Hz need no
   grant (`HIGH_SAMPLING_RATE_SENSORS` is for rates above 200 Hz).
 - `BLUETOOTH_CONNECT`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE`,
   `FOREGROUND_SERVICE_HEALTH`, `POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`,
