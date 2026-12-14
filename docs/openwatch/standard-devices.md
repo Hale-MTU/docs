@@ -2,7 +2,7 @@
 
 > **Status:** Current behavior, since OpenWatch 0.5.0. Experimental.
 > **Audience:** Users.
-> **Related:** [Watches](watches.md), [Xiaomi S400 scale](scale.md), [Connected apps](connected-apps.md), [Permissions](permissions.md).
+> **Related:** [Watches](watches.md), [Xiaomi S400 scale](scale.md), [Omron blood pressure monitors](omron.md), [Connected apps](connected-apps.md), [Permissions](permissions.md).
 
 Many heart rate straps, bathroom scales, blood pressure monitors and glucose meters speak one of the Bluetooth standard health profiles. OpenWatch pairs them as one kind of device and writes what they measure to Health Connect, where OpenVitals and other apps read it. Everything travels over Bluetooth between the device and the phone; the app has no internet permission.
 
@@ -17,7 +17,7 @@ These devices were built against the published Bluetooth profiles and have not y
 | Blood pressure monitor | Blood Pressure (`0x1810`) | Each reading it hands over when it wakes, and the pulse it measured as a heart rate |
 | Glucose meter | Glucose (`0x1808`) | The readings it stored, with where the sample came from and its relation to a meal; a check with control solution is not written |
 
-A device is offered by the profile it advertises. A Xiaomi S400 scale has a page of its own: it is read from its broadcast, not over this profile.
+A device is offered by the profile it advertises. A Xiaomi S400 scale has a page of its own: it is read from its broadcast, not over this profile. So have the [Omron X2+ Connect and M2+ Connect](omron.md), which keep their readings behind Omron's own protocol.
 
 ## Pair a Device
 
