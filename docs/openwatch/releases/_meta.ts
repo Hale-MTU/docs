@@ -1,6 +1,7 @@
 import type { MetaRecord } from 'nextra'
 
 export default {
+  '0.9.2': 'OpenWatch 0.9.2',
   '0.9.1': 'OpenWatch 0.9.1',
   '0.9.0': 'OpenWatch 0.9.0',
   '0.8.1': 'OpenWatch 0.8.1',

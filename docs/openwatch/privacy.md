@@ -1,6 +1,6 @@
 # OpenWatch Privacy Policy
 
-Last updated: December 14, 2026
+Last updated: December 17, 2026
 
 OpenWatch is a local-first Android app that pairs a Garmin or Wear OS watch, a Xiaomi body composition scale and devices that use Bluetooth's standard health profiles, such as a heart rate strap, with your phone and writes what they record to Health Connect.
 
@@ -39,7 +39,7 @@ The app asks for Bluetooth and, on Android 11 and older, the location permission
 
 What a paired device recorded, when you sync it or when a sync runs on a schedule you chose:
 
-- From a Garmin watch: activities with their route and sensor samples, steps, distance, calories, heart rate, resting heart rate, heart rate variability, oxygen saturation, respiratory rate, VO2 max, basal metabolic rate, sleep, the weight a Garmin scale relays through the watch, and the drinks you log in the watch's hydration widget.
+- From a Garmin watch: activities with their route and sensor samples, steps, distance, floors climbed, calories, heart rate, resting heart rate, heart rate variability, oxygen saturation, respiratory rate, VO2 max, basal metabolic rate, sleep, the weight a Garmin scale relays through the watch, and the drinks you log in the watch's hydration widget.
 - From a Wear OS watch: heart rate, steps (with their cadence and an estimate of the calories walking cost), floors and elevation gained recorded on the watch, an estimated sleep session per night, the night's resting heart rate and, where the watch can measure it, heart rate variability, and workouts recorded on the watch with their route, distance, calories, kilometre laps and heart rate figures, and for a walk or run with a route an estimated VO2 max. Unless you switch it off, the breathing rate at night; if you switch them on, skin temperature at night on a Samsung watch or a Pixel Watch, and blood oxygen at night on a Samsung watch. Skin temperature is written as the difference from your own usual night. What you log on the watch by hand (water, weight, blood pressure, body fat, blood oxygen, breathing rate, body temperature, blood glucose, height, a breathing session) and what you measure on it on the spot (heart rate, heart rate variability, and on a Samsung watch blood oxygen and a body composition, as its body fat, lean body mass and body water) are written as entries.
 - From a heart rate strap: the heart rate it measured while OpenWatch was connected to it, one record per minute.
 - From a blood pressure monitor: each reading's systolic and diastolic pressure, and the pulse it measured as a heart rate. From a glucose meter: each blood glucose reading, with where the sample came from and how it stood to a meal when the meter says so; a check with control solution is not written. From a weight scale on the standard profile: each weight.
@@ -189,7 +189,7 @@ The watch app records with the watch's own sensors and keeps what it records on 
 - On a Samsung watch, and only if you switch the option on: skin temperature and blood oxygen at night; and blood oxygen when you measure it on the spot. For these, and optionally for heart rate, the watch app asks the health service Samsung ships on the watch for the reading. OpenWatch sends nothing to Samsung.
 - On a Pixel Watch, and only if you switch the option on: skin temperature at night, read from the watch's own skin temperature sensor; and, only if you also switch on skin temperature all day, while you are awake and wear the watch. The phone receives only the minutes the watch counts as sleep: those it records while it holds for sleep, and the quiet minutes before a hold it starts by itself at night. The other readings stay on the watch for its own screens. OpenWatch sends nothing to Google.
 - On a Samsung watch, Samsung's access to additional health data (`READ_ADDITIONAL_HEALTH_DATA`, Samsung's own permission, not Android's), only when you choose one of these: the Samsung PPG as the source of the night's heart rate variability; an ECG, which is shown with its heart rate and a description of its rhythm and not stored; a body composition, for which the watch hands your body profile to Samsung's health service on the watch for that measurement only, and keeps the body fat, lean body mass and body water (the last two only for a phone that knows them) until the phone writes them to Health Connect. All three run on the watch; nothing goes to Samsung's servers.
-- Bluetooth, to answer the phone you allowed and to send it what you do on its notifications, and notifications, for its own status and to show your phone's notifications when you switch that on for the watch, with full-screen notifications for a call ringing on your phone, whose screen shows the caller.
+- Bluetooth, to answer the phone you allowed and to send it what you do on its notifications, and notifications, for its own status and to show your phone's notifications when you switch that on for the watch, with full-screen notifications for a call ringing on your phone, whose screen shows the caller, and for the watch's own reminder to move.
 
 ## Local Storage
 
