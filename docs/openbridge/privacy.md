@@ -20,6 +20,8 @@ The first screen can read any group you allow, to show that sharing works. What 
 
 ## VertMatch
 
+VertMatch is off in OpenBridge for now, so nothing is sent to it. What follows applies once it is on.
+
 [VertMatch](https://vertmatch.run) is a training service run by its own company, with its own privacy policy. OpenBridge talks to it only after you connect it.
 
 **Sent to VertMatch**
@@ -51,4 +53,4 @@ Sign-in happens in your browser on VertMatch's own page. OpenBridge never sees y
 
 This page changes when OpenBridge changes what it reads, sends or keeps.
 
-Last updated: 2026-11-15.
+Last updated: 2026-12-17.

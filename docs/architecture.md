@@ -90,7 +90,7 @@ What Health Connect has no record type for (a Garmin's stress, Body Battery, sle
 ## Status
 
 - **Working:** OpenWatch, OpenVitals, Health Connect between them, and OpenLink.
-- **In development:** the sharing interface from OpenVitals to OpenBridge. It is in OpenVitals' nightly builds and not in a release yet. OpenBridge itself has no release yet either.
-- **Planned:** more of OpenBridge's connections to online services, language models and other apps. The first, [VertMatch](openbridge/vertmatch.md), is built and being tested.
+- **Early stage:** the sharing interface from OpenVitals to OpenBridge, in OpenVitals since 2.18.0, and [OpenBridge](openbridge/index.md) 0.1.0, which reads what OpenVitals shares and sends nothing yet.
+- **Planned:** more of OpenBridge's connections to online services, language models and other apps. The first, [VertMatch](openbridge/vertmatch.md), is built and off until VertMatch approves OpenBridge.
 
 The source of each piece: [OpenVitals](https://github.com/Hale-MTU/OpenVitals), [OpenWatch](https://github.com/Hale-MTU/OpenWatch), [OpenLink](https://github.com/Hale-MTU/OpenLink), [OpenBridge](https://github.com/Hale-MTU/OpenBridge).

@@ -1,5 +1,7 @@
 # VertMatch
 
+VertMatch is off in OpenBridge for now. VertMatch has not approved the app yet, so no OpenBridge build can connect to it, and the first screen has no VertMatch button. This page describes how it works once it is on.
+
 [VertMatch](https://vertmatch.run) is a training service for runners. OpenBridge can send a workout from OpenVitals to your VertMatch training, and show your VertMatch training summary.
 
 OpenVitals itself stays offline. The workout goes from OpenVitals to OpenBridge on your phone, and OpenBridge sends it to VertMatch.

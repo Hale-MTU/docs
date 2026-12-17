@@ -1,6 +1,17 @@
 # OpenBridge
 
-OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like [OpenVitals](../openvitals/index.md), that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. The first service is [VertMatch](vertmatch.md). What OpenBridge reads, sends and keeps is in [Privacy](privacy.md).
+OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like [OpenVitals](../openvitals/index.md), that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. The first service is [VertMatch](vertmatch.md), off for now: VertMatch has not approved OpenBridge yet. What OpenBridge reads, sends and keeps is in [Privacy](privacy.md).
+
+## Install
+
+OpenBridge 0.1.0 is the first release. It reads what OpenVitals shares and shows it, so you can check that sharing works; it sends nothing anywhere yet.
+
+| Channel | Use when |
+| --- | --- |
+| GitHub releases | You want the signed APK, or the signed debug build. [Releases](https://github.com/Hale-MTU/OpenBridge/releases) |
+| Nightly | You want the newest build: the [`nightly` prerelease](https://github.com/Hale-MTU/OpenBridge/releases/tag/nightly) on GitHub, rebuilt every night when something changed. |
+
+It needs Android 8.0 (API 26) or newer and OpenVitals 2.18.0 or newer, with Settings, Share with other apps turned on. Install OpenVitals first (see [OpenVitals builds](#openvitals-builds)).
 
 ## How it gets data
 
@@ -21,7 +32,7 @@ Every answer carries a status. `sharing_off` means the switch in OpenVitals is o
 
 ## OpenVitals builds
 
-Each OpenVitals build names its permissions and its provider after its own application id: `tech.mmarca.openvitals`, `.debug` or `.ci`. The bridge asks for all three and reads from whichever is installed; with more than one, it lets you choose. The sharing API is in OpenVitals' nightly builds, and in its releases after 2.17.0. Sending a workout to a service also needs that OpenVitals, since it writes the workout's file.
+Each OpenVitals build names its permissions and its provider after its own application id: `tech.mmarca.openvitals`, `.debug` or `.ci`. The bridge asks for all three and reads from whichever is installed; with more than one, it lets you choose. The sharing API is in OpenVitals' nightly builds, and in its releases from 2.18.0. Sending a workout to a service also needs that OpenVitals, since it writes the workout's file.
 
 Install OpenVitals before the bridge. Android may not offer a permission that another app defined after the bridge was installed; reinstall the bridge if a group never shows a dialog.
 
