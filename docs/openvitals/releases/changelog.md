@@ -6,6 +6,12 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.22.1 - 2026-12-17
+
+On Android 17, a medication with a dose at "9:00 AM" could not be written to medical records, and its page said so each time you tried again. It is written now. The medication itself, its reminders and its dose log were never affected.
+
+- **Medications reach medical records on Android 17.** With a 12-hour clock, Android puts an invisible narrow space before AM and PM, and Health Connect on Android 17 refuses it. The medication is written the next time you open its page. The same goes for a record whose name or note was pasted with such a space. See [Medications](../features/medications.md#the-medical-record).
+
 ## 2.22.0 - 2026-12-17
 
 A night of sleep or a nap that no device recorded can now be logged by hand, and a medication can count what is left at home, with its reminder saying when it is time to buy more. Medication reminders keep their pop-up, a switch keeps OpenVitals out of screenshots, and a list of foods in a CSV file can go straight into your saved foods. Goals for a phone recording can be set to any value, a workout shows its watch's training figures and opens each running dynamic as a chart, and the dashboard's totals for today match the detail screens.
