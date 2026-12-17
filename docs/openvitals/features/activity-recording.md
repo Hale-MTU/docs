@@ -36,13 +36,16 @@ Health Sync builds the activity it sends to Intervals.icu from these. With one d
 
 Since 2.21.0 the setup screen offers a **Goal** before you start, outside a training plan run, a heart-rate recovery test or a recording on the watch:
 
-- a time: 20, 30, 45 or 60 minutes of moving time;
-- with GPS, a distance (3, 5 or 10 km) or a distance in a time (5 km in 25 or 30 minutes, 10 km in 50 or 60);
-- intervals: 8 × 60 s hard and 60 s easy, 4 × 240 s hard and 180 s easy, or 10 × 30 s hard and 90 s easy;
-- staying in heart rate zone 2 or 3;
-- energy, 200, 400 or 600 kcal above rest, where the [body profile](settings-and-preferences.md) has a weight.
+- **Zone:** staying in heart rate zone 2 or 3;
+- **Time:** moving time, in steps of 5 minutes;
+- **Distance**, with GPS, by the kilometre;
+- **Pace**, with GPS: a distance in a time;
+- **Calories:** kcal above rest, in steps of 50, where the [body profile](settings-and-preferences.md) has a weight;
+- **Intervals:** the seconds of the hard and the easy part, and the rounds.
 
-A goal whose chip goes away, such as a distance when GPS is switched off, is no longer chosen. A start that fails keeps the goal for the next try.
+Since 2.22.0 the kinds are one row, as on the watch, with none picked ([#457](https://github.com/Hale-MTU/OpenVitals/pull/457)). Pick one and set its numbers below with the steppers; hold a stepper down to move faster, and tap the kind again to clear the goal. A kind keeps what it was last set to while the setup is open. In 2.21.0 the goals were a fixed list.
+
+A kind that is not offered, such as a distance when GPS is switched off, gives no goal, and is picked again once it is back. A start that fails keeps the goal for the next try.
 
 While recording, the screen shows how much of the goal is done, an interval's part (hard or easy) and the time left in it, and how far a pace goal is ahead of its plan or behind it. The phone tells you as it goes:
 

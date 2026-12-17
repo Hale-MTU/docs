@@ -21,7 +21,9 @@ Any nutrient Health Connect supports can be added: energy, the macros, fibre, su
 
 Each nutrient is typed in the unit a nutrition label prints for it: kcal for energy, g for the macros, fibre, sugar and fats, mg for vitamin C, vitamin E, the B vitamins other than B12, cholesterol, caffeine and most minerals, and µg for vitamins A, D, K and B12, folate, folic acid, biotin, chromium, iodine, molybdenum and selenium. Health Connect stores grams either way. The same units apply to custom drinks and the nutrition entry form.
 
-The catalog lives in Room, in `foods` and `food_nutrients`. Deleting a food hides it; the row stays. Foods without a category are listed first, then each category in order. A search field appears once the list is long.
+The catalog lives in Room, in `foods` and `food_nutrients`. Deleting a food hides it; the row stays. Foods without a category are listed first, then each category in order. A search field appears once the list is long, and **New food** sits above the list.
+
+Since 2.22.0 a list kept in a file can be added in one go with the [CSV importer](csv-import.md#saved-foods), under Settings, Import & export.
 
 ## Logging A Portion
 

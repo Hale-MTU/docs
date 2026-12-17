@@ -6,6 +6,19 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.22.0 - 2026-12-17
+
+A night of sleep or a nap that no device recorded can now be logged by hand, and a medication can count what is left at home, with its reminder saying when it is time to buy more. Medication reminders keep their pop-up, a switch keeps OpenVitals out of screenshots, and a list of foods in a CSV file can go straight into your saved foods. Goals for a phone recording can be set to any value, a workout shows its watch's training figures and opens each running dynamic as a chart, and the dashboard's totals for today match the detail screens.
+
+- **Sleep logged by hand:** the Sleep tile in Add entry saves a night or a nap no device recorded, from the day you woke up and two times. It can be edited and deleted from the session's screen. See [Log sleep by hand](../how-to/log-sleep.md).
+- **What is left of a medication:** type how many units you have at home, and each dose taken comes off. The reminder, the list and the medication's page say what is left and when it is time to buy more; the page shows how long it lasts and adds a refill. See [Medications](../features/medications.md#supply).
+- **Block screenshots,** a switch in Settings, Health Connect: OpenVitals stays out of screenshots, screen recordings and the recent apps preview. See [Settings and preferences](../features/settings-and-preferences.md#app-lock-and-screenshots).
+- **A food list into your saved foods:** the CSV import can fill the Log food screen instead of the nutrition log, with no date needed. See [CSV import](../features/csv-import.md#saved-foods).
+- **Training figures:** a workout's detail shows the VO2 max and the figures OpenWatch adds, such as training load, estimated power and sweat loss. Each running dynamic opens as a chart with a few words on what it says. See [Activity metrics](../features/activity-metrics.md#a-workouts-detail).
+- **Goals for a phone recording** are set with steppers, as on the watch, so any time, distance or pace can be a goal. See [Activity recording](../features/activity-recording.md#a-goal-for-the-recording).
+- **The privacy policy** is dated December 16, 2026 and is accepted once more, for the count of what is left of a medication.
+- **Fixes:** a medication reminder keeps its pop-up, and a follow-up no longer sounds the next morning for the day before; the dashboard's totals for today match the detail screens when an app keeps the day in one record; an entry moved to another day leaves the old day's total; the dashboard follows new data and settings changes again; the highest line of the heart rate chart is blue.
+
 ## 2.21.0 - 2026-12-13
 
 Blood pressure can now be read by the time of day: the screen and the health report keep the morning, the evening or both, and compare the two with the pulse. A night of sleep takes a note of your own, a vitamin or supplement in Medications adds what it holds to Nutrition with each dose taken, and a phone recording can run toward a goal. A workout's detail opens on its key figures, compares the workout with your usual ones and says what it shows, with a tip each, and a run from OpenWatch charts its dynamics. OpenVitals now speaks Dutch, a day with no water logged no longer lowers Daily readiness, and a whole night of sleep wins over another app's partial one.

@@ -17,7 +17,7 @@ A backup holds what [Sync with another phone](device-sync.md) carries, with noth
 - the Health Connect records OpenVitals may read, medical records among them;
 - the cycle journal, the excluded cycles, the declared contexts, the pill scheme and its taken days;
 - since 2.21.0, the notes you wrote on [sleep](sleep-tracking.md#notes) sessions;
-- the tracked [medications](medications.md) with their schedule history and, since 2.21.0, their nutrients, and the dose log;
+- the tracked [medications](medications.md) with their schedule history and, since 2.21.0, their nutrients, since 2.22.0, how much of each is left, and the dose log;
 - the drinks and foods you made;
 - a workout's recording markers and CoMaps guidance;
 - the reminders to book a planned visit in [medical records](medical-records.md), and how often a visit repeats;

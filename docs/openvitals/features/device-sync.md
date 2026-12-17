@@ -104,7 +104,7 @@ See [Medical records](medical-records.md).
 
 The medications category carries the [medications](medications.md) tracked in OpenVitals and the log of their doses. They are kept in the app, not in Health Connect, so they need no permission and the category is always offered.
 
-- A medication travels whole, with every version of its schedule and, since 2.21.0, the nutrients one unit holds, whatever range is chosen. Half a schedule would be a wrong schedule.
+- A medication travels whole, with every version of its schedule and, since 2.21.0, the nutrients one unit holds and, since 2.22.0, how much is left at home, whatever range is chosen. Half a schedule would be a wrong schedule.
 - A dose taken of a medication with nutrients writes a nutrition record on the phone where it was logged. That record travels with the nutrition category like any other; the receiving phone does not write a second one for the synced dose. See [Medications](medications.md#nutrients).
 - Doses follow the range, by the day they count on.
 - The later edit wins, for each medication and for each dose. The older copy is left as it is on the phone that has the newer one: it is counted as neither added nor refused.
