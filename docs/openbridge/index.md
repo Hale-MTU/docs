@@ -1,6 +1,6 @@
 # OpenBridge
 
-OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like [OpenVitals](../openvitals/index.md), that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. The first service is [VertMatch](vertmatch.md), off for now: VertMatch has not approved OpenBridge yet. What OpenBridge reads, sends and keeps is in [Privacy](privacy.md).
+OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like [OpenVitals](../openvitals/index.md), that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. It also [downloads maps](maps.md) and elevation tiles for OpenVitals. The first online service is [VertMatch](vertmatch.md), off for now: VertMatch has not approved OpenBridge yet. What OpenBridge reads, sends and keeps is in [Privacy](privacy.md).
 
 ## Install
 
