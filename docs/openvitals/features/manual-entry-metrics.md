@@ -2,7 +2,7 @@
 
 > **Status:** Current implemented behavior.
 > **Audience:** Users and contributors.
-> **Implementation:** `features/manualentry` and child packages for activity, hydration, nutrition, body, vitals, and mindfulness.
+> **Implementation:** `features/manualentry` and child packages for activity, hydration, nutrition, body, vitals, mindfulness, and sleep.
 > **Navigation:** `Screen.ManualEntry` and manual entry routes; widgets in `ManualEntryWidgetId`.
 > **Related:** [Feature map](feature-map.md), [Permissions](../app/permissions.md), [Beverage logging and caffeine](beverage-logging-and-caffeine.md).
 
@@ -27,6 +27,7 @@ OpenVitals supports explicit logging for:
 - Nutrition totals typed in directly: calories in, protein, carbs and fat on one form, plus any other nutrient Health Connect stores (fibre, sugar, fats, vitamins, minerals) added with **Add another nutrient**. One save writes one Health Connect nutrition record; blank fields are left out, and the date and time can be set back to log earlier days. Caffeine is not offered, because it is logged as a drink. Amounts do not change with the unit system: energy in kcal, the macros in grams, and vitamins and minerals in the mg or µg a nutrition label uses. These entries are not drinks, so the beverage screens skip them, and they can be edited from the [Nutrition](nutrition.md) screen.
 - Activity sessions of every exercise type Health Connect has, optionally with routes, distance, elevation, calories, repetitions, title, and notes. Each type shows the fields that fit it: a route sport takes GPS and distance, a machine or pool takes a distance and no route, and a timed session such as yoga takes the time and an optional heart rate strap.
 - Mindfulness sessions through a timer or manual duration.
+- Sleep, a night or a nap, from the day you woke up, when you fell asleep and when you woke up, since 2.22.0: see [Log sleep by hand](../how-to/log-sleep.md).
 - Body measurements: a whole body composition weigh-in, and height.
 - Vitals such as blood pressure, SpO2, respiratory rate, body temperature, heart rate variability (HRV), blood glucose, and VO2 max.
 - Blood glucose in mmol/L or mg/dL, starting from the unit setting; switching the unit converts what is typed. A reading can say whether it was fasting, before or after a meal (and which meal), or general, and the sample: finger prick, sensor (interstitial fluid), plasma, serum or whole blood.

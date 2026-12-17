@@ -32,13 +32,14 @@ Since 2.20.0 a planned visit typed in [medical records](medical-records.md#plann
 
 Since 2.19.0, [medication](medications.md) reminders are off until turned on from the medications screen, which asks for the notification permission first. A dose that came due before they were turned on is not announced.
 
-- **One notification per time of day.** The medications due at 08:00 share one notification. With one medication it reads its name and amount; with several it lists them.
+- **One notification per time of day.** The medications due at 08:00 share one notification. With one medication it reads its name and amount; with several it lists them. Since 2.22.0, where you count the [supply](medications.md#supply) of a medication, it also says how many units are left, and when it is time to buy more.
 - **Three buttons:** Taken, Skip, and In 10 minutes. With several medications the first two read All taken and Skip all. A button acts on the day, the time and the medications its notification showed, so a tap after midnight logs last night's dose, and never a medication added since.
 - **A button does not overwrite the app.** Taken and Skip write only where nothing was said of the dose yet.
 - **A follow-up, once,** half an hour after the first, when the dose is still not logged. It can be turned off.
 - **A snooze** takes the notification away and brings it back ten minutes later, with a sound.
 - **Only the latest dose of a medication has a notification.** When the evening dose comes due, a morning one still unanswered goes; it shows in the app as not logged.
-- **A late alarm still announces the dose,** worded "Scheduled for 08:00", up to four hours late, and never past half the way to that medication's next dose. Later than that, the dose is only recorded as never announced.
+- **A late alarm still announces the dose,** worded "Scheduled for 08:00", up to four hours late, and never past half the way to that medication's next dose. Later than that, the dose is only recorded as never announced. Since 2.22.0 a follow-up or the end of a snooze keeps to the same limit, so a phone switched on the next morning does not sound for yesterday's dose.
+- **The pop-up stays.** Up to 2.21.0 a second alarm for the same dose could replace the reminder without a sound a moment later, and Android then showed only its icon ([#430](https://github.com/Hale-MTU/OpenVitals/issues/430)). Since 2.22.0 a reminder already on screen is left alone unless what it says changes.
 - **The lock screen** shows that a medication reminder is there and when it was for. It never shows a medication's name.
 - **After a restart or an app update** the notifications still worth showing are put back, quietly. Coming back to the app does not bring back one that was swiped away.
 

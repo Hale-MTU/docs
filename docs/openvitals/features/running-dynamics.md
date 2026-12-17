@@ -1,10 +1,10 @@
 # Running Dynamics
 
-> **Status:** Current behavior. The card since 2.20.0, the charts since 2.21.0.
+> **Status:** Current behavior. The card since 2.20.0, the charts since 2.21.0, opened from the card's lines since 2.22.0.
 > **Audience:** Users.
 > **Related:** [Activity metrics](activity-metrics.md#running-dynamics), [Smartwatches](smartwatches.md#with-openwatch-installed), [OpenWatch](../../openwatch/index.md).
 
-A run recorded with OpenWatch's Wear OS watch app comes with its running dynamics: how you ran, minute by minute, worked out by the watch from its motion sensors. OpenVitals shows them on the run's detail screen, first as one card (the run's figures, each with the mean of your earlier runs beside it, marked Ø) and then as charts over the run, a point a minute: cadence, ground contact, flight time, step time variability, impact and arm swing. A minute the watch left out, such as a walk break or a stop, breaks the line. The forearm angle and the two balances are on the card only. Where Health Connect has its own step cadence for the run (OpenWatch's Wear OS app writes it), its chart stands for the cadence and the dynamics' cadence is not charted a second time. A chart's average is the card's figure.
+A run recorded with OpenWatch's Wear OS watch app comes with its running dynamics: how you ran, minute by minute, worked out by the watch from its motion sensors. OpenVitals shows them on the run's detail screen, as one card: a line per figure, each with the mean of your earlier runs beside it, marked Ø. A tap on a line opens the figure as a chart over the run, a point a minute, with the run's average, the card's figure, as a dashed line, and a few words on what the figure says. A minute the watch left out, such as a walk break or a stop, breaks the line. Where Health Connect has its own step cadence for the run (OpenWatch's Wear OS app writes it), its chart is left out, since the card has the cadence; it stays where the dynamics have the cadence for less than half of the run's minutes.
 
 This needs [OpenWatch](smartwatches.md#with-openwatch-installed) 0.7.0 or later, allowing OpenVitals to read your runs' dynamics. [Activity metrics](activity-metrics.md#running-dynamics) has what the card shows and where the figures are kept.
 

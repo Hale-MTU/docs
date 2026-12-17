@@ -61,6 +61,13 @@ OpenVitals asks for read permissions for dashboard and detail views. Write permi
 
 Since 2.19.0 a **Local copy** card sits under the Health Connect switch: when the copy OpenVitals keeps of Health Connect was last updated, whether it is still copying your history or everything is synced, how many records it holds and its size, what is waiting to be saved in Health Connect or was refused by it, and **Rebuild from Health Connect**. See [The Local Copy](../app/health-connect.md#the-local-copy).
 
+## App Lock And Screenshots
+
+In Settings, Health Connect:
+
+- **App lock** asks for the phone's own unlock (PIN, pattern, password or biometrics) when OpenVitals starts, and again after a minute in the background. The recent-apps list shows no thumbnail while it is on. On Android 12 and older it also blocks screenshots; on Android 13 and newer it leaves them alone.
+- **Block screenshots**, since 2.22.0 ([#465](https://github.com/Hale-MTU/OpenVitals/issues/465)), is off by default and independent of the lock. While it is on, Android keeps every OpenVitals screen, dialog and sheet out of screenshots, screen recordings, screen sharing and casting to a display that is not secure, and the recent-apps list shows no preview. It takes effect at once. Home-screen widgets and notifications belong to the launcher and the system and can still be captured. A [backup](backup.md) that includes settings carries the choice; the app lock stays out of it.
+
 ## Data Importers And Sensors
 
 Settings provide Data Importers for Apple Health export import and FIT activity/course/workout import, plus entry points for offline map pack import and Bluetooth LE sensor management.

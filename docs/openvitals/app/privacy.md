@@ -52,7 +52,7 @@ On Android 14 and newer, where Health Connect offers medical records, OpenVitals
 
 Cycle tracking uses sensitive Health Connect records and is shown only after cycle permissions are granted explicitly.
 
-Medications you track are kept in OpenVitals' own database, not in Health Connect, apart from the record a tracked medication gets in medical records. They leave the phone only with the Medications category of Sync with another phone, in a [backup](#backup) you save, or in a health report you export. They are not offered to other apps, a reminder names no medication on the lock screen, and the home screen widget names none. See [Medications](../features/medications.md#privacy).
+Medications you track are kept in OpenVitals' own database, not in Health Connect, apart from the record a tracked medication gets in medical records. Since 2.22.0 that includes how much of one you have left, when you count it. They leave the phone only with the Medications category of Sync with another phone, in a [backup](#backup) you save, or in a health report you export. They are not offered to other apps, a reminder names no medication on the lock screen, and the home screen widget names none. See [Medications](../features/medications.md#privacy).
 
 Your notes on sleep are kept in OpenVitals' own database, not in Health Connect, filed under the night they were written on. They leave the phone only with the Sleep category of Sync with another phone or in a [backup](#backup) you save, and are never offered to other apps.
 

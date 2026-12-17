@@ -2,9 +2,9 @@
 
 > **Status:** Current implemented behavior.
 > **Audience:** Users and contributors.
-> **Implementation:** `features/sleep`, `data/repository/SleepRepository.kt`.
-> **Navigation:** `Screen.Sleep`, `Screen.SleepDetail`, widget `SLEEP`.
-> **Related:** [Feature map](feature-map.md), [Sleep score and recovery](sleep-score-and-recovery.md), [Statistics](statistics.md).
+> **Implementation:** `features/sleep`, `features/manualentry/sleep`, `data/repository/SleepRepository.kt`.
+> **Navigation:** `Screen.Sleep`, `Screen.SleepDetail`, `Screen.SleepEntry`, `Screen.SleepEntryEdit`, widget `SLEEP`, `ManualEntryWidgetId.SLEEP`.
+> **Related:** [Feature map](feature-map.md), [Log sleep by hand](../how-to/log-sleep.md), [Sleep score and recovery](sleep-score-and-recovery.md), [Statistics](statistics.md).
 
 The sleep feature owns the main period-based sleep detail screen and individual sleep-session detail route.
 
@@ -42,6 +42,10 @@ Two apps often record the same night, such as a phone sleep app and a watch's ap
 - Between two sessions that each cover the night, the more detailed one is shown: the one with more stages first, then the longer one.
 
 Health Connect's own Data sources and priority order cannot be read by apps, so it plays no part in this choice ([#436](https://github.com/Hale-MTU/OpenVitals/issues/436)).
+
+## Sleep Logged By Hand
+
+Since 2.22.0 the Log grid's Sleep tile saves a night or a nap no device recorded, from the day you woke up and two times. The entry is a Health Connect sleep session without stages. It can be edited and deleted from the **Entries** card on the session's own screen. See [Log sleep by hand](../how-to/log-sleep.md).
 
 ## Notes
 

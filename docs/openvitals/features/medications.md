@@ -27,6 +27,7 @@ The editor is one form: what the medication is, then when it is taken.
 - **First day** and, when known, **last day**. No dose is due outside them.
 - **Note.**
 - **Nutrients**, optional: what one unit of a dose holds, as the label prints it, such as 25 µg of vitamin D in one tablet. See [Nutrients](#nutrients).
+- **Supply**, optional: how many units are left at home. See [Supply](#supply).
 
 ## Schedules
 
@@ -90,6 +91,16 @@ Vitamin D can also be typed in IU, as many labels print it. It is kept as its we
 
 A medication or a prescription typed in [medical records](medical-records.md#adding-a-record-by-hand) has the same card, and **Track this medication** brings its nutrients here.
 
+## Supply
+
+Since 2.22.0 OpenVitals can count how much of a medication is left, so a new box is bought in time ([#430](https://github.com/Hale-MTU/OpenVitals/issues/430)). In the editor's **Supply** card, type how many units you have at home, counted as a dose is (tablets, capsules, puffs), and the number at which they are running low. Leave it blank to keep no count.
+
+- **Each dose marked as taken comes off**, by its amount, wherever it was marked: on the screen, on the reminder, or on another phone. Undoing a dose puts its units back. Skipping one takes nothing.
+- **The reminder says what is left**, such as "18 left", and from the number you chose down, "3 left, time to buy more". The list of medications and the medication's page say the same. There is no separate notification, so a medication taken as needed, which has no reminder, says it on the screens alone.
+- **Enough until**, on the medication's page, is the day of the last dose that what is left covers. It is left out for a medication taken as needed, when the next dose is not covered, and when a year or the course itself ends first.
+- **Add a refill**, on the same page, adds the units of a new box. To correct the number, edit the medication: a number typed there is a new count from that moment.
+- **A dose logged late** counts by the time it was taken: one from before you counted the units does not come off.
+
 ## The Medical Record
 
 Where Health Connect offers medical records, a tracked medication is kept there as a FHIR MedicationStatement in the source "Entered in OpenVitals". The record is tied to the medication, so an edit, an archive and a return update that one record, and deleting the medication deletes it.
@@ -98,7 +109,7 @@ Where Health Connect offers medical records, a tracked medication is kept there 
 - A dose is written as an amount only for tablets, capsules and suppositories with a plain strength: the units taken times what one holds.
 - A cycle of days on and off is written in words alone: the record format cannot say days on and days off.
 - Since 2.21.0, nutrients are written as the medication's ingredients, each with its amount in one unit, in a record of their own that the medication's record points at. Deleting the medication deletes both.
-- The schedule's history, the reminders and the dose log stay in OpenVitals.
+- The schedule's history, the supply, the reminders and the dose log stay in OpenVitals.
 
 The medication's page shows where this stands: in medical records, missing the write permission (with a way to grant it), waiting until medical records know the owner's name, or failed (with a way to try again). The tracker never waits on the record and never fails with it.
 
@@ -135,7 +146,7 @@ The [health report](health-report-export.md) has a Medications option once a med
 
 ## Sync With Another Phone
 
-The sync wizard has a Medications category. A medication travels whole with its schedule history and, since 2.21.0, its nutrients, a deleted one as a mark, and the dose log for the dates chosen; the later edit wins for each medication and each dose. Reminder switches stay on each phone. See [Sync with another phone](device-sync.md#medications).
+The sync wizard has a Medications category. A medication travels whole with its schedule history and, since 2.21.0, its nutrients and, since 2.22.0, its supply, a deleted one as a mark, and the dose log for the dates chosen; the later edit wins for each medication and each dose. Reminder switches stay on each phone. If doses taken since the units were counted are left out of a sync, the other phone shows more units than there are. See [Sync with another phone](device-sync.md#medications).
 
 Since 2.20.0 a [backup](backup.md) holds the medications, their schedules and the dose log too, and a restore merges them by the same rules.
 

@@ -35,6 +35,8 @@ Resizing a tile reloads that tile alone. A tile resized or dropped in the top bl
 
 Steps are the clearest Health Connect dashboard example. When the steps read permission is granted, OpenVitals can show the current day summary, longer period charts, goal progress, daily totals, best day, active days, previous-period comparison, and personal baseline context.
 
+Since 2.22.0 today's steps, distance, floors, elevation and wheelchair pushes on the dashboard run to midnight, as their own screens do ([#459](https://github.com/Hale-MTU/OpenVitals/issues/459)). Up to 2.21.0, an app that keeps the day in one all-day record had its total cut to the part of the day gone by.
+
 The steps widget stays read-only. If the user wants to write data, they use an explicit entry, import, or recording workflow instead of editing dashboard values directly.
 
 ## Detail Screens
