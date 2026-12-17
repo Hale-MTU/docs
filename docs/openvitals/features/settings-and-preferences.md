@@ -39,13 +39,15 @@ Metric-specific settings include:
 
 ## Goals And Reminders
 
-Settings expose local goals and reminders for supported metric families, including hydration, mindfulness, and cycle reminders. A Medications row opens the [medications](medications.md) screen, where medication reminders are turned on.
+Settings expose local goals for supported metric families. Since 2.22.2 every reminder is set on one screen, Settings, Reminders: medications, hydration, mindfulness, the cycle and the pill, and a list of the planned visits whose reminder is still to come. See [Reminders](reminders.md#one-screen-for-every-reminder).
+
+Medications has no row in Settings any more: the [medications](medications.md) screen opens from its dashboard tile, the Log grid, a reminder and medical records.
 
 Goals and reminders are local app preferences. They help shape guidance and notifications but do not create Health Connect health records by themselves.
 
 ## Cycle
 
-Settings > Cycle holds the tracking contexts (PMS, PMDD, endometriosis, PCOS, perimenopause, thyroid), the age band taken from the body profile's birth year, the three cycle reminders, the contraceptive pill scheme with its daily reminder, a JSON backup of the day-log journal, and a Delete cycle journal action. All of it is local; nothing here is written to Health Connect. See [Cycle tracking](cycle-tracking.md).
+Settings > Cycle holds the tracking contexts (PMS, PMDD, endometriosis, PCOS, perimenopause, thyroid), the age band taken from the body profile's birth year, the contraceptive pill scheme, a Reminders row that opens the cycle reminders and the pill reminder in Settings > Reminders (since 2.22.2), a JSON backup of the day-log journal, and a Delete cycle journal action. All of it is local; nothing here is written to Health Connect. See [Cycle tracking](cycle-tracking.md).
 
 ## Sync And Backup
 
@@ -70,7 +72,7 @@ In Settings, Health Connect:
 
 ## Data Importers And Sensors
 
-Settings provide Data Importers for Apple Health export import and FIT activity/course/workout import, plus entry points for offline map pack import and Bluetooth LE sensor management.
+Settings provide Data Importers for Apple Health export import and FIT activity/course/workout import, plus entry points for offline map pack import and Bluetooth LE sensor management. Since 2.22.2 Settings, Import & export also has **Medicine names**, where Spain's register of medicines is imported; see [Import a medicine register](../how-to/import-medicine-register.md).
 
 **Sensors & devices** manages Bluetooth LE sensors that stream while an activity is recorded. **OpenWatch** says where OpenVitals stands with the [OpenWatch](../../openwatch/index.md) app, which pairs watches and the scale: not installed, waiting for approval, blocked, or connected with the watches it sees, what OpenWatch allows, and when the body profile last synced, with a button to sync it now. See [Smartwatches](smartwatches.md). Apple Health exports are analyzed first so the user can choose detected categories before anything is written to Health Connect. Import results can be copied or downloaded as a full text report with summary, selected categories, logs, diagnostics, and failure details.
 

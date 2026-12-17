@@ -20,7 +20,7 @@ The dashboard is editable: tiles can be reordered by drag, hidden, and added bac
 
 In edit mode the pencil becomes a check: tap it to finish, or press Back, which leaves edit mode before it leaves the screen. Changes save as you make them. While you drag a tile, the grid under your finger makes room for it and shows a dashed outline where it will land; over the other section or another page, the tile it would trade places with is highlighted. Since 2.19.0.
 
-A Medications tile joins the dashboard once you track a medication: the doses not yet logged, else the time of the next dose, else how many were taken. See [Medications](medications.md).
+A Medications tile joins the dashboard once you track a medication. Small, it shows one figure: the doses not yet logged, else the time of the next dose, with "Tomorrow" beside it when that dose is tomorrow's, else how many were taken. Since 2.22.2, tall or wide it also lists today's doses by time with the medication and how each stands, and large it lists the whole day. The tile names the medications, since the dashboard is inside the app; the home-screen widget names none. See [Medications](medications.md#dashboard-log-and-widget).
 
 ## Tile Sizes
 
@@ -28,6 +28,7 @@ Since 2.18.0 each tile has a size on the dashboard's two-column grid: Small, Tal
 
 - **Two rows tall.** A tile with progress toward a goal draws the goal ring; the others draw their usual figure.
 - **Wide and Large.** Steps, beverages and sleep put the figure and what explains it on one side and a chart on the other: the day's running step total against the goal, seven days of beverage bars, and the night's stages on lanes. When the tile is short or the font large, lines drop from the end rather than shrink. A tile with nothing to chart keeps its plain look.
+- **Medications.** Since 2.22.2 the tile lists today's doses when it is tall or wide, and the whole day when it is large.
 
 Resizing a tile reloads that tile alone. A tile resized or dropped in the top block moves up to the nearest place that keeps it there; one that has no room left there, such as a ring after two small tiles, moves to the pages below.
 

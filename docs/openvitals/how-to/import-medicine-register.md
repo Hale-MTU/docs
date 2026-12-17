@@ -11,8 +11,8 @@ Spain's register cannot be carried by the app: its agency allows a copy for your
 ## Steps
 
 1. Download the file on the phone, or copy it to the phone. Do not unzip it.
-2. Open **Medications**, from the Log grid, the dashboard tile or Settings.
-3. Scroll to **Medicine names** and tap **Import a register file**.
+2. Open **Settings**, **Import & export**, **Medicine names**. In the medication editor, **More medicine names**, under the names offered, opens the same screen. (Up to OpenVitals 2.22.1, Medicine names was a card at the bottom of the medications screen.)
+3. Tap **Import a register file**.
 4. Pick the file in the system's file picker. OpenVitals asks for no storage permission: it reads the one file you pick.
 5. The button reads "Reading the file…" for a few seconds. The file is about 200 MB once unpacked and is read as a stream; nothing is unpacked to storage.
 6. The register then shows in the card with its country and the day its data is of.

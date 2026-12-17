@@ -6,7 +6,7 @@
 > **Navigation:** `Screen.Metric`, hydration entry routes, widget `HYDRATION`, `ManualEntryWidgetId.HYDRATION`.
 > **Related:** [Feature map](feature-map.md), [Beverage logging and caffeine](beverage-logging-and-caffeine.md), [Reminders](reminders.md).
 
-The hydration feature owns the period-based hydration detail screen and hydration reminder controls.
+The hydration feature owns the period-based hydration detail screen and the hydration reminders.
 
 ## What It Shows
 
@@ -19,7 +19,7 @@ Hydration can show:
 - Hydration entries, including entries created from beverage logging.
 - Nutrition-only drinks: a drink logged in OpenVitals without water, or another app's nutrition record that carries caffeine or a known drink's name. Records OpenVitals imported from Apple Health or synced from another phone count as another app's, so a meal from them never shows as a drink and an imported "Coffee" does not count towards your frequent drinks. Logged foods, typed nutrition totals and CSV rows never show as drinks.
 - Data confidence and source labels.
-- Hydration reminder configuration.
+- A Reminders row that says whether the reminders are on, or what keeps them from showing, and opens them in Settings, Reminders.
 
 ## Detail Pattern
 
@@ -48,7 +48,7 @@ Since 2.19.0, Settings, OpenWatch has a card for the three drink sizes a Garmin 
 
 With [OpenWatch](smartwatches.md#with-openwatch-installed) installed, the daily goal is kept the same in both apps, and a goal changed in OpenWatch re-plans the reminders.
 
-Hydration reminders are local notification reminders. The feature stores reminder preferences locally, checks notification permission on supported Android versions, and does not create Health Connect records when reminders fire.
+Hydration reminders are local notification reminders, set in Settings, Reminders since 2.22.2 (before, on the hydration screen). The feature stores reminder preferences locally, checks notification permission on supported Android versions, and does not create Health Connect records when reminders fire.
 
 ## Related Features
 

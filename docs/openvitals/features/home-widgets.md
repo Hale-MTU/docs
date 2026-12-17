@@ -21,13 +21,23 @@ OpenVitals provides Android home screen widgets for quick health summaries, toda
 
 Metric widgets are configured when the widget is added. They show selected OpenVitals dashboard metrics without turning the launcher widget into a second dashboard screen.
 
+## The Widget Picker
+
+Since 2.22.2, on Android 15 and later, the launcher's widget picker shows each OpenVitals widget as it looks, in your language and units, filled with made-up values for a plausible day. The picker never shows your data. Android 8 to 14 show the app icon instead.
+
+The previews are made when OpenVitals starts, once for each app version, language and units. Android limits how often an app may set them, so a preview it refused is set at a later start.
+
+## Today Vitals Widget
+
+Since 2.22.2 the Today Vitals widget keeps its large text only where every row fits, at your font size. Up to 2.22.1 it cut off its last rows at its two smallest sizes.
+
 ## Cycle Widget
 
 The cycle widget starts concealed. Revealed, it shows the recorded cycle day, the estimated range of the next period, and whether today is logged. It never shows notes, symptoms, mood, or energy, and it redraws after midnight. Tapping it opens the Log chooser for today. See [Cycle tracking](cycle-tracking.md).
 
 ## Medications Widget
 
-Since 2.19.0 the medications widget shows one figure for today: the doses that came due with nothing said of them, else the time of the next dose, else how many were taken. Made taller, it adds a line for each time of the day with how it stands: taken, skipped, not logged or upcoming. A tap opens the [medications](medications.md) screen, where a dose is logged; the widget logs nothing itself.
+Since 2.19.0 the medications widget shows one figure for today: the doses that came due with nothing said of them, else the time of the next dose, else how many were taken. Made taller, it adds a line for each time of the day with how it stands: taken, skipped, not logged or upcoming. Since 2.22.2 a dose due before its medication was added, marked [Before you added it](medications.md#schedules) in the app, is left out until it is logged. A tap opens the [medications](medications.md) screen, where a dose is logged; the widget logs nothing itself.
 
 It shows no medication names. A home screen is seen by whoever is near the phone, and the times are enough for the person who takes them.
 

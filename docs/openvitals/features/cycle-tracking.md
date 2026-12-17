@@ -51,11 +51,11 @@ Two recorded starts give a first estimate. With fewer, the screen says it is wai
 
 ## Contraceptive Pill
 
-Settings, Cycle holds a pill card: days taking and days pausing (21 and 7 by default), the first day of a pack, and a daily reminder at the time you choose. The cycle screen shows which day of the pack you are on with a "Mark as taken" button. The reminder fires on taking days, stays quiet once today is taken, and carries a Taken action of its own. The scheme and the taken days sync between your phones; the reminder switch and time stay on each phone.
+Settings, Cycle holds a pill card: days taking and days pausing (21 and 7 by default) and the first day of a pack. A daily reminder comes at the time you choose; since 2.22.2 it is set in Settings, Reminders. The cycle screen shows which day of the pack you are on with a "Mark as taken" button. The reminder fires on taking days, stays quiet once today is taken, and carries a Taken action of its own. The scheme and the taken days sync between your phones; the reminder switch and time stay on each phone.
 
 ## Reminders, Widget, Report, Backup
 
-- Three local cycle reminders and the pill reminder, see [Reminders](reminders.md).
+- Three local cycle reminders and the pill reminder, set in Settings, Reminders since 2.22.2; Settings, Cycle has a Reminders row that opens them. See [Reminders](reminders.md).
 - A home-screen widget and a dashboard tile show the recorded cycle day, the estimated range, and whether today is logged, see [Home widgets](home-widgets.md).
 - The PDF health report offers a Cycle tracking section, see [Health report export](health-report-export.md).
 - Settings, Cycle exports the journal, the excluded cycles, the contexts, and the age band as a JSON file and imports one back. An import merges: the newer edit per day wins.

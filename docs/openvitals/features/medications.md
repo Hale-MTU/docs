@@ -3,7 +3,7 @@
 > **Status:** Current implemented behavior, since 2.19.0.
 > **Audience:** Users and contributors.
 > **Implementation:** `features/medications`, `features/medications/reminders`, `domain/medication`, `data/local/medication`.
-> **Navigation:** the Log grid's Medications tile, the Medications dashboard tile, Settings, Medications.
+> **Navigation:** the Log grid's Medications tile, the Medications dashboard tile, a medication reminder, a medication in medical records. Its reminders are set in Settings, Reminders.
 > **Related:** [Feature map](feature-map.md), [Reminders](reminders.md), [Medical records](medical-records.md), [Sync with another phone](device-sync.md), [Health report export](health-report-export.md), [Home screen widgets](home-widgets.md), [Import a medicine register](../how-to/import-medicine-register.md).
 
 OpenVitals tracks the medications you take: what each is, when it is taken, a reminder at each dose, and a log of the doses taken and skipped. It gives no medical advice. It does not check a dose, an interaction or a side effect, and nothing is concluded from a medicine's name.
@@ -18,16 +18,16 @@ Where the phone has medical records, a tracked medication is also written there 
 
 ## A Medication
 
-The editor is one form: what the medication is, then when it is taken.
+The editor is one form. Since 2.22.2 it starts with what every medication needs and folds away what most do without:
 
-- **Name.** As you type a name, names from medicine registers are offered. A tap takes the name, its active substance and its codes, and a strength when the register gives one plainly. See [Medicine Names](#medicine-names).
-- **A name of your own**, shown in place of the register's.
-- **Form** (tablet, capsule, liquid, drops, inhaler, injection, patch, and others) and **strength**.
-- **Colour**, one of nine, which tints the medication's icon.
-- **First day** and, when known, **last day**. No dose is due outside them.
-- **Note.**
-- **Nutrients**, optional: what one unit of a dose holds, as the label prints it, such as 25 µg of vitamin D in one tablet. See [Nutrients](#nutrients).
-- **Supply**, optional: how many units are left at home. See [Supply](#supply).
+- **Name.** As you type a name, names from medicine registers are offered. A tap takes the name, its active substance and its codes, and a strength when the register gives one plainly. **More medicine names**, under the names offered, opens the screen where a register is imported. See [Medicine Names](#medicine-names).
+- **Strength** and **form** (tablet, capsule, liquid, drops, inhaler, injection, patch, and others).
+- **The schedule**, see [Schedules](#schedules), and **Remind me of each dose**, this phone's switch for this medication's reminders. See [Reminders](#reminders).
+- **More details**, folded until you open it, and open from the start when one of them is set: **a name of your own**, shown in place of the register's; the **colour**, one of nine, which tints the medication's icon; the **first day** and, when known, the **last day**, outside which no dose is due; and a **note**.
+- **Count the supply**, optional: how many units are left at home. See [Supply](#supply).
+- **Add nutrients**, optional: what one unit of a dose holds, as the label prints it, such as 25 µg of vitamin D in one tablet. See [Nutrients](#nutrients).
+
+The supply and the nutrients are a button each until used. A save that is refused says why under each field and scrolls to the first thing wrong; typing in a field clears what was said of that field. Leaving with changes not saved asks first.
 
 ## Schedules
 
@@ -41,16 +41,21 @@ There are five kinds:
 
 A schedule with dose days has one or more times of day, each with its own amount. Times follow the phone's clock.
 
-Tracking starts when a medication is added: a morning dose is not shown as missed on the afternoon you typed the medication in. A change to the schedule applies from the minute it is saved and leaves the past as it was, so the doses that were due before the change are still the ones the old schedule asked for.
+Tracking starts when a medication is added: a morning dose is not shown as missed on the afternoon you typed the medication in. Since 2.22.2 it is still shown that day, marked **Before you added it**, with Taken and Skip, so a dose you took that morning can be logged; up to 2.22.1 the day said "Nothing is due" and that dose could not be logged. Left alone, such a dose is neither reminded of nor counted as not logged. A change to the schedule applies from the minute it is saved and leaves the past as it was, so the doses that were due before the change are still the ones the old schedule asked for.
 
 ## The Day
 
-The medications screen opens on today.
+Since 2.22.2 the medications screen is built around logging. It always opens on today, wherever it is opened from, a reminder included; week, month and year are a tap away. Adding a medication and **Export the list as a PDF** are in the app bar.
 
-- Doses are grouped by time. Each has **Taken** and **Skip**, and once something was said of it, **Undo**.
-- A time with more than one open dose offers **Log all as taken**.
-- The clock button beside a dose logs it as taken at another time or with another amount, and corrects one already logged. A time still ahead is not accepted. Only a time is asked for, and the day is worked out: last night's dose taken after midnight keeps its day.
-- A medication taken as needed has **Log dose**, as many times as it is taken, and the same clock button.
+- **The day's line**, at the top, says what was taken, skipped and not logged, and when the next dose is.
+- **A Reminders row** says whether reminders are on, or what keeps them from showing, and opens Settings, Reminders.
+- **The day's doses** sit in one card, grouped by time. Each dose has a round check, and one tap on it marks the dose taken. A taken dose's check is filled and a skipped one's crossed; a tap on either opens the dose's menu, as the ⋮ beside every dose does. The menu offers **Other time or amount** and **Skip** for an open dose, **Change time or amount** and **Undo** for a taken one, **Other time or amount** and **Undo** for a skipped one, and **Open medication**.
+- **Log all as taken** sits beside a time with more than one open dose.
+- **Other time or amount** logs a dose as taken at another time or with another amount, and **Change time or amount** corrects one already taken. A time still ahead is not accepted. Only a time is asked for, and the day is worked out: last night's dose taken after midnight keeps its day.
+- **Taken** on today's dose records the moment of the tap. On an earlier day's dose, or on one marked Before you added it, it records the time the dose was due, so a supply counted since does not lose it.
+- **A medication taken as needed** has **Log a dose**, as many times as it is taken, and **Other time or amount**. Its doses of the day are listed under it, by the time they were taken, each with the same check and menu. On an earlier day, Log a dose asks for the time.
+- **Also logged** holds a dose of a scheduled medication logged for a time its schedule does not have.
+- **Your medications** lists each one with how it is taken, its next dose, and what is left, in red when it runs low, then **Add medication**. Archived medications fold under one line.
 - Earlier days are reached with the date controls, to fix a log.
 
 A dose that came due with nothing said of it reads **Not logged**. Nothing stores a miss: a dose is not logged until it is.
@@ -61,23 +66,29 @@ The longer periods show counts: doses taken, skipped and not logged, in total, b
 
 ## Reminders
 
-Reminders are off until you turn them on from the medications screen, which asks for the notification permission first. There is one notification per time of day, with Taken, Skip and In 10 minutes, and a follow-up after 30 minutes when that is on. [Reminders](reminders.md#medication-reminders) has the full behaviour, including what Android can do to a reminder.
+Reminders are off until you turn them on, and turning them on asks for the notification permission first. Since 2.22.2 they are set in Settings, Reminders, with every other reminder; before, on the medications screen. The medications screen and a medication's page have a Reminders row that says whether they are on and opens that screen. There is one notification per time of day, with Taken, Skip and In 10 minutes, and a follow-up after 30 minutes when that is on. [Reminders](reminders.md#medication-reminders) has the full behaviour, including what Android can do to a reminder.
 
-Reminders use Android's inexact alarms, so one can arrive some minutes late, most of all while the phone saves battery. The feature opens with a notice that says so. Do Not Disturb silences reminders; the reminders card links to the system page where their channel can be let through it.
+Since 2.22.2 each medication with doses due can be left out of the reminders with **Remind me of each dose**, in its editor or in Settings, Reminders. A medication left out is neither announced nor counted as late, and the others are reminded of as before. The switch belongs to this phone, like every reminder switch, and a [backup](backup.md) carries it.
+
+Reminders use Android's inexact alarms, so one can arrive some minutes late, most of all while the phone saves battery. The medications screen says so in a notice the first time it opens, which stays until you dismiss it. Do Not Disturb silences reminders; Settings, Reminders links to the system page where their channel can be let through it.
 
 ## A Medication's Page
 
-A medication's page shows its schedule, its next dose, the last thirty days as counts, and:
+Since 2.22.2 a medication's page leads with how it is taken. From the top:
 
-- **Edit**;
-- **Archive**, for a medication no longer taken, which keeps its history, and **Take up again**;
-- **Delete**, which removes the medication and its doses. What its doses added to Nutrition stays there.
+- **Schedule**: each time with its amount, or the amount of a dose taken as needed, the next dose, and a Reminders row that says whether this phone reminds of it and opens Settings, Reminders. A medication taken as needed has **Log a dose** and **Other time or amount** here.
+- **Supply**, when you count it: what is left, until when, the number at which it runs low, and **Add a refill**. See [Supply](#supply).
+- **Last 7 days**: the medication's doses, today first, each with the check and the menu of the day's screen, so a dose is logged or put right from its page.
+- **Last 30 days**, as counts.
+- What the medication is, and its nutrients and its medical record when it has them.
+
+**Edit** and **Delete** are in the app bar. **Archive**, for a medication no longer taken, asks first and keeps its history; **Take up again** brings it back. **Delete** removes the medication and its doses. What its doses added to Nutrition stays there.
 
 A medication with nutrients lists them, a line each in the unit its label uses, and asks for permission to write nutrition when OpenVitals does not have it.
 
 ## Nutrients
 
-Since 2.21.0 a vitamin or mineral taken as a medication counts in [Nutrition](nutrition.md) ([#445](https://github.com/Hale-MTU/OpenVitals/issues/445)). The editor's **Nutrients** card uses the same picker as a food or a drink: a nutrient, then its amount in one unit of a dose, in the unit the label prints (µg for vitamin D, mg for magnesium). An amount has to be a number above zero.
+Since 2.21.0 a vitamin or mineral taken as a medication counts in [Nutrition](nutrition.md) ([#445](https://github.com/Hale-MTU/OpenVitals/issues/445)). In the editor, **Add nutrients** opens a card that uses the same picker as a food or a drink: a nutrient, then its amount in one unit of a dose, in the unit the label prints (µg for vitamin D, mg for magnesium). An amount has to be a number above zero.
 
 Vitamin D can also be typed in IU, as many labels print it. It is kept as its weight: 40 IU is 1 µg, so 1,000 IU is kept as 25 µg. Vitamins A and E have no IU choice, because their IU weighs differently by form (retinol or beta-carotene, natural or synthetic vitamin E).
 
@@ -93,7 +104,7 @@ A medication or a prescription typed in [medical records](medical-records.md#add
 
 ## Supply
 
-Since 2.22.0 OpenVitals can count how much of a medication is left, so a new box is bought in time ([#430](https://github.com/Hale-MTU/OpenVitals/issues/430)). In the editor's **Supply** card, type how many units you have at home, counted as a dose is (tablets, capsules, puffs), and the number at which they are running low. Leave it blank to keep no count.
+Since 2.22.0 OpenVitals can count how much of a medication is left, so a new box is bought in time ([#430](https://github.com/Hale-MTU/OpenVitals/issues/430)). In the editor, **Count the supply** opens the **Supply** card: type how many units you have at home, counted as a dose is (tablets, capsules, puffs), and the number at which they are running low. Leave it blank to keep no count.
 
 - **Each dose marked as taken comes off**, by its amount, wherever it was marked: on the screen, on the reminder, or on another phone. Undoing a dose puts its units back. Skipping one takes nothing.
 - **The reminder says what is left**, such as "18 left", and from the number you chose down, "3 left, time to buy more". The list of medications and the medication's page say the same. There is no separate notification, so a medication taken as needed, which has no reminder, says it on the screens alone.
@@ -129,20 +140,20 @@ The names offered while typing come from public registers of authorised medicine
 
 The lists ship inside the app, which has no network access, so they are as new as the release that carries them. Under the names offered, the editor says which registers they came from and the day each one's data is of. The app's [third-party notices](https://github.com/Hale-MTU/OpenVitals/blob/main/THIRD_PARTY_NOTICES.md) record each licence.
 
-Spain's register cannot be carried by the app: its agency allows a copy for your own use only. [Import a medicine register](../how-to/import-medicine-register.md) explains how to download it and import it.
+Spain's register cannot be carried by the app: its agency allows a copy for your own use only. Since 2.22.2 it is imported in Settings, Import & export, Medicine names, which the editor's **More medicine names** also opens; up to 2.22.1 it sat at the bottom of the medications screen. [Import a medicine register](../how-to/import-medicine-register.md) explains how to download it and import it.
 
 A name is a convenience for typing. Any name can be typed, with or without a register.
 
 ## Dashboard, Log And Widget
 
-- **Dashboard tile.** Shown once a medication is in use. One figure: the doses not logged today, else the time of the next dose, else how many were taken.
+- **Dashboard tile.** Shown once a medication is in use. Small, it is one figure: the doses not logged today, else the time of the next dose, with "Tomorrow" beside it when that dose is tomorrow's, else how many were taken. Since 2.22.2, tall or wide it also lists today's doses by time with the medication and how each stands, from the first one still open, and large it lists the whole day, as many as fit at your font size. The dashboard is inside the app, so the tile names the medications. A tap opens the day; nothing is logged from the tile.
 - **Log grid.** A Medications tile opens the screen.
-- **Settings.** A Medications row opens the screen.
+- **Settings.** Since 2.22.2 Medications has no row in Settings. Its reminders are in Settings, Reminders, and the medicine names in Settings, Import & export.
 - **Home screen widget.** Today's doses by time of day and the next one. It shows no medication names and logs nothing; see [Home screen widgets](home-widgets.md#medications-widget).
 
 ## Report And List
 
-The [health report](health-report-export.md) has a Medications option once a medication is tracked: the medications taken in the report's range, how each is taken, and the doses of the range as counts. **Export the list as a PDF** on the medications screen opens the report builder with that option alone, which makes a PDF titled Medications.
+The [health report](health-report-export.md) has a Medications option once a medication is tracked: the medications taken in the report's range, how each is taken, and the doses of the range as counts. **Export the list as a PDF**, in the medications screen's app bar, opens the report builder with that option alone, which makes a PDF titled Medications.
 
 ## Sync With Another Phone
 

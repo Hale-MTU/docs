@@ -166,6 +166,7 @@ Every planned visit typed in OpenVitals, a follow-up or not, can carry a reminde
 
 - The reminder comes in the morning of its day, by the phone's clock, in the **Visit reminders** notification channel. It names no doctor and no visit, and a tap opens the planned visit.
 - It needs the notification permission, which the form offers to ask for.
+- Since 2.22.2, [Settings, Reminders](reminders.md#one-screen-for-every-reminder) lists the planned visits whose reminder is still to come, by the day it comes, beside every other reminder. The reminder is still set on the visit, and a tap opens it.
 - It is kept in OpenVitals, not in Health Connect, and travels with the medical records category of [Sync with another phone](device-sync.md#medical-records) and in a [backup](backup.md).
 
 ## Repeating visits

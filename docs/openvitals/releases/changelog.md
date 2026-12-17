@@ -6,6 +6,17 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.22.2 - 2026-12-17
+
+Medications are logged from one card: the day's doses grouped by time, each with a check that marks it taken in one tap. The editor starts with what every medication needs, a medication's page leads with how it is taken and its last seven days, and each medication can be left out of the reminders. Every reminder, from medications to planned visits, now sits on one Reminders screen in Settings. On Android 15 and later the widget picker shows each widget as it looks, and the local copy of Health Connect finds the records Health Connect's own import adds and keeps the nights a sleep tracker writes again.
+
+- **Medications, logged in one tap:** the day's doses sit in one card by time, each with a check, and a menu beside each dose holds another time or amount, Skip and Undo. The editor is shorter, with the rest under More details, and a medication's page leads with how it is taken and its last 7 days. See [Medications](../features/medications.md#the-day).
+- **Every reminder on one screen,** Settings, Reminders: medications, hydration, mindfulness, the cycle and planned visits. A medication can be left out of the reminders with its own "Remind me of each dose" switch. See [Reminders](../features/reminders.md#one-screen-for-every-reminder).
+- **Widgets in the widget picker:** on Android 15 and later the picker shows each widget as it looks, with made-up values, never your data. See [Home screen widgets](../features/home-widgets.md#the-widget-picker).
+- **The dashboard's medications tile** lists today's doses when it is tall or wide. Medicine names moved to Settings, Import & export. See [Medications](../features/medications.md#dashboard-log-and-widget) and [Import a medicine register](../how-to/import-medicine-register.md).
+- **A watch workout without GPS says so,** with OpenWatch 0.9.3, and what to check on the watch. See [Smartwatches](../features/smartwatches.md#recording-on-the-watch).
+- **Fixes:** records added by Health Connect's own import reach OpenVitals; a night a sleep tracker writes again no longer vanishes; a night that arrives late shows on Sleep and in Body energy at once; a route Health Connect held back is read again with the app open; a dose due before you added the medication can be logged; the Today widget no longer cuts off its last rows.
+
 ## 2.22.1 - 2026-12-17
 
 On Android 17, a medication with a dose at "9:00 AM" could not be written to medical records, and its page said so each time you tried again. It is written now. The medication itself, its reminders and its dose log were never affected.

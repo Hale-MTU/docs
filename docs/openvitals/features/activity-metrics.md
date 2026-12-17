@@ -32,6 +32,8 @@ Some apps save a GPS route but a distance estimated from steps, which can be hal
 
 Routes written by other apps are readable only with the Exercise routes permission, which you grant in Health Connect's own settings.
 
+Health Connect also shows another app's route only to an app that is on screen, so a workout copied by the hourly background update, or before you granted route access, comes without it. Since 2.22.2 an update made while OpenVitals is open reads those workouts again, newest first, and older workouts get their route too; a workout's screen loads again once its route has come. Up to 2.22.1 such a workout said route access was missing for good.
+
 ## Heart Rate Zones
 
 Since 2.17.0 the activity detail shows how long a workout spent in each of five heart rate zones, on the ACSM's intensity classes (Garber et al. 2011, table 4): very light, light, moderate, vigorous and near-maximal.
