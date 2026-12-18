@@ -22,7 +22,7 @@ The dashboard. Reads your Health Connect records and turns them into a daily vie
 <div markdown="1">
 ### [OpenWatch](openwatch/index.md)
 
-The devices. Pairs Garmin and Wear OS watches and a Xiaomi scale over Bluetooth and copies what they record into Health Connect.
+The devices. Pairs Garmin, Wear OS and Huawei watches and bands, a Xiaomi scale and Omron blood pressure monitors over Bluetooth and copies what they record into Health Connect.
 
 - [Install](openwatch/install.md)
 - [Watches](openwatch/watches.md)

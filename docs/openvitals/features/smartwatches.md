@@ -6,7 +6,7 @@
 
 OpenVitals does not pair watches itself. It reads what a watch recorded from Health Connect, whichever app put it there:
 
-- **Garmin and Wear OS watches** sync through [OpenWatch](../../openwatch/index.md), a separate app from the same project. It pairs a Garmin watch over Garmin's own Bluetooth protocol, or a Wear OS watch running the OpenWatch watch app, with no vendor account and no internet, and writes what the watch recorded to Health Connect. See [OpenWatch's Watches page](../../openwatch/watches.md).
+- **Garmin, Wear OS and Huawei watches** sync through [OpenWatch](../../openwatch/index.md), a separate app from the same project. It pairs a Garmin watch over Garmin's own Bluetooth protocol, a Huawei or Honor band or watch over Huawei's (since OpenWatch 0.10.0), or a Wear OS watch running the OpenWatch watch app, with no vendor account and no internet, and writes what the watch recorded to Health Connect. See [OpenWatch's Watches page](../../openwatch/watches.md).
 - **Any other watch** syncs through **[Gadgetbridge](https://gadgetbridge.org)**, a free, open-source companion app that supports many watch brands, or through **your vendor's own app**, if it writes to Health Connect.
 
 Up to OpenVitals 2.16.0, OpenVitals synced Garmin and Wear OS watches itself; an updated OpenVitals says once that this moved to OpenWatch. Records it wrote then stay in Health Connect.

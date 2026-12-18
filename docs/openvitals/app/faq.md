@@ -48,7 +48,7 @@ OpenVitals uses nearby-device Bluetooth permissions to connect to paired Bluetoo
 
 ## Can OpenVitals Sync My Watch Or Scale?
 
-Not by itself. Watch and scale support (Garmin and Wear OS watches, the Xiaomi S400 scale) is the separate [OpenWatch](../../openwatch/index.md) app. It writes what those devices record to Health Connect, and OpenVitals reads it from there like any other source. With OpenWatch installed, OpenVitals also shows the paired watch on its dashboard and can use a watch's live heart rate while it records an activity; see [Smartwatches](../features/smartwatches.md). A watch that broadcasts its heart rate over Bluetooth LE can still be used as a sensor while recording an activity.
+Not by itself. Watch and scale support (Garmin, Wear OS and Huawei watches, the Xiaomi S400 scale) is the separate [OpenWatch](../../openwatch/index.md) app. It writes what those devices record to Health Connect, and OpenVitals reads it from there like any other source. With OpenWatch installed, OpenVitals also shows the paired watch on its dashboard and can use a watch's live heart rate while it records an activity; see [Smartwatches](../features/smartwatches.md). A watch that broadcasts its heart rate over Bluetooth LE can still be used as a sensor while recording an activity.
 
 Any other watch syncs through [Gadgetbridge](https://gadgetbridge.org) or your vendor's app, so its data lands in Health Connect too.
 

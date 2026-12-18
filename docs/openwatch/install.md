@@ -1,6 +1,6 @@
 # Install
 
-OpenWatch has two parts: the phone app, and on a Wear OS watch the OpenWatch watch app. A Garmin watch and the scale need nothing installed on them.
+OpenWatch has two parts: the phone app, and on a Wear OS watch the OpenWatch watch app. A Garmin watch, a Huawei band and the scale need nothing installed on them.
 
 ## Channels
 
