@@ -1,6 +1,6 @@
 # Privacy
 
-OpenBridge passes data from [OpenVitals](../openvitals/index.md) to a service you connect. It sends nothing until you connect a service and tell it to send.
+OpenBridge passes data from [OpenVitals](../openvitals/index.md) to a service you connect, and downloads maps for OpenVitals. It sends nothing until you connect a service and tell it to send.
 
 OpenBridge is published by Mittetulundusühing Hale (MTÜ Hale), a non-profit association registered in Estonia, registry code 80677610. Privacy contact: [hello@hale.ngo](mailto:hello@hale.ngo).
 
@@ -17,6 +17,24 @@ OpenBridge:
 OpenVitals shares nothing until you turn on Settings, Share with other apps there. OpenBridge then asks Android for each data group it needs, and you allow or deny each one.
 
 The first screen can read any group you allow, to show that sharing works. What it reads stays on the screen and is not sent anywhere.
+
+## Maps for OpenVitals
+
+When you download a map, OpenBridge asks the Mapsforge mirror of Hochschule Esslingen for it: first the start of the map file, to read the area it covers, then the map and the elevation tiles of that area.
+
+**Sent to the mirror**
+
+- Which files your phone downloads: the region's map and its elevation tiles, which shows the region you picked.
+- Your phone's IP address, as with any download, and a user agent naming OpenBridge, its version and its source code.
+
+No health data and no route goes to the mirror. The region is the one you pick; OpenBridge does not choose it from your workouts.
+
+**Kept on your phone**
+
+- The downloaded map and tiles, until OpenVitals has imported them or you delete them. OpenVitals deletes each file from OpenBridge once it has its copy.
+- For each OpenVitals build, the regions it took with the day their map was made, and the elevation tiles it took, so that OpenBridge does not download them again. This stays until you clear OpenBridge's data or uninstall it.
+
+The mirror is run by Hochschule Esslingen, under its own terms.
 
 ## VertMatch
 
@@ -53,4 +71,4 @@ Sign-in happens in your browser on VertMatch's own page. OpenBridge never sees y
 
 This page changes when OpenBridge changes what it reads, sends or keeps.
 
-Last updated: 2026-12-17.
+Last updated: 2026-12-18.
