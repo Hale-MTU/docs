@@ -4,7 +4,7 @@ OpenVitals is offline: it has no internet permission. OpenBridge is a separate a
 
 ## Install
 
-OpenBridge 0.1.0 is the first release. It reads what OpenVitals shares and shows it, so you can check that sharing works; it sends nothing anywhere yet. [Maps for OpenVitals](maps.md) are in the nightly builds, and come in the next release.
+OpenBridge 0.2.0 reads what OpenVitals shares and shows it, so you can check that sharing works, and downloads [maps for OpenVitals](maps.md). It sends none of your health data anywhere yet.
 
 | Channel | Use when |
 | --- | --- |

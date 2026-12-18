@@ -64,6 +64,8 @@ If [OpenWatch](../../openwatch/index.md) is installed, OpenVitals talks to it in
 
 Since 2.20.0 OpenVitals also reads your runs' dynamics from OpenWatch, which works them out from a Wear OS watch's motion sensors: cadence, step time variation, estimated ground contact and flight time, the impact at the wrist, arm swing and carriage, and the difference between the two sides, a row per minute of a run. They are read for the last 90 days and kept in OpenVitals' own storage on the phone, since Health Connect has no record type for them, so a run's detail can show them beside your usual ones. Switching this off in OpenWatch stops new ones coming; what was kept stays until you clear the app's data. See [Running dynamics](../features/activity-metrics.md#running-dynamics).
 
+Since 2.22.3, the ECGs you recorded on a Wear OS watch, with their traces, heart rate and the watch's description of the rhythm, are read from OpenWatch only while you build a [health report](../features/health-report-export.md) that includes them, and only into that report's PDF. OpenVitals keeps none of them, and needs OpenWatch's separate ECG permission for it.
+
 While Correct altitude from tiles is on, the elevation tiles you imported are also handed to OpenWatch, which keeps a copy and corrects the altitude a Garmin watch recorded with them. The tiles are public terrain data: they say which regions you have tiles for, nothing else. Switching the correction off, or deleting a tile, removes it from OpenWatch too. See [Elevation correction](../features/elevation-correction.md#watch-activities-from-openwatch).
 
 ## Sync With Another Phone

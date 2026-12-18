@@ -54,7 +54,8 @@ Since 2.22.2 the medications screen is built around logging. It always opens on 
 - **Other time or amount** logs a dose as taken at another time or with another amount, and **Change time or amount** corrects one already taken. A time still ahead is not accepted. Only a time is asked for, and the day is worked out: last night's dose taken after midnight keeps its day.
 - **Taken** on today's dose records the moment of the tap. On an earlier day's dose, or on one marked Before you added it, it records the time the dose was due, so a supply counted since does not lose it.
 - **A medication taken as needed** has **Log a dose**, as many times as it is taken, and **Other time or amount**. Its doses of the day are listed under it, by the time they were taken, each with the same check and menu. On an earlier day, Log a dose asks for the time.
-- **Also logged** holds a dose of a scheduled medication logged for a time its schedule does not have.
+- **Log another dose** (since 2.22.3), at the end of the Doses card, logs a dose of a medication on a schedule that the schedule did not ask for: on a day it has none, or one more on a day it has. With more than one such medication it asks which, then always asks the time and the amount. The dose shows under **Also logged**, counts as taken and against the supply, and changes no reminder.
+- **Also logged** holds a dose of a scheduled medication logged for a time its schedule does not have, such as one from **Log another dose**.
 - **Your medications** lists each one with how it is taken, its next dose, and what is left, in red when it runs low, then **Add medication**. Archived medications fold under one line.
 - Earlier days are reached with the date controls, to fix a log.
 
@@ -76,7 +77,7 @@ Reminders use Android's inexact alarms, so one can arrive some minutes late, mos
 
 Since 2.22.2 a medication's page leads with how it is taken. From the top:
 
-- **Schedule**: each time with its amount, or the amount of a dose taken as needed, the next dose, and a Reminders row that says whether this phone reminds of it and opens Settings, Reminders. A medication taken as needed has **Log a dose** and **Other time or amount** here.
+- **Schedule**: each time with its amount, or the amount of a dose taken as needed, the next dose, and a Reminders row that says whether this phone reminds of it and opens Settings, Reminders. A medication taken as needed has **Log a dose** and **Other time or amount** here; since 2.22.3 one on a schedule has **Log another dose**, for a dose today that its schedule did not ask for.
 - **Supply**, when you count it: what is left, until when, the number at which it runs low, and **Add a refill**. See [Supply](#supply).
 - **Last 7 days**: the medication's doses, today first, each with the check and the menu of the day's screen, so a dose is logged or put right from its page.
 - **Last 30 days**, as counts.

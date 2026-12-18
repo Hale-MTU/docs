@@ -6,6 +6,15 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.22.3 - 2026-12-18
+
+A health report can now carry the ECGs your watch recorded, each strip drawn on ECG paper at 25 mm/s with its heart rate and rhythm. And offline maps no longer need a computer: OpenBridge 0.2.0 downloads a region's map and its elevation tiles on the phone and hands them to OpenVitals, which still has no internet access of its own. A medication on a schedule can now also be logged on a day its schedule has none, or once more on a day it has.
+
+- **ECG recordings in a health report:** with OpenWatch 0.9.3 or later on a Samsung watch, the report can carry the ECGs recorded in its range, each strip at 25 mm/s with its heart rate and rhythm. The height is relative, not a voltage, and the ECGs are kept nowhere but in the PDF.
+- **Download with OpenBridge:** Settings, Activities, Offline maps opens OpenBridge 0.2.0 or later, which downloads a region's map and elevation tiles on the phone and hands them to OpenVitals. OpenVitals asks before it imports them, and still reaches nothing itself.
+- **Log another dose:** a medication on a schedule can be logged on a day its schedule has none, or once more on a day it has, from the day's doses or the medication's page. The dose shows under Also logged and counts against the supply.
+- **The privacy policy** says how a report reads the ECGs; its date stays, so it is not asked for again.
+
 ## 2.22.2 - 2026-12-17
 
 Medications are logged from one card: the day's doses grouped by time, each with a check that marks it taken in one tap. The editor starts with what every medication needs, a medication's page leads with how it is taken and its last seven days, and each medication can be left out of the reminders. Every reminder, from medications to planned visits, now sits on one Reminders screen in Settings. On Android 15 and later the widget picker shows each widget as it looks, and the local copy of Health Connect finds the records Health Connect's own import adds and keeps the nights a sleep tracker writes again.
