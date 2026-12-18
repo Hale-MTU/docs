@@ -32,6 +32,7 @@ No health data and no route goes to the mirror. The region is the one you pick; 
 **Kept on your phone**
 
 - The downloaded map and tiles, until OpenVitals has imported them or you delete them. OpenVitals deletes each file from OpenBridge once it has its copy.
+- For each OpenVitals build, the regions it took with the day their map was made, and the elevation tiles it took, so that OpenBridge does not download them again. This stays until you clear OpenBridge's data or uninstall it.
 
 The mirror is run by Hochschule Esslingen, under its own terms.
 
@@ -70,4 +71,4 @@ Sign-in happens in your browser on VertMatch's own page. OpenBridge never sees y
 
 This page changes when OpenBridge changes what it reads, sends or keeps.
 
-Last updated: 2026-12-17.
+Last updated: 2026-12-18.
