@@ -37,4 +37,6 @@ The mirror sees which files your phone downloads. See [Privacy](privacy.md).
 
 ## What it needs
 
+An OpenBridge that downloads maps: its nightly builds, and its releases after 0.1.0.
+
 An OpenVitals that takes maps from OpenBridge: its nightly builds, and its releases after 2.22.2. With an older OpenVitals, OpenBridge still downloads, and says to update OpenVitals before it can hand the map over.
