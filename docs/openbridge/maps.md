@@ -10,7 +10,7 @@ OpenVitals draws your routes on offline maps and corrects their altitude with el
 4. Tap **Download**. The download runs in the background with a notification, and picks up where it stopped if the connection drops.
 5. Tap **Send to OpenVitals**, then **Import** in the dialog OpenVitals shows.
 
-The mirror sends about 3 MB a second, however fast your connection is, so a whole country takes a while: Spain, with its elevation tiles, takes about nine minutes. OpenBridge says how long a large map takes before you download it. When the country is also split into regions, it offers them: tap **Show its regions** and pick only the ones you need. Spain's regions are each a minute or less.
+The mirror sends about 3 MB a second, however fast your connection is, so a whole country takes a while: Spain, with its elevation tiles, takes about nine minutes. OpenBridge says how long a large map takes before you download it. When the country is also split into regions, it offers them: tap **Show its regions** and pick only the ones you need. Each of Spain's regions takes under two minutes.
 
 OpenVitals imports the map and the tiles in the background. OpenBridge removes its copy of each file once OpenVitals has it. If you say no in OpenVitals, the files stay in OpenBridge until you send or delete them.
 
