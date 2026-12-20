@@ -8,8 +8,9 @@ OpenBridge 0.2.0 reads what OpenVitals shares and shows it, so you can check tha
 
 | Channel | Use when |
 | --- | --- |
+| F-Droid (Hale's repository) | You want updates in an F-Droid client: add `https://hale.ngo/fdroid/repo`, with the fingerprint and QR code at [hale.ngo/fdroid](https://hale.ngo/fdroid/). It holds the same signed APK as the GitHub release, within an hour of it. |
 | GitHub releases | You want the signed APK, or the signed debug build. [Releases](https://github.com/Hale-MTU/OpenBridge/releases) |
-| Nightly | You want the newest build: the [`nightly` prerelease](https://github.com/Hale-MTU/OpenBridge/releases/tag/nightly) on GitHub, rebuilt every night when something changed. |
+| Nightly | You want the newest build: the [`nightly` prerelease](https://github.com/Hale-MTU/OpenBridge/releases/tag/nightly) on GitHub, rebuilt every night when something changed, or Hale's nightly F-Droid repository, `https://hale.ngo/fdroid/nightly/repo`. |
 
 It needs Android 8.0 (API 26) or newer and OpenVitals 2.18.0 or newer, with Settings, Share with other apps turned on. Install OpenVitals first (see [OpenVitals builds](#openvitals-builds)).
 
