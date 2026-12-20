@@ -1,9 +1,9 @@
 # OpenLink: the control channel between OpenVitals and OpenWatch
 
-Version 5, draft. Health data travels through Health Connect. OpenLink carries what Health
+Version 6, draft. Health data travels through Health Connect. OpenLink carries what Health
 Connect cannot: a body profile, the user's goals and limits, the state of paired devices, a
 request to start or stop a recording on a wearable, the live samples a recording needs
-while it runs, the elevation tiles one app holds that the other corrects altitudes with, a
+while it runs, where a recording stands for a wearable to show it, the elevation tiles one app holds that the other corrects altitudes with, a
 run's dynamics, and the ECGs a watch recorded. It is an
 Android IPC contract: a bound service with an AIDL interface, a trust store on the host, and
 a consent screen. No network, no account, no server.
@@ -186,6 +186,8 @@ interface IOpenLinkHost {
     List<OpenLinkRunDynamics> getRunDynamics(long sinceMillis);
     // ecg, version 5 (appended last)
     List<OpenLinkEcgRecording> getEcgRecordings(long sinceMillis);
+    // progress, version 6 (appended last), under recording
+    oneway void setRecordingProgress(in OpenLinkRecordingProgress progress);
 }
 
 oneway interface IOpenLinkListener {
@@ -232,7 +234,9 @@ so an old client never crashes against a stricter host.
 
 ### Versioning
 
-`protocolVersion` is an integer, 5 in this version. Version 5 adds the `ecg` capability and
+`protocolVersion` is an integer, 6 in this version. Version 6 adds `setRecordingProgress` under
+`recording` (see Recording progress below); a side that negotiated an older version sends and takes
+none. Version 5 adds the `ecg` capability and
 `getEcgRecordings` (see ECG below). Version 4 adds the `elevation` capability,
 `setElevationTiles` and `onElevationTilesChanged` (see Elevation tiles below), and the `dynamics`
 capability and `getRunDynamics` (see Run dynamics below); a side that
@@ -275,7 +279,9 @@ no-op. A new capability is a new name in `requestedCapabilities`, ignored by an 
 - `OpenLinkDevice`: `id`, `displayName`, `kind` (`WATCH`, `BIKE_COMPUTER`, `SCALE` so far),
   `integration` (`GARMIN`, `WEAROS`, `XIAOMI` so far), `connection` (`CONNECTED`, `DISCONNECTED`,
   `UNKNOWN`), `batteryPercent`, `batteryUpdatedAtMillis`, `lastSyncedAtMillis`, `syncing`,
-  `supportsSync`, `supportsRecording`, `liveSampleTypes`, and from version 2 `recordingFeatures`
+  `supportsSync`, `supportsRecording`, `liveSampleTypes`, `storedLiveSampleTypes` (the live
+  types another app already writes to Health Connect; see What a recording session means in
+  `STREAM` mode), and from version 2 `recordingFeatures`
   (subset of `GPS`, `HEART_RATE`, `PAUSE`, `AUTO_PAUSE`: what the device does when it records a
   workout of its own), `exerciseTypes` (the Health Connect exercise types it can record itself),
   `measurements` (subset of `HEART_RATE`, `HRV`, `SPO2`, `SKIN_TEMPERATURE`: what it measures),
@@ -568,9 +574,40 @@ same session id. The recording itself, the route and the exercise session are th
 as before; the wearable adds its heart rate. When a watch gains a workout command, the same
 request starts it, and `exerciseType` tells it what to record.
 
+### Recording progress (version 6)
+
+Some wearables can show a workout the phone runs: a Huawei band shows the phone's time, distance,
+speed and calories on its screen and adds its own heart rate, as the vendor's app drives it. The
+owner of a `STREAM` session tells the host where its recording stands with
+`setRecordingProgress(OpenLinkRecordingProgress)`: `sessionId`, `atMillis` (the client's clock),
+`phase` (`RECORDING`, `PAUSED` or `STOPPED`), `elapsedSeconds` (pauses left out), and, each
+optional, `distanceMetres`, `speedMetresPerSecond` (now), `averageSpeedMetresPerSecond`,
+`maxSpeedMetresPerSecond`, `activeKcal`, `totalKcal` (resting energy included), `ascentMetres` and
+`descentMetres`. A figure that is not a number, below zero or beyond any workout is dropped where it
+is read (`valid()`).
+
+- **When.** About once a second while the recording runs, and at once on a change of `phase`;
+  `STOPPED` before the session's stop. Nothing is kept or replayed: the next one comes a second later.
+- **Who.** Only the session's owner, and only a pair that negotiated version 6; the host drops any
+  other, and the client library does not send it to an older host. No capability of its own: it
+  only shows on the wearable what the client already records, under `recording`.
+- **What the host does.** It shows it on the session's device where the device can, and ignores it
+  otherwise; a device that shows it may also record the workout itself, which the host then leaves
+  out of Health Connect, since the client records it. The device's own readings still come over the
+  live subscription.
+
 Version 1 hosts produce `HEART_RATE` (Garmin and Wear OS) and `STEPS` (Garmin). `CADENCE`
 and `POWER` are in the contract for a host that streams a bike sensor or a watch that
 broadcasts them.
+
+A device may stream readings that are in Health Connect already: earbuds whose own app writes
+each heart rate as it measures it, which the host reads back from Health Connect while a session
+runs. The device lists those types in `storedLiveSampleTypes`. A client shows such a reading and
+counts it in what it works out (zones, a recovery), but writes no record of it, so Health
+Connect holds one copy; the workout's heart rate is then the other app's records over the
+session. Their readings come late, by the time the host takes to read them, and a client
+prefers a device whose readings stream as they are measured when both send one. The field needs
+no version: a client that does not know it saves such readings like any other, as it did before.
 
 What the channel never carries: a Health Connect record, a route, a file other than an
 elevation tile, a name of a
