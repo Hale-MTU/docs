@@ -4,6 +4,8 @@ OpenVitals is designed as a local-first app. The local Android app is intentiona
 
 OpenVitals is published by Mittetulundusühing Hale (MTÜ Hale), a non-profit association registered in Estonia, registry code 80677610. Privacy contact: [hello@hale.ngo](mailto:hello@hale.ngo).
 
+Since 2.23.0 the app shows this policy, as the installed version shipped it, under Settings, View privacy policy, with no browser and no connection.
+
 The local app:
 
 - Does not ship app-level internet permission.
@@ -60,13 +62,13 @@ Workout route previews require manual Health Connect approval in some cases. GPS
 
 ## OpenWatch On The Same Phone
 
-If [OpenWatch](../../openwatch/index.md) is installed, OpenVitals talks to it inside the phone, with no network. The body profile and the daily water goal are kept the same in both apps, your units go to OpenWatch, the dashboard shows the watch OpenWatch syncs, and during a recording the watch's heart rate comes from OpenWatch. OpenWatch lists OpenVitals under its Connected apps, where any part of this can be switched off.
+If [OpenWatch](../../openwatch/index.md) is installed, OpenVitals talks to it inside the phone, with no network. The body profile and the daily water goal are kept the same in both apps, your units go to OpenWatch, the dashboard shows the watch OpenWatch syncs, and during a recording the watch's heart rate comes from OpenWatch. Since 2.23.0, during a recording OpenVitals also tells OpenWatch, about once a second, where it stands: the time, the distance, the speed, the climb and, with a calorie goal, the calories, so a Huawei band that can display a phone's workout shows it. OpenWatch keeps none of it. A Huawei band that shows the workout sends its cadence back, recorded with the activity like a foot pod's. A heart rate another app already writes to Health Connect, such as AirPods' through LibrePods, is shown and counted in the workout but not written again. OpenWatch lists OpenVitals under its Connected apps, where any part of this can be switched off.
 
 Since 2.20.0 OpenVitals also reads your runs' dynamics from OpenWatch, which works them out from a Wear OS watch's motion sensors: cadence, step time variation, estimated ground contact and flight time, the impact at the wrist, arm swing and carriage, and the difference between the two sides, a row per minute of a run. They are read for the last 90 days and kept in OpenVitals' own storage on the phone, since Health Connect has no record type for them, so a run's detail can show them beside your usual ones. Switching this off in OpenWatch stops new ones coming; what was kept stays until you clear the app's data. See [Running dynamics](../features/activity-metrics.md#running-dynamics).
 
 Since 2.22.3, the ECGs you recorded on a Wear OS watch, with their traces, heart rate and the watch's description of the rhythm, are read from OpenWatch only while you build a [health report](../features/health-report-export.md) that includes them, and only into that report's PDF. OpenVitals keeps none of them, and needs OpenWatch's separate ECG permission for it.
 
-While Correct altitude from tiles is on, the elevation tiles you imported are also handed to OpenWatch, which keeps a copy and corrects the altitude a Garmin watch recorded with them. The tiles are public terrain data: they say which regions you have tiles for, nothing else. Switching the correction off, or deleting a tile, removes it from OpenWatch too. See [Elevation correction](../features/elevation-correction.md#watch-activities-from-openwatch).
+While Correct altitude from tiles is on, the elevation tiles you imported are also handed to OpenWatch, which keeps a copy and corrects the altitude a Garmin watch or a Huawei band recorded with them. The tiles are public terrain data: they say which regions you have tiles for, nothing else. Switching the correction off, or deleting a tile, removes it from OpenWatch too. See [Elevation correction](../features/elevation-correction.md#watch-activities-from-openwatch).
 
 ## Sync With Another Phone
 

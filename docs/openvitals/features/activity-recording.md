@@ -15,7 +15,8 @@ GPS recording is for route-backed activities such as walking, running, or cyclin
 The recording flow supports:
 
 - Start, pause, resume, finish, and discard.
-- A persistent recording notification.
+- A persistent recording notification, with Pause, Resume and a plan's buttons. Since 2.23.0 it no longer offers Discard, which worked from the lock screen and past the app lock; a recording is discarded in the app, after Finish.
+- A notification permission asked before a recording on the phone starts (since 2.23.0, from the dashboard too). After a refusal, a Notification settings button opens the app's settings. Record without GPS starts at the physical activity grant, without GPS.
 - A configurable recording dashboard.
 - Focus mode for a cleaner in-recording view.
 - A high-contrast outdoor mode for better readability in bright conditions.

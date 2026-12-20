@@ -6,6 +6,18 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.23.0 - 2026-12-20
+
+With OpenWatch 0.11.0, a run, walk or ride you record on the phone can show on a Huawei band as it goes, and the band's heart rate and cadence come back into the recording. AirPods Pro 3 through LibrePods can give a recording its heart rate too. A saved route now breaks where the recording broke it, on the map, in the splits and in GPX and KMZ files, the privacy policy opens in the app with no browser, and a forgotten dose can be logged on the day it was taken.
+
+- **Your workout on a Huawei band:** with OpenWatch 0.11.0, a run, walk or ride recorded on the phone shows on a Huawei band that can display a phone's workout, with its time, distance, speed, climb and calories, and the band's heart rate and cadence come back into the recording. Not yet tried on a band. See [Smartwatches](../features/smartwatches.md#with-openwatch-installed).
+- **Heart rate from AirPods through LibrePods:** with OpenWatch 0.11.0, AirPods Pro 3 can give a recording its heart rate. LibrePods already stores those readings in Health Connect, so OpenVitals shows and counts them without writing them again.
+- **The privacy policy in the app:** Settings and the prompt to accept a changed policy open it in the app, offline, with no browser.
+- **A saved route keeps its gaps:** the map, the splits under Route analysis and GPX and KMZ files break a saved route where the recording broke it ("New route segment after gap"), instead of drawing a straight line across. See [Export](../features/route-file-import.md#export).
+- **A dose on another day:** Log another dose and an as-needed dose show the day and let you change it, back to the medication's first day. See [Medications](../features/medications.md).
+- **The recording notification no longer offers Discard,** which threw a workout away in one tap, even from the lock screen. Discard stays in the app, after Finish.
+- **Fixes:** Start asks for the notification permission before a phone recording, and Record without GPS survives the activity permission prompt; the moving time no longer drops during a pause; a save cut short is tried again on the same workout, not added twice; an import offers again a row Health Connect refused; OpenWatch's heart rate leaves the recording screen when it stops; dashboard editing turns the page at your finger, and a move or resize no longer reshuffles other tiles.
+
 ## 2.22.3 - 2026-12-18
 
 A health report can now carry the ECGs your watch recorded, each strip drawn on ECG paper at 25 mm/s with its heart rate and rhythm. And offline maps no longer need a computer: OpenBridge 0.2.0 downloads a region's map and its elevation tiles on the phone and hands them to OpenVitals, which still has no internet access of its own. A medication on a schedule can now also be logged on a day its schedule has none, or once more on a day it has.
