@@ -1,6 +1,6 @@
 # Privacy
 
-OpenBridge passes data from [OpenVitals](../openvitals/index.md) to a service you connect, and downloads maps for OpenVitals. It sends nothing until you connect a service and tell it to send.
+OpenBridge passes data from [OpenVitals](../openvitals/index.md) to a service you connect, downloads maps for OpenVitals, and downloads satellite data for [OpenWatch](../openwatch/index.md)'s watches. It sends nothing until you connect a service and tell it to send.
 
 OpenBridge is published by Mittetulundusühing Hale (MTÜ Hale), a non-profit association registered in Estonia, registry code 80677610. Privacy contact: [hello@hale.ngo](mailto:hello@hale.ngo).
 
@@ -35,6 +35,25 @@ No health data and no route goes to the mirror. The region is the one you pick; 
 - For each OpenVitals build, the regions it took with the day their map was made, and the elevation tiles it took, so that OpenBridge does not download them again. This stays until you clear OpenBridge's data or uninstall it.
 
 The mirror is run by Hochschule Esslingen, under its own terms.
+
+## Satellite data for OpenWatch
+
+A Huawei watch asks OpenWatch for satellite data so its GPS finds a position sooner. OpenWatch has no internet permission, so it asks OpenBridge on your phone. Both switches below are off until you turn them on, and OpenBridge downloads only when OpenWatch asks.
+
+**With "Satellite data for watches" on**, OpenBridge downloads the satellites' current orbits, at most every 15 minutes, from BKG, Germany's federal agency for cartography and geodesy (`igs.bkg.bund.de`).
+
+**With "Predicted orbits from Huawei" on as well**, it downloads one file, usually once a day, from Huawei's servers (`configserver-dre.platform.hicloud.com` and `*.dbankcdn.com`). This needs no Huawei account.
+
+**Sent to BKG, and to Huawei only with its switch on**
+
+- Which file your phone downloads.
+- Your phone's IP address, as with any download, and a user agent naming OpenBridge, its version and its source code.
+
+No health data, no location and nothing about your watch goes to either. BKG and Huawei act under their own terms.
+
+**Kept on your phone**
+
+- The last files downloaded and what OpenBridge made from them, until newer ones replace them or you turn the switch off. Only OpenWatch can read what was made for its watches.
 
 ## VertMatch
 
