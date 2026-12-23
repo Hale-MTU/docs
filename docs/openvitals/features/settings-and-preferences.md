@@ -6,7 +6,7 @@
 > **Navigation:** `Screen.Settings` and settings subsection routes; sections in `SettingsSection`.
 > **Related:** [Feature map](feature-map.md), [Permissions](../app/permissions.md), [Metric detail customization](metric-detail-customization.md).
 
-Settings centralize app preferences, Health Connect access, imports, sensors, goals, reminders, and diagnostics.
+Settings centralize app preferences, Health Connect access, imports, goals, reminders, and diagnostics.
 
 ## Display
 
@@ -36,6 +36,10 @@ Metric-specific settings include:
 - Body Energy calibration.
 - Count hydration, in Recovery since 2.21.0: whether what you drink counts in Daily readiness, Body Energy and stress tracking. On by default; with nothing logged for 7 days hydration stops counting on its own. See [Daily readiness](daily-readiness.md#hydration).
 - A Start over card that wipes and rebuilds the Body Energy, Recovery and Expenditure history OpenVitals worked out itself, see [Body Energy](body-energy.md).
+
+## Activity Recording
+
+Settings, Activities, Activity recording holds the recording's own choices, **Auto-idle** among them: whether standing still counts as moving time and, from 2.24.0, whether it pauses the recording. See [Auto-idle](activity-recording.md#auto-idle).
 
 ## Goals And Reminders
 
@@ -70,11 +74,11 @@ In Settings, Health Connect:
 - **App lock** asks for the phone's own unlock (PIN, pattern, password or biometrics) when OpenVitals starts, and again after a minute in the background. The recent-apps list shows no thumbnail while it is on. On Android 12 and older it also blocks screenshots; on Android 13 and newer it leaves them alone.
 - **Block screenshots**, since 2.22.0 ([#465](https://github.com/Hale-MTU/OpenVitals/issues/465)), is off by default and independent of the lock. While it is on, Android keeps every OpenVitals screen, dialog and sheet out of screenshots, screen recordings, screen sharing and casting to a display that is not secure, and the recent-apps list shows no preview. It takes effect at once. Home-screen widgets and notifications belong to the launcher and the system and can still be captured. A [backup](backup.md) that includes settings carries the choice; the app lock stays out of it.
 
-## Data Importers And Sensors
+## Data Importers And OpenWatch
 
-Settings provide Data Importers for Apple Health export import and FIT activity/course/workout import, plus entry points for offline map pack import and Bluetooth LE sensor management. Since 2.22.2 Settings, Import & export also has **Medicine names**, where Spain's register of medicines is imported; see [Import a medicine register](../how-to/import-medicine-register.md).
+Settings provide Data Importers for Apple Health export import and FIT activity/course/workout import, plus the entry point for offline map pack import. Since 2.22.2 Settings, Import & export also has **Medicine names**, where Spain's register of medicines is imported; see [Import a medicine register](../how-to/import-medicine-register.md).
 
-**Sensors & devices** manages Bluetooth LE sensors that stream while an activity is recorded. **OpenWatch** says where OpenVitals stands with the [OpenWatch](../../openwatch/index.md) app, which pairs watches and the scale: not installed, waiting for approval, blocked, or connected with the watches it sees, what OpenWatch allows, and when the body profile last synced, with a button to sync it now. See [Smartwatches](smartwatches.md). Apple Health exports are analyzed first so the user can choose detected categories before anything is written to Health Connect. Import results can be copied or downloaded as a full text report with summary, selected categories, logs, diagnostics, and failure details.
+**OpenWatch** says where OpenVitals stands with the [OpenWatch](../../openwatch/index.md) app, which pairs watches and the scale: not installed, waiting for approval, blocked, or connected with the watches it sees, what OpenWatch allows, and when the body profile last synced, with a button to sync it now. See [Smartwatches](smartwatches.md). Up to 2.23.0 there is also **Sensors & devices**, for the Bluetooth LE sensors of a recording; from 2.24.0 they pair in OpenWatch. See [Sensors](ble-sensors.md). Apple Health exports are analyzed first so the user can choose detected categories before anything is written to Health Connect. Import results can be copied or downloaded as a full text report with summary, selected categories, logs, diagnostics, and failure details.
 
 ## Diagnostics And App Information
 

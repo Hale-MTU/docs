@@ -132,16 +132,26 @@ They are asked for in one request, only inside the medical records area, and nev
 - `android.permission.ACCESS_COARSE_LOCATION`: declared with location access for Android permission compatibility.
 - `android.permission.ACTIVITY_RECOGNITION`: used where Android requires activity-recognition access for recorded activity workflows.
 - `android.permission.CAMERA`: used only to scan the QR code of a SMART Health Card in the medical records import. Requested when the user taps Scan a QR code. Each frame is read on the device and dropped; none is saved or sent. A photo of the code can be picked instead.
-- `android.permission.BLUETOOTH_SCAN`: used to find paired Bluetooth LE sensors for experimental activity recording.
-- `android.permission.BLUETOOTH_CONNECT`: used to connect to paired Bluetooth LE sensors for experimental activity recording.
 - `android.permission.FOREGROUND_SERVICE`: used for foreground activity recording and user-started import work.
+- `android.permission.WAKE_LOCK`: keeps the phone's processor running during an activity recording while the screen is off, so timers and sensors keep time. Android grants it without a prompt.
 - `android.permission.FOREGROUND_SERVICE_DATA_SYNC`: marks long-running Apple Health imports, and since 2.20.0 a backup or a restore while it runs, as user-started data sync work.
 - `android.permission.FOREGROUND_SERVICE_LOCATION`: marks the recording service as location-based.
 - `android.permission.FOREGROUND_SERVICE_HEALTH`: marks the recording service as health-related where Android supports it.
-- `android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE`: marks recording with connected Bluetooth LE devices where Android supports it.
+- `android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE`: used while a phone-to-phone sync transfers, and up to 2.23.0 by a recording with Bluetooth LE sensors.
 - `android.permission.HIGH_SAMPLING_RATE_SENSORS`: supports higher-rate sensor access for activity recording on devices that expose it.
 - `android.permission.POST_NOTIFICATIONS`: used for activity recording, Apple Health import progress, phone-to-phone sync and backup progress, and reminder notifications, the reminders to book a planned visit among them.
 - `android.permission.RECEIVE_BOOT_COMPLETED`: used to reschedule reminders after reboot or app update.
+
+## Bluetooth Permissions
+
+From 2.24.0, and in nightly builds before it, OpenVitals uses Bluetooth only for [Sync with another phone](../features/device-sync.md). A recording's sensors pair in [OpenWatch](../../openwatch/index.md), and their readings need no Bluetooth permission here. Up to 2.23.0 the scan and connect permissions also serve the Bluetooth LE sensors added in OpenVitals.
+
+- `android.permission.BLUETOOTH_SCAN`: used to find the other phone. It is declared with `neverForLocation`, so OpenVitals does not work out a location from what it finds.
+- `android.permission.BLUETOOTH_CONNECT`: used to open the connection to the other phone.
+- `android.permission.BLUETOOTH_ADVERTISE`: used on Android 12 and newer, so the other phone can find this one.
+- `android.permission.BLUETOOTH` and `android.permission.BLUETOOTH_ADMIN`: the same, on Android 11 and older only.
+
+None of these adds internet access.
 
 ## Data Sharing Permissions
 
@@ -172,6 +182,6 @@ These removals preserve the local app's internet-free boundary.
 
 ## File And Route Intents
 
-OpenVitals can receive GPX, KML, KMZ, and FIT files through Android open/share intents so imported activities can be reviewed and saved to Health Connect. It can also import PMTiles and Mapsforge map packs from Settings for offline activity maps.
+OpenVitals can receive GPX, KML, KMZ, FIT, and TCX files through Android open/share intents so imported activities can be reviewed and saved to Health Connect. It can also import PMTiles and Mapsforge map packs from Settings for offline activity maps.
 
 The app uses a local file provider to export route files, such as GPX or KMZ, to other apps.

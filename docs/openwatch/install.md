@@ -1,14 +1,16 @@
 # Install
 
-OpenWatch has two parts: the phone app, and on a Wear OS watch the OpenWatch watch app. A Garmin watch, a Huawei band and the scale need nothing installed on them.
+OpenWatch has two parts: the phone app, and on a Wear OS watch the OpenWatch watch app. Every other device, such as a Garmin watch, a Huawei band or the scale, needs nothing installed on it.
 
 ## Channels
 
 | Channel | Use when |
 | --- | --- |
-| Google Play | You want the normal install and update path. One listing carries the phone app and the Wear OS watch app. A release goes to open testing first, then to production. |
+| [Google Play](https://play.google.com/store/apps/details?id=tech.mmarca.openwatch) | You want the normal install and update path. One listing carries the phone app and the Wear OS watch app. A release goes to open testing first, then to production. |
 | GitHub releases | You want the signed APKs: the phone app, a debug build, and the watch app. [Releases](https://github.com/Hale-MTU/OpenWatch/releases) |
-| Nightly | You want the newest build: the [`nightly` prerelease](https://github.com/Hale-MTU/OpenWatch/releases/tag/nightly) on GitHub, rebuilt every night, and Play's testing track. |
+| F-Droid (Hale's repository) | You want updates in an F-Droid client: add `https://hale.ngo/fdroid/repo`, with the fingerprint and QR code at [hale.ngo/fdroid](https://hale.ngo/fdroid/). It holds the same signed APK as the GitHub release, within an hour of it. The watch app has a repository of its own, `https://hale.ngo/fdroid/wear/repo`, to add only on a watch. |
+| F-Droid | You want the phone app from the main F-Droid repository, [f-droid.org](https://f-droid.org/en/packages/tech.mmarca.openwatch/), which builds it from source. A release arrives there later than on the other channels. |
+| Nightly | You want the newest build: the [`nightly` prerelease](https://github.com/Hale-MTU/OpenWatch/releases/tag/nightly) on GitHub, rebuilt every night, Hale's nightly F-Droid repository, `https://hale.ngo/fdroid/nightly/repo`, and Play's testing track. |
 | Source build | You want to build it yourself; see [Development](developers/development.md). |
 
 The phone app and the watch app share the package name `tech.mmarca.openwatch` and the signing key, so install both from the same channel.

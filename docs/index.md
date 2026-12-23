@@ -22,11 +22,13 @@ The dashboard. Reads your Health Connect records and turns them into a daily vie
 <div markdown="1">
 ### [OpenWatch](openwatch/index.md)
 
-The devices. Pairs Garmin, Wear OS and Huawei watches and bands, a Xiaomi scale and Omron blood pressure monitors over Bluetooth and copies what they record into Health Connect.
+The devices. Pairs Garmin, Wear OS and Huawei watches and bands, a Xiaomi scale, Omron blood pressure monitors and standard Bluetooth health devices, and copies what they record into Health Connect.
 
 - [Install](openwatch/install.md)
 - [Watches](openwatch/watches.md)
 - [Xiaomi S400 scale](openwatch/scale.md)
+- [Omron blood pressure monitors](openwatch/omron.md)
+- [Standard Bluetooth devices](openwatch/standard-devices.md)
 - [Connected apps](openwatch/connected-apps.md)
 - [Privacy](openwatch/privacy.md)
 </div>
@@ -34,15 +36,17 @@ The devices. Pairs Garmin, Wear OS and Huawei watches and bands, a Xiaomi scale 
 <div markdown="1">
 ### [OpenBridge](openbridge/index.md)
 
-The way out. An optional app that passes the data OpenVitals shares on to online services. Early stage.
+The one with internet. An optional app that downloads maps for OpenVitals, and is built to pass the data OpenVitals shares on to online services. Early stage.
 
+- [Install](openbridge/index.md#install)
+- [Maps for OpenVitals](openbridge/maps.md)
 - [How it gets data](openbridge/index.md#how-it-gets-data)
-- [OpenVitals builds](openbridge/index.md#openvitals-builds)
+- [Privacy](openbridge/privacy.md)
 </div>
 
 </div>
 
-OpenVitals and OpenWatch talk to each other on the phone through [OpenLink](openlink/index.md): the body profile, the paired watches and a watch's live heart rate, with no network. [Architecture](architecture.md) shows how the pieces fit together and where your data goes.
+OpenVitals and OpenWatch talk to each other on the phone through [OpenLink](openlink/index.md): the body profile, the paired watches and a watch's live readings, with no network. [Architecture](architecture.md) shows how the pieces fit together and where your data goes.
 
 ## Help and source
 

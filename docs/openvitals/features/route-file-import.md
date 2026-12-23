@@ -33,6 +33,16 @@ The review can include:
 - Distance and elevation.
 - Estimated calories where available.
 
+## Many Files At Once
+
+Settings, Data Importers can import several route files in one go, straight to Health Connect without the review. From 2.24.0, and in nightly builds before it, that picker also takes FIT files and ZIP files:
+
+- Each workout file in a ZIP is imported in turn, subfolders included. A ZIP inside a ZIP is not opened.
+- A file can be up to 15 MiB. A ZIP can hold up to 1,024 entries and unpack to 48 MiB, counting the files the import ignores.
+- A file that cannot be read, or has no times of its own, fails alone and the others go on.
+
+To import everything in a folder, see [Import a workout folder](fit-files-import.md#import-a-workout-folder).
+
 ## Saved Data
 
 When saved, OpenVitals writes supported Health Connect exercise session data and related records such as route, distance, elevation, heart rate, cadence, speed, power, active calories, and total calories where permissions and data allow. Since 2.21.0 a file with a route stores its distance a minute at a time and, when the file has no speed of its own, its speed along the route, the way a recorded activity does; see [Recording of activity](activity-recording.md#what-a-gps-activity-stores).
@@ -48,3 +58,9 @@ Since 2.23.0 a route breaks where the recording broke it: wherever two points ar
 Since 2.20.0 a FIT export writes power on every record and the average and maximum power on each lap and on the session, and a TCX export writes it in Garmin's Watts extension. Up to 2.19.0 the FIT importer read a session's maximum power as its total ascent, so a ride with a power meter could show its peak watts as its climb; each now comes from its own field.
 
 Since 2.21.0 every record of a FIT export carries the distance so far: along the route in the export with the route, otherwise what the exported speeds add up to. Up to 2.20.1 the export without the route had no distance in its records, so Golden Cheetah read each speed as covering no ground and flagged it as inconsistent with the distance and time. Positions still stay out of the file without the route.
+
+### Many Workouts At Once
+
+From 2.24.0, and in nightly builds before it, the export button in the Activities app bar, **Export workout files**, saves many workouts to a folder you pick: the ones in the current view, or all the history Health Connect lets OpenVitals read. Each file is named after the workout's title and start.
+
+FIT, TCX and CSV leave the GPS route out unless you choose FIT with a route. GPX and KMZ always carry it, and skip a workout that has no readable route. GPX can also put all the tracks in one ZIP. Anyone who can open the folder can read the files.

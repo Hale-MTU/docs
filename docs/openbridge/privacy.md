@@ -38,6 +38,8 @@ The mirror is run by Hochschule Esslingen, under its own terms.
 
 ## Satellite data for OpenWatch
 
+This is in OpenBridge's nightly builds, and in its releases after 0.2.0. See [Satellite data for watches](satellites.md).
+
 A Huawei watch asks OpenWatch for satellite data so its GPS finds a position sooner. OpenWatch has no internet permission, so it asks OpenBridge on your phone. Both switches below are off until you turn them on, and OpenBridge downloads only when OpenWatch asks.
 
 **With "Satellite data for watches" on**, OpenBridge downloads the satellites' current orbits, at most every 15 minutes, from BKG, Germany's federal agency for cartography and geodesy (`igs.bkg.bund.de`).
@@ -90,4 +92,4 @@ Sign-in happens in your browser on VertMatch's own page. OpenBridge never sees y
 
 This page changes when OpenBridge changes what it reads, sends or keeps.
 
-Last updated: 2026-12-18.
+Last updated: 2026-12-23.
