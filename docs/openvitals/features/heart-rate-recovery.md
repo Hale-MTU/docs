@@ -19,7 +19,7 @@ recovery computed from a heart rate that had already been falling for minutes â€
 sometimes a negative one.
 
 That is why OpenVitals offers a [guided test](activity-recording.md#guided-heart-rate-recovery-test)
-during recording. It needs a connected heart rate sensor, because the
+during recording. It needs a live heart rate, from a [strap or a watch](ble-sensors.md), because the
 measurement wants a reading every few seconds through the minutes after you
 stop; data that arrives from a watch after the fact cannot drive it.
 

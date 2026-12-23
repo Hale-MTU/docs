@@ -38,7 +38,7 @@ PMTiles is a single-file archive format. OpenVitals expects PMTiles data compati
 Recommended PMTiles workflow:
 
 1. Install the `pmtiles` CLI on a computer.
-2. Choose a current Protomaps-compatible source file.
+2. Choose a current source file from the [Protomaps daily builds](https://maps.protomaps.com/builds/).
 3. Choose a bounding box or region polygon for the area where activities are recorded.
 4. Extract a regional `.pmtiles` file.
 5. Copy the finished file to the phone.
@@ -49,10 +49,10 @@ Recommended PMTiles workflow:
 Example extract command:
 
 ```bash
-pmtiles extract https://build.protomaps.com/20260518.pmtiles my_area.pmtiles --bbox=MIN_LON,MIN_LAT,MAX_LON,MAX_LAT --maxzoom=14
+pmtiles extract https://build.protomaps.com/YYYYMMDD.pmtiles my_area.pmtiles --bbox=MIN_LON,MIN_LAT,MAX_LON,MAX_LAT --maxzoom=14
 ```
 
-Replace the input URL and bounding box with the current source and region. Lower maximum zoom levels can make files much smaller.
+Replace `YYYYMMDD` with the date of a build the list still shows, since old ones are removed after some days, and the bounding box with your region. Lower maximum zoom levels can make files much smaller.
 
 ## Option B: Prepare Mapsforge
 

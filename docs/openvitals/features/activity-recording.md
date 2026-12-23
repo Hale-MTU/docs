@@ -4,7 +4,7 @@
 > **Audience:** Users and contributors.
 > **Implementation:** `features/manualentry/activity`, `features/manualentry/activity/recording`, `features/activity`.
 > **Navigation:** `Screen.ActivityEntry`, `Screen.ActivityEntryEdit`, `ManualEntryWidgetId.ACTIVITY`.
-> **Related:** [Feature map](feature-map.md), [Activity and training plans](activity-training-plans.md), [Bluetooth LE sensors](ble-sensors.md).
+> **Related:** [Feature map](feature-map.md), [Activity and training plans](activity-training-plans.md), [Sensors](ble-sensors.md).
 
 OpenVitals can record activities locally, review the result, and then save the activity to Health Connect.
 
@@ -16,6 +16,7 @@ The recording flow supports:
 
 - Start, pause, resume, finish, and discard.
 - A persistent recording notification, with Pause, Resume and a plan's buttons. Since 2.23.0 it no longer offers Discard, which worked from the lock screen and past the app lock; a recording is discarded in the app, after Finish.
+- A private lock screen, from 2.24.0: when Android hides sensitive content there, the notification shows only the app's name and Recording or Paused.
 - A notification permission asked before a recording on the phone starts (since 2.23.0, from the dashboard too). After a refusal, a Notification settings button opens the app's settings. Record without GPS starts at the physical activity grant, without GPS.
 - A configurable recording dashboard.
 - Focus mode for a cleaner in-recording view.
@@ -23,6 +24,16 @@ The recording flow supports:
 - Keep-screen-on support when enabled.
 - Offline route maps when map packs have been imported.
 - Post-activity speed, cadence and power charts when compatible samples are available.
+
+### Auto-Idle
+
+Settings, Activities, Activity recording, **Auto-idle** says what standing still does. From 2.24.0, and in nightly builds before it, there are three choices:
+
+- **Off** keeps counting time while you stand still.
+- **Moving time**, the default, leaves the time after the idle timeout out of the moving time, without pausing the recording. This is what auto-idle did before.
+- **Auto-pause and resume** pauses a new GPS walk, run or ride after the idle timeout, and resumes it when GPS shows you moving again. Other GPS workouts, such as hikes, and workouts with an interval goal count moving time instead.
+
+A stop adds no distance: the resume starts a new segment of the route, at the first point that showed the movement. Weak GPS never pauses or resumes a recording, so with a poor signal it goes on as with **Moving time**. While it is paused, **Stay paused** waits for you to resume it yourself, and **Resume** always works. GPS stays on during the pause, to notice you moving.
 
 ### What A GPS Activity Stores
 
@@ -78,7 +89,7 @@ Depending on the activity and available sensors, OpenVitals can show repetition 
 
 ## Guided Heart-Rate Recovery Test
 
-With a connected Bluetooth LE heart-rate sensor, a timed recording can run as a guided heart-rate recovery test:
+With a live heart rate from a [strap or a watch](ble-sensors.md), a timed recording can run as a guided heart-rate recovery test:
 
 1. Warm up, for a configurable time that defaults to three minutes.
 2. Go hard, until an optional target heart rate is reached or the effort is ended by hand.
@@ -104,4 +115,4 @@ For the last three, **Text-to-speech settings** opens Android's settings, where 
 
 ## Sensor Support
 
-OpenVitals has experimental Bluetooth LE support for paired heart-rate, cycling cadence, cycling speed, cycling power, and footpod devices during recording. A wheel speed sensor gives a ride its distance without GPS; see [Bike sensors](ble-sensors.md#bike-sensors). Bluetooth and notification permissions are requested only where Android requires them.
+A recording can take heart rate, cycling cadence, cycling speed, cycling power and foot pod readings. A wheel speed sensor gives a ride its distance without GPS; see [Bike sensors](ble-sensors.md#bike-sensors). From 2.24.0 the sensors pair in [OpenWatch](../../openwatch/index.md) and OpenVitals needs no Bluetooth permission for them; up to 2.23.0 they pair in OpenVitals. See [Sensors](ble-sensors.md).

@@ -42,13 +42,15 @@ Workout route data is treated as sensitive Health Connect data. Some route acces
 
 OpenVitals needs precise location to record route-backed activities. Without it, the app cannot record reliable GPS tracks.
 
-## Why Does BLE Sensor Recording Need Bluetooth Permission?
+## Why Does OpenVitals Need Bluetooth Permission?
 
-OpenVitals uses nearby-device Bluetooth permissions to connect to paired Bluetooth LE sensors during experimental activity recording. This does not add internet access.
+To copy your records to [another phone nearby](../features/device-sync.md). From 2.24.0 that is its only use: a recording's sensors, such as a heart rate strap or a bike's power meter, pair in [OpenWatch](../../openwatch/standard-devices.md), which hands their readings to OpenVitals on the phone. Up to 2.23.0 OpenVitals also uses Bluetooth to connect to those sensors itself; see [Sensors](../features/ble-sensors.md).
+
+Bluetooth permissions do not add internet access.
 
 ## Can OpenVitals Sync My Watch Or Scale?
 
-Not by itself. Watch and scale support (Garmin, Wear OS and Huawei watches, the Xiaomi S400 scale) is the separate [OpenWatch](../../openwatch/index.md) app. It writes what those devices record to Health Connect, and OpenVitals reads it from there like any other source. With OpenWatch installed, OpenVitals also shows the paired watch on its dashboard and can use a watch's live heart rate while it records an activity; see [Smartwatches](../features/smartwatches.md). A watch that broadcasts its heart rate over Bluetooth LE can still be used as a sensor while recording an activity.
+Not by itself. Support for watches, scales, blood pressure monitors and sensors (Garmin, Wear OS and Huawei watches, the Xiaomi S400 scale, Omron monitors, and devices on the standard Bluetooth health profiles) is the separate [OpenWatch](../../openwatch/index.md) app. It writes what those devices record to Health Connect, and OpenVitals reads it from there like any other source. With OpenWatch installed, OpenVitals also shows the paired watch on its dashboard and can use a watch's live heart rate while it records an activity; see [Smartwatches](../features/smartwatches.md).
 
 Any other watch syncs through [Gadgetbridge](https://gadgetbridge.org) or your vendor's app, so its data lands in Health Connect too.
 
@@ -74,4 +76,4 @@ Health Connect availability depends on Android version and device setup. Android
 
 ## What Is The Connected App?
 
-The connected app is [OpenBridge](../../openbridge/index.md), a separate app that can reach the internet so that OpenVitals never has to. It reads only what you [share with it](../features/data-sharing.md), and sends nothing until you connect a service and tell it to.
+The connected app is [OpenBridge](../../openbridge/index.md), a separate app that can reach the internet so that OpenVitals never has to. It reads only what you [share with it](../features/data-sharing.md), and sends nothing until you connect a service and tell it to. It also [downloads offline maps](../../openbridge/maps.md) for OpenVitals.

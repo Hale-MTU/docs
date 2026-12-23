@@ -24,6 +24,10 @@ The workout/session area also covers activity lists, activity detail, route prev
 
 Since 2.21.0 a workout recorded or imported with a route stores its distance a minute at a time and, when no sensor measured speed, its speed along the route, with zero at a stop, so an app such as Health Sync passes a true moving time on to Intervals.icu; see [What a GPS activity stores](activity-recording.md#what-a-gps-activity-stores). Every record of a FIT export now carries the distance so far, which Golden Cheetah needs; see [Export](route-file-import.md#export).
 
+## Explore A Route
+
+From 2.24.0, and in nightly builds before it, a saved workout's route card has **Explore route**. Drag along the chart to see the matching point on the map, with the time and the distance along the route. The chart draws the elevation when at least half of the points have one, else the recorded speed, else the distance alone. The time is moving time, so a pause takes none of the chart, and a break in the route adds no distance. It works without an offline map.
+
 ## Workout Distance
 
 A workout's distance is the sum of the Health Connect distance records inside the session. When there are none, the route's length fills in.

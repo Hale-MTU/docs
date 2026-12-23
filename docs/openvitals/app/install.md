@@ -6,10 +6,12 @@ OpenVitals is an Android app that uses Health Connect as the source of truth for
 
 | Channel | Use When |
 | --- | --- |
-| Google Play | You want the normal Android install and update path. |
-| F-Droid | You want updates from the F-Droid store, which builds the app from source. |
-| GitHub releases | You want signed APKs published by the project. |
-| Source build | You want to inspect or build the app from this repository. |
+| [Google Play](https://play.google.com/store/apps/details?id=tech.mmarca.openvitals) | You want the normal Android install and update path. |
+| [F-Droid](https://f-droid.org/en/packages/tech.mmarca.openvitals/) | You want updates from the main F-Droid repository, which builds the app from source. A release arrives there later than on the other channels. |
+| F-Droid (Hale's repository) | You want updates in an F-Droid client: add `https://hale.ngo/fdroid/repo`, with the fingerprint and QR code at [hale.ngo/fdroid](https://hale.ngo/fdroid/). It holds the same signed APK as the GitHub release, within an hour of it. |
+| [GitHub releases](https://github.com/Hale-MTU/OpenVitals/releases) | You want signed APKs published by the project. |
+| Nightly | You want the newest build: the [`nightly` prerelease](https://github.com/Hale-MTU/OpenVitals/releases/tag/nightly) on GitHub, or Hale's nightly F-Droid repository, `https://hale.ngo/fdroid/nightly/repo`. |
+| Source build | You want to inspect or build the app; see [Build from source](../developers/build.md). |
 
 ## Requirements
 

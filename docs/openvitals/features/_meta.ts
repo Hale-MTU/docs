@@ -41,7 +41,7 @@ export default {
   'food-logging': 'Food Logging',
   'activity-recording': 'Recording Of Activity',
   'activity-training-plans': 'Activity And Training Plans',
-  'ble-sensors': 'Bluetooth LE Sensors',
+  'ble-sensors': 'Sensors',
   smartwatches: 'Smartwatches',
   'route-file-import': 'GPX/KML/KMZ Route Import',
   'fit-files-import': 'FIT Files Import',

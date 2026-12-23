@@ -26,14 +26,16 @@ Since 2.21.0 a zero speed is kept as well: it is a stop. Up to 2.20.1 the import
 
 Imported FIT files are not written immediately. The user reviews detected details, adjusts supported fields where needed, and then chooses whether to save the activity to Health Connect.
 
-## Import A Folder Of FIT Files
+## Import A Workout Folder
 
-Reviewing one file is the right thing for one file and the wrong thing for two hundred. The FIT importer card therefore has a second action, "Import a folder of FIT files", which writes every FIT file under the picked folder straight to Health Connect without the review screen.
+Reviewing one file is the right thing for one file and the wrong thing for two hundred. The FIT importer card therefore has a second action, **Import a workout folder**, which writes every FIT, GPX, TCX, KML and KMZ file under the picked folder straight to Health Connect without the review screen. Up to 2.23.0 it is called "Import a folder of FIT files" and takes FIT files only.
 
-- Pick the folder with the system folder picker. Every `.fit` file inside it is imported, including the ones in sub-folders where a watch buries them. No storage permission is needed; the pick itself grants access.
+- Pick the folder with the system folder picker. Every workout file inside it is imported, including the ones in sub-folders where a watch buries them. No storage permission is needed; the pick itself grants access.
 - Files are imported in name order, which for a watch is the order the activities happened, one file at a time.
 - Activity files become activities. Garmin wellness files that carry nightly heart-rate variability are imported as HRV instead of failing. A file that will not read fails on its own and the rest of the folder carries on.
-- A very large folder is capped at 50,000 files and the card says how many were taken. A folder with no FIT files in it is reported as such, not as an error.
+- A very large folder is capped at 50,000 files and the card says how many were taken. A folder with no workout files in it is reported as such, not as an error.
+- A file with no times of its own, such as a FIT course or a KML drawn on a map, fails here. Open it on its own to give it a time.
+- ZIP files in the folder are left alone. Import a ZIP by picking it; see [Many files at once](route-file-import.md#many-files-at-once).
 - Because the folder import writes directly, it needs the same Health Connect write permissions as the route bulk import; the card offers to grant them.
 
 The card shows progress while the folder imports, then the imported and failed counts.

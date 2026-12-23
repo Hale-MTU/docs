@@ -18,6 +18,13 @@ It is for people who want a clear daily dashboard, focused metric detail screens
 
 </div>
 
+## Start Here
+
+- [Install](app/install.md) from Google Play, F-Droid or GitHub, then follow [Getting started](app/getting-started.md).
+- [Pair a watch, a scale or a sensor](../openwatch/index.md) with OpenWatch.
+- [Download an offline map](how-to/offline-maps.md) with OpenBridge.
+- See what changed in the [changelog](releases/changelog.md).
+
 ## Source Code
 
 - Android app: [github.com/Hale-MTU/OpenVitals](https://github.com/Hale-MTU/OpenVitals)

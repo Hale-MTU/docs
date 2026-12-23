@@ -45,12 +45,13 @@ The Log grid also opens [Medications](../features/medications.md), which keeps t
 Activity entry supports several workflows:
 
 - Create a manual activity.
-- Import GPX, KML, and KMZ route files from Activity Entry, or FIT activity, course, and workout files from Settings, Data Importers, then review detected details before saving.
+- Import GPX, KML, KMZ, and TCX files from Activity Entry, or FIT activity, course, and workout files from Settings, Data Importers, then review detected details before saving.
+- Import a whole [folder or ZIP of workout files](../features/fit-files-import.md#import-a-workout-folder) at once from Settings, Data Importers, without the review.
 - Record a GPS activity from OpenVitals, then review and save it to Health Connect.
-- Import PMTiles or Mapsforge map packs from Settings for offline route maps.
-- Configure the recording dashboard, use Focus mode, keep the screen awake, and connect supported Bluetooth LE sensors while recording.
+- [Download an offline map](../how-to/offline-maps.md) with OpenBridge, or import PMTiles or Mapsforge map packs from Settings.
+- Configure the recording dashboard, use Focus mode, keep the screen awake, and record with [the sensors and watches paired in OpenWatch](../features/ble-sensors.md).
 
-GPS recording needs precise location permission. Bluetooth LE sensor recording needs nearby-device Bluetooth permission on Android versions that require it. Finished GPS drafts can be discarded before saving.
+GPS recording needs precise location permission. Finished GPS drafts can be discarded before saving.
 
 Recording notifications, Apple Health import progress, and reminders use notification permission on Android versions that require it.
 

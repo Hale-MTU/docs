@@ -18,6 +18,8 @@ The local app:
 
 Local app preferences may include onboarding state, acknowledged permission prompts, unit settings, language, theme, widget order, goals, reminders, Body Energy calibration, timer settings, and display choices.
 
+OpenVitals opts out of Android's cloud backup. When you move to a new phone, Android can copy the app's data across. The local copy of Health Connect, crash, import and sync reports and, since 2.24.0, recordings in progress and drafts you have not saved stay on the old phone.
+
 ## The Local Copy Of Health Connect
 
 Since 2.19.0, OpenVitals keeps a copy of the Health Connect records it may read, medical records included, in its own private storage, so a screen opens from the phone's storage instead of waiting on Health Connect and its rate limit.
@@ -63,6 +65,8 @@ Workout route previews require manual Health Connect approval in some cases. GPS
 ## OpenWatch On The Same Phone
 
 If [OpenWatch](../../openwatch/index.md) is installed, OpenVitals talks to it inside the phone, with no network. The body profile and the daily water goal are kept the same in both apps, your units go to OpenWatch, the dashboard shows the watch OpenWatch syncs, and during a recording the watch's heart rate comes from OpenWatch. Since 2.23.0, during a recording OpenVitals also tells OpenWatch, about once a second, where it stands: the time, the distance, the speed, the climb and, with a calorie goal, the calories, so a Huawei band that can display a phone's workout shows it. OpenWatch keeps none of it. A Huawei band that shows the workout sends its cadence back, recorded with the activity like a foot pod's. A heart rate another app already writes to Health Connect, such as AirPods' through LibrePods, is shown and counted in the workout but not written again. OpenWatch lists OpenVitals under its Connected apps, where any part of this can be switched off.
+
+From 2.24.0, and in nightly builds before it, all of a recording's sensors come from OpenWatch, and OpenVitals connects to none itself: besides the heart rate of a watch, band or strap, a bike's power, cadence, speed and wheel distance, and a foot pod's speed and cadence. They are recorded with the activity. A strap's heart rate, which OpenWatch writes to Health Connect itself, is not written again. The readings stop when the recording ends. While a recording's setup screen is open the same readings come, so it can show what is connected; none of them is kept. See [Sensors](../features/ble-sensors.md).
 
 Since 2.20.0 OpenVitals also reads your runs' dynamics from OpenWatch, which works them out from a Wear OS watch's motion sensors: cadence, step time variation, estimated ground contact and flight time, the impact at the wrist, arm swing and carriage, and the difference between the two sides, a row per minute of a run. They are read for the last 90 days and kept in OpenVitals' own storage on the phone, since Health Connect has no record type for them, so a run's detail can show them beside your usual ones. Switching this off in OpenWatch stops new ones coming; what was kept stays until you clear the app's data. See [Running dynamics](../features/activity-metrics.md#running-dynamics).
 
