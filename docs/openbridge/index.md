@@ -1,10 +1,10 @@
 # OpenBridge
 
-OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like [OpenVitals](../openvitals/index.md), that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. It also [downloads maps](maps.md) and elevation tiles for OpenVitals and, in nightly builds, [satellite data](satellites.md) for a Huawei watch paired in [OpenWatch](../openwatch/index.md). The first online service is [VertMatch](vertmatch.md), off for now: VertMatch has not approved OpenBridge yet. What OpenBridge reads, sends and keeps is in [Privacy](privacy.md).
+OpenVitals is offline: it has no internet permission. OpenBridge is a separate app, published by [Hale](https://hale.ngo) like [OpenVitals](../openvitals/index.md), that reads the data OpenVitals shares and can reach the internet, so it can pass that data on to other services. It also [downloads maps](maps.md) and elevation tiles for OpenVitals and, since 0.3.0, [satellite data](satellites.md) for a Huawei watch paired in [OpenWatch](../openwatch/index.md). The first online service is [VertMatch](vertmatch.md), off for now: VertMatch has not approved OpenBridge yet. What OpenBridge reads, sends and keeps is in [Privacy](privacy.md).
 
 ## Install
 
-OpenBridge 0.2.0 reads what OpenVitals shares and shows it, so you can check that sharing works, and downloads [maps for OpenVitals](maps.md). It sends none of your health data anywhere yet.
+OpenBridge 0.3.0 reads what OpenVitals shares and shows it, so you can check that sharing works, and downloads [maps for OpenVitals](maps.md) and [satellite data for watches](satellites.md). It sends none of your health data anywhere yet. It speaks English and 16 more languages, and follows the phone's language and dark mode.
 
 | Channel | Use when |
 | --- | --- |

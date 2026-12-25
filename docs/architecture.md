@@ -41,7 +41,7 @@ flowchart TB
   ov -- "sharing, off by default" --> ob
   maps -- "downloads you start" --> ob
   ob -- "offline maps,<br/>elevation tiles" --> ov
-  ob -. "satellite data<br/>(nightly builds)" .-> ow
+  ob -. "satellite data<br/>(experimental)" .-> ow
   ob -. "only when you ask<br/>(planned)" .-> net
   ob -.-> llm
   ob -.-> apps
@@ -86,7 +86,7 @@ It also reads back the heart rate that AirPods give Health Connect through Libre
 
 [OpenBridge](openbridge/index.md) is the one app that can reach the internet, so that the others never need to. It reads the data OpenVitals chooses to share, group by group and only once you switch sharing on, and is meant to pass it on to the services you pick: online services, language models, other apps.
 
-It works the other way too. It [downloads maps](openbridge/maps.md) and elevation tiles and hands them to OpenVitals and, in its nightly builds, fetches [satellite data](openbridge/satellites.md) for a Huawei watch paired in OpenWatch.
+It works the other way too. It [downloads maps](openbridge/maps.md) and elevation tiles and hands them to OpenVitals and, since 0.3.0, fetches [satellite data](openbridge/satellites.md) for a Huawei watch paired in OpenWatch.
 
 ## How Data Moves
 
@@ -105,8 +105,8 @@ It works the other way too. It [downloads maps](openbridge/maps.md) and elevatio
 ## Status
 
 - **Working:** OpenWatch, OpenVitals, Health Connect between them, OpenLink, and [maps for OpenVitals](openbridge/maps.md) through OpenBridge since 0.2.0.
-- **Early stage:** the sharing interface from OpenVitals to OpenBridge, in OpenVitals since 2.18.0. [OpenBridge](openbridge/index.md) 0.2.0 reads what OpenVitals shares and sends nothing yet.
-- **In nightly builds:** [satellite data](openbridge/satellites.md) for Huawei watches, from OpenBridge through OpenWatch.
+- **Early stage:** the sharing interface from OpenVitals to OpenBridge, in OpenVitals since 2.18.0. [OpenBridge](openbridge/index.md) 0.3.0 reads what OpenVitals shares and sends nothing yet.
+- **Experimental:** [satellite data](openbridge/satellites.md) for Huawei watches, from OpenBridge since 0.3.0 through OpenWatch's nightly builds and its releases after 0.11.2.
 - **Planned:** more of OpenBridge's connections to online services, language models and other apps. The first, [VertMatch](openbridge/vertmatch.md), is built and off until VertMatch approves OpenBridge.
 
 The source of each piece: [OpenVitals](https://github.com/Hale-MTU/OpenVitals), [OpenWatch](https://github.com/Hale-MTU/OpenWatch), [OpenLink](https://github.com/Hale-MTU/OpenLink), [OpenBridge](https://github.com/Hale-MTU/OpenBridge).

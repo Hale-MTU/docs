@@ -38,7 +38,7 @@ The mirror is run by Hochschule Esslingen, under its own terms.
 
 ## Satellite data for OpenWatch
 
-This is in OpenBridge's nightly builds, and in its releases after 0.2.0. See [Satellite data for watches](satellites.md).
+This is in OpenBridge since 0.3.0. See [Satellite data for watches](satellites.md).
 
 A Huawei watch asks OpenWatch for satellite data so its GPS finds a position sooner. OpenWatch has no internet permission, so it asks OpenBridge on your phone. Both switches below are off until you turn them on, and OpenBridge downloads only when OpenWatch asks.
 
