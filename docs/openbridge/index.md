@@ -4,7 +4,7 @@ OpenVitals is offline: it has no internet permission. OpenBridge is a separate a
 
 ## Install
 
-OpenBridge 0.3.0 reads what OpenVitals shares and shows it, so you can check that sharing works, and downloads [maps for OpenVitals](maps.md) and [satellite data for watches](satellites.md). It sends none of your health data anywhere yet. It speaks English and 16 more languages, and follows the phone's language and dark mode.
+OpenBridge 0.4.0 downloads [maps for OpenVitals](maps.md) and [satellite data for watches](satellites.md), and shows you what OpenVitals shares with it. It sends none of your health data anywhere yet. It speaks English and 20 more languages, and follows the phone's language and dark mode.
 
 | Channel | Use when |
 | --- | --- |
@@ -19,17 +19,19 @@ It needs Android 8.0 (API 26) or newer and OpenVitals 2.18.0 or newer, with Sett
 OpenVitals shares data through a read-only content provider, split into 11 groups: activity, workouts, routes, sleep, heart, vitals, body, nutrition, recovery, cycle and sexual activity.
 
 1. In OpenVitals, turn on Settings, Share with other apps. It starts off.
-2. In the bridge, tap **Ask for all groups**, or **Ask** on one group. Android shows its own dialog for each group. Change a group later in Android's settings for the bridge.
-3. Tap **Read** on a group, or **Read everything**.
+2. In the bridge, open **Shared data** and tap **Allow** on a group. Android shows its own dialog for each group. Take a permission back in Android's settings for the bridge: the same screen has a link to them.
+3. Tap a group you allowed to see its latest values. For a route, the bridge shows only how many points it has.
 
-The bridge reads, per group:
+No online service uses the groups yet, so there is no need to allow any. Maps and satellite data work without them.
+
+The bridge reads, when you open a group:
 
 - **daily:** the last 7 days
 - **samples:** the last 24 hours
 - **sessions:** the last 30 days (workouts, sleep and mindfulness)
 - **routes:** the latest 3 workouts of the last 30 days; this also needs the workouts group
 
-Every answer carries a status. `sharing_off` means the switch in OpenVitals is off. `background_read_missing` means OpenVitals may not read Health Connect while it is closed, so only its own data comes through. `partial` means some reads failed, but the rows that came back are right.
+Every answer carries a status. The bridge says in words what is wrong, and shows the status under **Technical details**. `sharing_off` means the switch in OpenVitals is off. `background_read_missing` means OpenVitals may not read Health Connect while it is closed, so only its own data comes through. `partial` means some reads failed, but the rows that came back are right.
 
 ## OpenVitals builds
 

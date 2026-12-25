@@ -4,15 +4,15 @@ OpenVitals draws your routes on offline maps and corrects their altitude with el
 
 ## Download a map
 
-1. In OpenVitals, go to Settings, Activities, Offline maps, and tap **Download with OpenBridge**. Or, in OpenBridge, tap **Open maps** on the first screen.
-2. Pick a region: a continent, then a country or a part of one. Large countries are also split into states or regions.
+1. In OpenVitals, go to Settings, Activities, Offline maps, and tap **Download with OpenBridge**. Or, in OpenBridge, tap **Offline maps** on the first screen.
+2. Pick a region: a continent, then a country or a part of one. Large countries are also split into states or regions. In a long list, type a name in **Find a region**. Back goes up one folder.
 3. OpenBridge shows the map's size, the day it was made, and how many elevation tiles the region covers. Leave **Elevation tiles** on to get them with the map. A region of more than 400 tiles gets none: pick a smaller one.
 4. Tap **Download**. The download runs in the background with a notification, and picks up where it stopped if the connection drops.
-5. Tap **Send to OpenVitals**, then **Import** in the dialog OpenVitals shows.
+5. Tap **Send to OpenVitals** on the region's card, then **Import** in the dialog OpenVitals shows.
 
 The mirror sends about 3 MB a second, however fast your connection is, so a whole country takes a while: Spain, with its elevation tiles, takes about nine minutes. OpenBridge says how long a large map takes before you download it. When the country is also split into regions, it offers them: tap **Show its regions** and pick only the ones you need. Each of Spain's regions takes under two minutes.
 
-OpenVitals imports the map and the tiles in the background. OpenBridge removes its copy of each file once OpenVitals has it. If you say no in OpenVitals, the files stay in OpenBridge until you send or delete them.
+OpenVitals imports the map and the tiles in the background. OpenBridge removes its copy of each file once OpenVitals has it. If you say no in OpenVitals, the files stay in OpenBridge until you send or delete them. **Delete** only deletes what OpenBridge has, never a map in OpenVitals.
 
 OpenVitals renders one map format at a time. If you also have PMTiles maps, choose Mapsforge in OpenVitals' Offline maps settings to see the downloaded map.
 

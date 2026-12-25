@@ -16,7 +16,7 @@ OpenBridge:
 
 OpenVitals shares nothing until you turn on Settings, Share with other apps there. OpenBridge then asks Android for each data group it needs, and you allow or deny each one.
 
-The first screen can read any group you allow, to show that sharing works. What it reads stays on the screen and is not sent anywhere.
+Under **Shared data** you can open any group you allowed and see its latest values. OpenBridge reads the group when you open it. What it reads stays on that screen and is not sent anywhere.
 
 ## Maps for OpenVitals
 
@@ -92,4 +92,4 @@ Sign-in happens in your browser on VertMatch's own page. OpenBridge never sees y
 
 This page changes when OpenBridge changes what it reads, sends or keeps.
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-26.
