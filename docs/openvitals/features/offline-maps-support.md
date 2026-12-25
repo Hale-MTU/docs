@@ -19,6 +19,8 @@ Map packs are imported from Settings, or, since 2.22.3, handed over by [OpenBrid
 
 Large imports can continue in the background and show progress through a notification.
 
+An import copies the file you picked into the app, so the map takes its space twice until that file is deleted. Since 2.24.0 the card offers **Delete the original file** after an import, for a file in the phone's own storage; it is not offered for one in a cloud drive, on an SD card or on a USB stick. A map from OpenBridge needs no such step.
+
 ## Where Maps Are Used
 
 Imported offline maps can be used for:

@@ -26,7 +26,7 @@ Since 2.21.0 a workout recorded or imported with a route stores its distance a m
 
 ## Explore A Route
 
-From 2.24.0, and in nightly builds before it, a saved workout's route card has **Explore route**. Drag along the chart to see the matching point on the map, with the time and the distance along the route. The chart draws the elevation when at least half of the points have one, else the recorded speed, else the distance alone. The time is moving time, so a pause takes none of the chart, and a break in the route adds no distance. It works without an offline map.
+Since 2.24.0 a saved workout's route card has **Explore route**. Drag along the chart to see the matching point on the map, with the time and the distance along the route. The chart draws the elevation when at least half of the points have one, else the recorded speed, else the distance alone. The time is moving time, so a pause takes none of the chart, and a break in the route adds no distance. It works without an offline map.
 
 ## Workout Distance
 

@@ -18,6 +18,7 @@ Hydration can show:
 - Previous-period comparison and baseline context.
 - Hydration entries, including entries created from beverage logging.
 - Nutrition-only drinks: a drink logged in OpenVitals without water, or another app's nutrition record that carries caffeine or a known drink's name. Records OpenVitals imported from Apple Health or synced from another phone count as another app's, so a meal from them never shows as a drink and an imported "Coffee" does not count towards your frequent drinks. Logged foods, typed nutrition totals and CSV rows never show as drinks.
+- Since 2.24.0, another app's drink that is both a hydration and a nutrition record once, as the hydration record, when both have the same start and end ([#405](https://github.com/Hale-MTU/OpenVitals/issues/405)). A nutrition-only drink from another app shows no amount.
 - Data confidence and source labels.
 - A Reminders row that says whether the reminders are on, or what keeps them from showing, and opens them in Settings, Reminders.
 

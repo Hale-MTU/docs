@@ -44,7 +44,7 @@ OpenVitals needs precise location to record route-backed activities. Without it,
 
 ## Why Does OpenVitals Need Bluetooth Permission?
 
-To copy your records to [another phone nearby](../features/device-sync.md). From 2.24.0 that is its only use: a recording's sensors, such as a heart rate strap or a bike's power meter, pair in [OpenWatch](../../openwatch/standard-devices.md), which hands their readings to OpenVitals on the phone. Up to 2.23.0 OpenVitals also uses Bluetooth to connect to those sensors itself; see [Sensors](../features/ble-sensors.md).
+To copy your records to [another phone nearby](../features/device-sync.md). Since 2.24.0 that is its only use: a recording's sensors, such as a heart rate strap or a bike's power meter, pair in [OpenWatch](../../openwatch/standard-devices.md), which hands their readings to OpenVitals on the phone. Up to 2.23.0 OpenVitals also used Bluetooth to connect to those sensors itself; see [Sensors](../features/ble-sensors.md).
 
 Bluetooth permissions do not add internet access.
 

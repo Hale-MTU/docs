@@ -22,6 +22,8 @@ The builder (`WorkoutPlanBuilderScreen`) edits one plan:
 
 Saving writes a `PlannedExerciseSessionRecord`. Updating an existing plan is a delete-then-insert, so the record id changes on every save.
 
+Since 2.24.0, **Keep the last rest**, below the blocks, makes a guided run count down the rest after the last exercise too ([#503](https://github.com/Hale-MTU/OpenVitals/issues/503)). It is off by default, and can be turned on when the plan ends in a rest. The plan is complete when that rest ends or is skipped, and it is saved with the workout.
+
 ## Plan List
 
 `WorkoutPlanListScreen` groups plans into Today / Upcoming / Past (completed plans always sit in Past) and offers, per plan: **Start** (opens activity entry prefilled from the plan), **Edit**, **Copy to today** (writes a fresh plan for today with the same clock time, length and blocks, which is how a routine gets reused), and **Delete**. Edit and Delete are only offered for plans OpenVitals wrote; plans from other apps can be started or copied.
@@ -46,11 +48,13 @@ A plan's **Start** (on the start hub, the Activities plan rows, and the plan lis
 
 - **Back a step** reopens the step just finished with its count restored (a rep the sensor imagined can be taken away with − and the set ended again); a skipped step recorded nothing, so Back past it pops nothing.
 
-Finishing lands in the review form with the steps as actually done (real reps and seconds), each set prefilled with the plan's weight so a lighter or heavier set can be corrected before saving, linked to the plan; saving completes it in Health Connect. **Log** remains the manual alternative for any plan, and is what Start falls back to for plans the recorder cannot walk through (a running plan, for instance).
+Finishing lands in the review form with the steps as actually done (real reps and seconds), each set prefilled with the plan's weight so a lighter or heavier set can be corrected before saving, linked to the plan; saving completes it in Health Connect. **Log** remains the manual alternative for any plan, and is what Start falls back to for plans the recorder cannot walk through (a run with a distance step, for instance).
+
+Since 2.24.0 a plan whose steps are all timed also starts guided for other activities: a run of 25 seconds fast and 10 seconds walking, a HIIT or a yoga session. It records as that activity does, with or without GPS, and each step and rest counts down over it and moves on by itself, with the same cues. A pause stops the countdown; Done, Skip and Back are for sets only. The recording goes on after the last step until you finish it, and the workout is saved with a segment for each step and rest, linked to the plan.
 
 ## Repeating A Plan
 
-The hub lists the plans completed in the last 30 days (one per title) under **Repeat a recent plan**; Repeat writes today's copy scheduled for now and opens the guided setup on it. The plan list offers **Repeat** on completed plans and **Copy to today** on any plan; a copy keeps the plan's clock time unless it has already gone by, in which case it is scheduled for now. The recording setup reached from the dashboard's *Start workout* shows a **Today's plan** shortcut when a runnable plan is due today. A saved session's detail shows **From plan: …** with a way to the plan. Guided runs are limited to set-based plans (calisthenics, strength); a walking or running plan is logged, not run.
+The hub lists the plans completed in the last 30 days (one per title) under **Repeat a recent plan**; Repeat writes today's copy scheduled for now and opens the guided setup on it. The plan list offers **Repeat** on completed plans and **Copy to today** on any plan; a copy keeps the plan's clock time unless it has already gone by, in which case it is scheduled for now. The recording setup reached from the dashboard's *Start workout* shows a **Today's plan** shortcut when a runnable plan is due today. A saved session's detail shows **From plan: …** with a way to the plan. Guided runs cover set-based plans (calisthenics, strength) and, since 2.24.0, plans of timed steps for any other activity the phone records; a plan with a distance or calorie step is logged, not run.
 
 ## Steps In The Form
 

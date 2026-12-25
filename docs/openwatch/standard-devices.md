@@ -16,11 +16,9 @@ These devices were built against the published Bluetooth profiles and have not y
 | Bathroom scale | Weight Scale (`0x181D`) | Each weigh-in it hands over when it wakes |
 | Blood pressure monitor | Blood Pressure (`0x1810`) | Each reading it hands over when it wakes, and the pulse it measured as a heart rate |
 | Glucose meter | Glucose (`0x1808`) | The readings it stored, with where the sample came from and its relation to a meal; a check with control solution is not written |
-| Bike speed and cadence sensor, after 0.11.2 | Cycling Speed and Cadence (`0x1816`) | Nothing: its speed, wheel distance and cadence go to the app that records the workout |
-| Power meter, after 0.11.2 | Cycling Power (`0x1818`) | Nothing: its power and cadence go to the app that records the workout |
-| Running foot pod, after 0.11.2 | Running Speed and Cadence (`0x1814`) | Nothing: its speed and steps a minute go to the app that records the workout |
-
-The last three are in nightly builds, and in releases after 0.11.2.
+| Bike speed and cadence sensor, since 0.12.0 | Cycling Speed and Cadence (`0x1816`) | Nothing: its speed, wheel distance and cadence go to the app that records the workout |
+| Power meter, since 0.12.0 | Cycling Power (`0x1818`) | Nothing: its power and cadence go to the app that records the workout |
+| Running foot pod, since 0.12.0 | Running Speed and Cadence (`0x1814`) | Nothing: its speed and steps a minute go to the app that records the workout |
 
 A device is offered by the profile it advertises. A Xiaomi S400 scale has a page of its own: it is read from its broadcast, not over this profile. So have the [Omron X2+ Connect and M2+ Connect](omron.md), which keep their readings behind Omron's own protocol.
 
@@ -41,9 +39,9 @@ Each record carries the device it came from, so two devices of the same kind kee
 
 ## Bike Sensors And Foot Pods
 
-In nightly builds, and in releases after 0.11.2. Adding a sensor looks once at everything it measures, so a power meter that is also a speed sensor gives both. Its screen in OpenWatch shows its figures live.
+Since 0.12.0. Adding a sensor looks once at everything it measures, so a power meter that is also a speed sensor gives both. Its screen in OpenWatch shows its figures live.
 
-An app you allowed under [Connected apps](connected-apps.md) gets the readings while it records, and saves them with the workout. In OpenVitals that takes 2.24.0 or a nightly build; see [Sensors](../openvitals/features/ble-sensors.md). A recording uses only what fits its workout: a run leaves a power meter alone, a ride a foot pod.
+An app you allowed under [Connected apps](connected-apps.md) gets the readings while it records, and saves them with the workout. In OpenVitals that takes 2.24.0 or later; see [Sensors](../openvitals/features/ble-sensors.md). A recording uses only what fits its workout: a run leaves a power meter alone, a ride a foot pod.
 
 A speed sensor counts wheel turns, so its distance depends on the wheel. Set **Wheel circumference (mm)** on the sensor's screen: it is 2100 unless you type another whole number from 500 to 3000, and a change counts from the next turn.
 

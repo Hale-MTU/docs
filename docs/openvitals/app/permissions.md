@@ -144,7 +144,7 @@ They are asked for in one request, only inside the medical records area, and nev
 
 ## Bluetooth Permissions
 
-From 2.24.0, and in nightly builds before it, OpenVitals uses Bluetooth only for [Sync with another phone](../features/device-sync.md). A recording's sensors pair in [OpenWatch](../../openwatch/index.md), and their readings need no Bluetooth permission here. Up to 2.23.0 the scan and connect permissions also serve the Bluetooth LE sensors added in OpenVitals.
+Since 2.24.0 OpenVitals uses Bluetooth only for [Sync with another phone](../features/device-sync.md). A recording's sensors pair in [OpenWatch](../../openwatch/index.md), and their readings need no Bluetooth permission here. Up to 2.23.0 the scan and connect permissions also serve the Bluetooth LE sensors added in OpenVitals.
 
 - `android.permission.BLUETOOTH_SCAN`: used to find the other phone. It is declared with `neverForLocation`, so OpenVitals does not work out a location from what it finds.
 - `android.permission.BLUETOOTH_CONNECT`: used to open the connection to the other phone.

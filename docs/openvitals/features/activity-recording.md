@@ -16,7 +16,7 @@ The recording flow supports:
 
 - Start, pause, resume, finish, and discard.
 - A persistent recording notification, with Pause, Resume and a plan's buttons. Since 2.23.0 it no longer offers Discard, which worked from the lock screen and past the app lock; a recording is discarded in the app, after Finish.
-- A private lock screen, from 2.24.0: when Android hides sensitive content there, the notification shows only the app's name and Recording or Paused.
+- A private lock screen, since 2.24.0: when Android hides sensitive content there, the notification shows only the app's name and Recording or Paused.
 - A notification permission asked before a recording on the phone starts (since 2.23.0, from the dashboard too). After a refusal, a Notification settings button opens the app's settings. Record without GPS starts at the physical activity grant, without GPS.
 - A configurable recording dashboard.
 - Focus mode for a cleaner in-recording view.
@@ -27,13 +27,24 @@ The recording flow supports:
 
 ### Auto-Idle
 
-Settings, Activities, Activity recording, **Auto-idle** says what standing still does. From 2.24.0, and in nightly builds before it, there are three choices:
+Settings, Activities, Activity recording, **Auto-idle** says what standing still does. Since 2.24.0 there are three choices:
 
 - **Off** keeps counting time while you stand still.
 - **Moving time**, the default, leaves the time after the idle timeout out of the moving time, without pausing the recording. This is what auto-idle did before.
 - **Auto-pause and resume** pauses a new GPS walk, run or ride after the idle timeout, and resumes it when GPS shows you moving again. Other GPS workouts, such as hikes, and workouts with an interval goal count moving time instead.
 
 A stop adds no distance: the resume starts a new segment of the route, at the first point that showed the movement. Weak GPS never pauses or resumes a recording, so with a poor signal it goes on as with **Moving time**. While it is paused, **Stay paused** waits for you to resume it yourself, and **Resume** always works. GPS stays on during the pause, to notice you moving.
+
+With auto-pause on, **Finish after a long stop** can end a workout you forgot to finish, after 10, 30 or 60 minutes. It is off by default. When a pause it made has lasted that long and GPS still shows you within about 100 m of where you stopped, the workout ends as of the moment you stopped, without the sensor readings of the pause. It is not saved yet: the phone vibrates, and a notification opens the review. Weak or missing GPS never finishes a workout, and neither does a pause you chose yourself.
+
+### Export Each New Recording
+
+Since 2.24.0, Settings, Activities, **Export new recordings** saves a file each time you save a workout recorded on this phone. Pick a folder and a format; it is off until you do. The formats are those of the [export in Activities](route-file-import.md#many-workouts-at-once), and one with the route skips a workout that has none.
+
+- The file is written right after the save, so what a watch or another app syncs later is not in it.
+- Workouts typed in, imported, edited or recorded on a watch are not exported.
+- A failed export is not tried again. The card says what came of the last one, and the workout can still be exported from its details.
+- The files are not encrypted: anyone who can open the folder can read them.
 
 ### What A GPS Activity Stores
 
@@ -53,7 +64,8 @@ Since 2.21.0 the setup screen offers a **Goal** before you start, outside a trai
 - **Distance**, with GPS, by the kilometre;
 - **Pace**, with GPS: a distance in a time;
 - **Calories:** kcal above rest, in steps of 50, where the [body profile](settings-and-preferences.md) has a weight;
-- **Intervals:** the seconds of the hard and the easy part, and the rounds.
+- **Intervals:** the seconds of the hard and the easy part, in steps of 5 seconds since 2.24.0, and the rounds;
+- **Pace range**, with GPS, since 2.24.0: a fastest and a slowest pace, in minutes per kilometre or mile.
 
 Since 2.22.0 the kinds are one row, as on the watch, with none picked ([#457](https://github.com/Hale-MTU/OpenVitals/pull/457)). Pick one and set its numbers below with the steppers; hold a stepper down to move faster, and tap the kind again to clear the goal. A kind keeps what it was last set to while the setup is open. In 2.21.0 the goals were a fixed list.
 
@@ -63,7 +75,8 @@ While recording, the screen shows how much of the goal is done, an interval's pa
 
 - when the goal is reached, a vibration and, with voice announcements on, a spoken "Goal reached";
 - two pulses as a hard part begins, one long pulse as an easy part does;
-- three short pulses after 15 seconds above the zone, or one long pulse after 15 seconds below it, once until the heart rate is back inside.
+- three short pulses after 15 seconds above the zone, or one long pulse after 15 seconds below it, once until the heart rate is back inside;
+- one vibration after ten seconds outside a pace range and, with voice announcements on, a spoken "Slow down" or "Speed up", once until the pace is back in the range or crosses it. A pause or weak GPS starts the ten seconds again.
 
 Intervals run on the time since the start less your own pauses, so an easy part goes on while you stand still. A distance in a time is reached only if the distance came within the time. The energy so far is worked out the way the saved workout's estimate is, from the heart rate the sensors recorded, the distance and the profile. A recording restored after Android stopped the app keeps its goal, the energy so far and the moment the goal was reached.
 
@@ -115,4 +128,4 @@ For the last three, **Text-to-speech settings** opens Android's settings, where 
 
 ## Sensor Support
 
-A recording can take heart rate, cycling cadence, cycling speed, cycling power and foot pod readings. A wheel speed sensor gives a ride its distance without GPS; see [Bike sensors](ble-sensors.md#bike-sensors). From 2.24.0 the sensors pair in [OpenWatch](../../openwatch/index.md) and OpenVitals needs no Bluetooth permission for them; up to 2.23.0 they pair in OpenVitals. See [Sensors](ble-sensors.md).
+A recording can take heart rate, cycling cadence, cycling speed, cycling power and foot pod readings. A wheel speed sensor gives a ride its distance without GPS; see [Bike sensors](ble-sensors.md#bike-sensors). Since 2.24.0 the sensors pair in [OpenWatch](../../openwatch/index.md) and OpenVitals needs no Bluetooth permission for them; up to 2.23.0 they paired in OpenVitals. See [Sensors](ble-sensors.md).

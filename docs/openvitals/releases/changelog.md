@@ -6,6 +6,23 @@ For full localized notes, see the Android app repository changelog.
 
 OpenVitals is a Kotlin app. It was rebuilt on Flutter in 2.0.1 and migrated back to Kotlin in 2.5.0, so entries between those two releases describe the Flutter implementation, and everything before and after describes the Kotlin one. (2.0.0 was prepared but never published, so 2.0.1 carries everything since 1.9.0.)
 
+## 2.24.0 - 2026-12-25
+
+A GPS workout can now pause and resume by itself, hold a pace range, run a timed plan step by step, and save itself as a file to a folder. A saved workout can have its start or end trimmed for an export, its route explored on a map and a chart, and the places where it starts and ends left out of the file. Heart rate straps, bike sensors and foot pods have moved to OpenWatch 0.12.0: add them again there, and a recording takes their readings as before. Weeks can start on Saturday or Sunday, and the app speaks Korean.
+
+- **Auto-pause and resume:** a GPS walk, run or ride can pause when you stop and resume when you move. With it on, Finish after a long stop can end a workout you forgot to finish, and it waits for your review. See [Auto-idle](../features/activity-recording.md#auto-idle).
+- **Pace range:** a [goal](../features/activity-recording.md#a-goal-for-the-recording) with a fastest and a slowest pace. The phone vibrates, and speaks with announcements on, after ten seconds outside it.
+- **Guided plans for running, HIIT and other timed activities:** each step and rest counts down over the activity's own recording. Keep the last rest counts down the final rest too, and the intervals goal goes in steps of 5 seconds. See [Activity and training plans](../features/activity-training-plans.md#guided-run).
+- **Trim start or end:** export [only a part](../features/route-file-import.md#only-a-part-of-a-workout) of a saved workout, such as the run without the drive home. The saved workout does not change.
+- **Explore route:** a saved route full screen, with a chart you drag along to move a marker on the map.
+- **Hide the start and end of the route:** a GPX, KMZ or FIT export can [leave out every point](../features/route-file-import.md#hide-where-the-route-starts-and-ends) within 300 m of either end.
+- **Export to a folder:** [each new recording](../features/activity-recording.md#export-each-new-recording) as you save it, or [many saved workouts](../features/route-file-import.md#many-workouts-at-once) at once. A folder or ZIP of mixed workout files can be imported too.
+- **Sensors are paired in OpenWatch:** heart rate straps, bike sensors and foot pods need OpenWatch 0.12.0. Add them again there, and a recording takes their readings as before. See [Sensors](../features/ble-sensors.md).
+- **First day of the week:** Monday, Saturday or Sunday, for charts, calendars and reports.
+- **Languages:** Korean, complete. Brazilian Portuguese has its own entry, for now mostly with the European Portuguese texts.
+- **Workouts with pauses:** distance and splits leave out what was covered during a pause, and a ride with many stops no longer loses climb at each one.
+- **Fixes:** a finished workout is no longer lost when a sensor reading arrives late; moving time no longer counts a pause twice; a saved workout can be edited while a recording runs; FIT exports leave out pauses; another app's drink shows once; the first two days of heart rate are counted; body screens show no statistics for a period without a reading; unfinished workouts stay out of a phone transfer; chart colours, large text and screen reader names are better; the original map file can be deleted after an import.
+
 ## 2.23.0 - 2026-12-20
 
 With OpenWatch 0.11.0, a run, walk or ride you record on the phone can show on a Huawei band as it goes, and the band's heart rate and cadence come back into the recording. AirPods Pro 3 through LibrePods can give a recording its heart rate too. A saved route now breaks where the recording broke it, on the map, in the splits and in GPX and KMZ files, the privacy policy opens in the app with no browser, and a forgotten dose can be logged on the day it was taken.

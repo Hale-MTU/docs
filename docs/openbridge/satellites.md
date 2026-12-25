@@ -1,6 +1,6 @@
 # Satellite data for watches
 
-> **Status:** Experimental. In OpenBridge since 0.3.0, and in OpenWatch's nightly builds and its releases after 0.11.2.
+> **Status:** Experimental. In OpenBridge since 0.3.0 and OpenWatch since 0.12.0.
 
 A Huawei watch's GPS finds a position in seconds when the phone gives it the satellites' current orbits, and their predicted orbits for the coming days. Huawei Health downloads both from Huawei. [OpenWatch](../openwatch/index.md) has no internet access, so it asks OpenBridge for them on the phone.
 

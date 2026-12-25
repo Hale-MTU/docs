@@ -12,8 +12,9 @@ Settings centralize app preferences, Health Connect access, imports, goals, remi
 
 Users can configure:
 
-- Language: English or one of the sixteen shipped translations (Dutch since 2.21.0; Greek since 2.18.0, still being completed), or the system's.
+- Language: English or one of the eighteen shipped translations (Korean and Brazilian Portuguese since 2.24.0, the latter still mostly the European Portuguese texts; Dutch since 2.21.0; Greek since 2.18.0, still being completed), or the system's.
 - Unit system.
+- First day of the week, since 2.24.0: Monday (the default), Saturday or Sunday. It cuts the weeks in charts, the weekly cardio load, intensity minutes and a report's weekly rows, and orders the columns of the month and year heatmaps and the cycle calendar. With rolling dates only the heatmaps and the cycle calendar follow it.
 - Theme mode, including system, light, dark, and AMOLED.
 - Home widget refresh interval: 15, 30, 60 or 120 minutes.
 
@@ -39,7 +40,7 @@ Metric-specific settings include:
 
 ## Activity Recording
 
-Settings, Activities, Activity recording holds the recording's own choices, **Auto-idle** among them: whether standing still counts as moving time and, from 2.24.0, whether it pauses the recording. See [Auto-idle](activity-recording.md#auto-idle).
+Settings, Activities, Activity recording holds the recording's own choices, **Auto-idle** among them: whether standing still counts as moving time and, since 2.24.0, whether it pauses the recording. See [Auto-idle](activity-recording.md#auto-idle). Since 2.24.0, **Export new recordings** saves each new recording as a file; see [Export each new recording](activity-recording.md#export-each-new-recording).
 
 ## Goals And Reminders
 
@@ -78,7 +79,7 @@ In Settings, Health Connect:
 
 Settings provide Data Importers for Apple Health export import and FIT activity/course/workout import, plus the entry point for offline map pack import. Since 2.22.2 Settings, Import & export also has **Medicine names**, where Spain's register of medicines is imported; see [Import a medicine register](../how-to/import-medicine-register.md).
 
-**OpenWatch** says where OpenVitals stands with the [OpenWatch](../../openwatch/index.md) app, which pairs watches and the scale: not installed, waiting for approval, blocked, or connected with the watches it sees, what OpenWatch allows, and when the body profile last synced, with a button to sync it now. See [Smartwatches](smartwatches.md). Up to 2.23.0 there is also **Sensors & devices**, for the Bluetooth LE sensors of a recording; from 2.24.0 they pair in OpenWatch. See [Sensors](ble-sensors.md). Apple Health exports are analyzed first so the user can choose detected categories before anything is written to Health Connect. Import results can be copied or downloaded as a full text report with summary, selected categories, logs, diagnostics, and failure details.
+**OpenWatch** says where OpenVitals stands with the [OpenWatch](../../openwatch/index.md) app, which pairs watches and the scale: not installed, waiting for approval, blocked, or connected with the watches it sees, what OpenWatch allows, and when the body profile last synced, with a button to sync it now. See [Smartwatches](smartwatches.md). Up to 2.23.0 there was also **Sensors & devices**, for the Bluetooth LE sensors of a recording; since 2.24.0 they pair in OpenWatch. See [Sensors](ble-sensors.md). Apple Health exports are analyzed first so the user can choose detected categories before anything is written to Health Connect. Import results can be copied or downloaded as a full text report with summary, selected categories, logs, diagnostics, and failure details.
 
 ## Diagnostics And App Information
 

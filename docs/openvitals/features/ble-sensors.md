@@ -1,6 +1,6 @@
 # Sensors
 
-> **Status:** Current behavior. From OpenVitals 2.24.0, and in nightly builds before it, sensors pair in OpenWatch; see [Up to 2.23.0](#up-to-2230) for the releases before.
+> **Status:** Current behavior. Since OpenVitals 2.24.0 sensors pair in OpenWatch; see [Up to 2.23.0](#up-to-2230) for the releases before.
 > **Audience:** Users and contributors.
 > **Implementation:** `openwatch/OpenWatchSensors`, `openwatch/OpenWatchLink`, `features/manualentry/activity/recording`.
 > **Navigation:** `Screen.ActivityEntry`.
@@ -10,7 +10,7 @@ This page covers sensors that stream while you record: a heart rate strap, a bik
 
 ## Set Up A Sensor
 
-1. Install [OpenWatch](../../openwatch/install.md). A bike's sensors and a foot pod need a release after 0.11.2, or a nightly build.
+1. Install [OpenWatch](../../openwatch/install.md). A bike's sensors and a foot pod need 0.12.0 or later.
 2. Wake the sensor, and add it in OpenWatch; see [Pair a device](../../openwatch/standard-devices.md#pair-a-device).
 3. In OpenVitals, open the setup screen of an activity. Its sensor card shows what is connected before you start.
 
