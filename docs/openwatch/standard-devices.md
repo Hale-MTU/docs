@@ -34,7 +34,7 @@ The device then appears in the home screen's device list.
 
 A watch or band that broadcasts its heart rate over the Heart Rate profile is added as a heart rate strap is, under **Other devices**, and is found only while it broadcasts.
 
-An **Amazfit Helio Strap** is offered there since 0.12.1; it has not yet been tried with OpenWatch. When it is connected to Gadgetbridge, two of the strap's connection settings there should be needed: **3rd party realtime HR access** and **Visible while connected**. Earlier versions listed it under **Pair a watch**, where it gave no heart rate. If you added it that way, remove it in OpenWatch and add it again; its Android pairing stays, so Gadgetbridge keeps it.
+An **Amazfit Helio Strap** is offered there since 0.12.1. Someone who uses one with Gadgetbridge [reported it working](https://github.com/Hale-MTU/OpenWatch/issues/188), in a workout OpenVitals records too, with no change in Gadgetbridge. If yours is connected to Gadgetbridge and is not listed, try two of the strap's connection settings there: **3rd party realtime HR access** and **Visible while connected**. Earlier versions listed it under **Pair a watch**, where it gave no heart rate. If you added it that way, remove it in OpenWatch and add it again; its Android pairing stays, so Gadgetbridge keeps it.
 
 ## Readings
 
