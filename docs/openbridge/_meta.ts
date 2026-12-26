@@ -5,5 +5,5 @@ export default {
   maps: 'Maps for OpenVitals',
   satellites: 'Satellite Data For Watches',
   vertmatch: 'VertMatch',
-  privacy: 'Privacy'
+  privacy: 'Privacy Policy'
 } satisfies MetaRecord

@@ -1,4 +1,4 @@
-# Privacy
+# OpenBridge Privacy Policy
 
 OpenBridge passes data from [OpenVitals](../openvitals/index.md) to a service you connect, downloads maps for OpenVitals, and downloads satellite data for [OpenWatch](../openwatch/index.md)'s watches. It sends nothing until you connect a service and tell it to send.
 

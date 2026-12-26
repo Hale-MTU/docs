@@ -4,7 +4,7 @@ OpenVitals is offline: it has no internet permission. OpenBridge is a separate a
 
 ## Install
 
-OpenBridge 0.4.0 downloads [maps for OpenVitals](maps.md) and [satellite data for watches](satellites.md), and shows you what OpenVitals shares with it. It sends none of your health data anywhere yet. It speaks English and 20 more languages, and follows the phone's language and dark mode.
+OpenBridge 0.4.1 downloads [maps for OpenVitals](maps.md) and [satellite data for watches](satellites.md), and shows you what OpenVitals shares with it. It sends none of your health data anywhere yet. It speaks English and 20 more languages, and follows the phone's language and dark mode.
 
 | Channel | Use when |
 | --- | --- |
@@ -22,7 +22,7 @@ OpenVitals shares data through a read-only content provider, split into 11 group
 2. In the bridge, open **Shared data** and tap **Allow** on a group. Android shows its own dialog for each group. Take a permission back in Android's settings for the bridge: the same screen has a link to them.
 3. Tap a group you allowed to see its latest values. For a route, the bridge shows only how many points it has.
 
-No online service uses the groups yet, so there is no need to allow any. Maps and satellite data work without them.
+No online service uses the groups yet, so allow just the ones you want to look at. Maps and satellite data work without them.
 
 The bridge reads, when you open a group:
 
