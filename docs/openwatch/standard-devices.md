@@ -30,6 +30,12 @@ A device is offered by the profile it advertises. A Xiaomi S400 scale has a page
 
 The device then appears in the home screen's device list.
 
+## Watches And Bands That Broadcast Their Heart Rate
+
+A watch or band that broadcasts its heart rate over the Heart Rate profile is added as a heart rate strap is, under **Other devices**, and is found only while it broadcasts.
+
+An **Amazfit Helio Strap** is offered there since 0.12.1; it has not yet been tried with OpenWatch. When it is connected to Gadgetbridge, two of the strap's connection settings there should be needed: **3rd party realtime HR access** and **Visible while connected**. Earlier versions listed it under **Pair a watch**, where it gave no heart rate. If you added it that way, remove it in OpenWatch and add it again; its Android pairing stays, so Gadgetbridge keeps it.
+
 ## Readings
 
 - **A heart rate strap** shows its live heart rate on its screen in OpenWatch. While that screen is open, or while an app you allowed under [Connected apps](connected-apps.md) records with it, each minute is written as one heart rate record. If the strap drops out while something collects it, OpenWatch dials it again after ten seconds.
